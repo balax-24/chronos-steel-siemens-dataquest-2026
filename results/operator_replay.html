@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel plant peak warning</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#10191d;color:#eef3f3;font:16px/1.5 system-ui,sans-serif}
+  main{max-width:1040px;margin:auto;padding:clamp(18px,5vw,55px)}
+  h1{font-size:clamp(32px,6vw,61px);line-height:1.05;margin:.25em 0}
+  h2{margin:0 0 .65em;font-size:1.25rem}
+  p{color:#aec1c6;margin:.5em 0 1em}
+  .section{border:1px solid #34505a;background:#17252b;padding:clamp(12px,3vw,28px);margin-top:28px;border-radius:14px}
+  button{background:#91efc8;color:#12201d;border:0;padding:12px 17px;border-radius:7px;font-weight:700;cursor:pointer}
+  select{background:#253c45;color:#fff;padding:10px;border:1px solid #58737e;border-radius:7px;font:inherit}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  canvas{display:block;width:100%;height:270px;margin:12px 0}
+  .scroll{overflow:auto}
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{padding:8px;text-align:left;border-bottom:1px solid #34505a;white-space:nowrap}
+  tr.selected{color:#91efc8}
+  button:focus-visible,select:focus-visible{outline:3px solid #ffd584;outline-offset:3px}
+</style>
+<main>
+  <p>Historical replay · November–December 2018 holdout</p>
+  <h1>Steel plant peak warning</h1>
+  <p>Would the shift operator have enough time to review discretionary load before a sustained peak?</p>
+  <section class="section">
+    <h2>Replay a shift</h2>
+    <div class="controls">
+      <label for="scenario">Scenario</label><select id="scenario"></select>
+      <button id="reveal" type="button">Reveal later readings</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <canvas id="chart" role="img" aria-label="Meter readings and the peak threshold for the selected case"></canvas>
+    <p>Meter readings are in kWh per 15-minute interval. Dashed yellow marks the peak threshold. The vertical line marks the issue time.</p>
+  </section>
+  <section class="section">
+    <h2>Holdout performance</h2>
+    <p id="summary"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Policy</th><th>Peaks caught</th><th>30+ min early</th><th>Alert precision</th><th>False alerts/day</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+const replay = {"cases": [{"title": "Early warning", "issue": "2018-11-09 08:00:00", "onset": "2018-11-09 09:00:00", "score": 0.10068457812361879, "samples": [{"time": "06:00", "value": 2.84}, {"time": "06:15", "value": 2.95}, {"time": "06:30", "value": 2.84}, {"time": "06:45", "value": 2.88}, {"time": "07:00", "value": 2.84}, {"time": "07:15", "value": 2.84}, {"time": "07:30", "value": 3.42}, {"time": "07:45", "value": 5.72}, {"time": "08:00", "value": 6.05}, {"time": "08:15", "value": 35.96}, {"time": "08:30", "value": 90.18}, {"time": "08:45", "value": 80.53}, {"time": "09:00", "value": 108.5}, {"time": "09:15", "value": 102.89}, {"time": "09:30", "value": 108.47}, {"time": "09:45", "value": 83.63}, {"time": "10:00", "value": 76.57}]}, {"title": "False alert", "issue": "2018-11-01 07:30:00", "onset": "", "score": 0.3533710632620454, "samples": [{"time": "05:30", "value": 3.82}, {"time": "05:45", "value": 3.53}, {"time": "06:00", "value": 3.96}, {"time": "06:15", "value": 3.35}, {"time": "06:30", "value": 3.17}, {"time": "06:45", "value": 3.17}, {"time": "07:00", "value": 3.17}, {"time": "07:15", "value": 3.17}, {"time": "07:30", "value": 3.67}, {"time": "07:45", "value": 4.5}, {"time": "08:00", "value": 4.79}, {"time": "08:15", "value": 47.27}, {"time": "08:30", "value": 106.49}, {"time": "08:45", "value": 110.7}, {"time": "09:00", "value": 71.1}, {"time": "09:15", "value": 64.84}, {"time": "09:30", "value": 52.06}]}, {"title": "Missed peak", "issue": "2018-11-12 15:30:00", "onset": "2018-11-12 16:00:00", "score": null, "samples": [{"time": "13:30", "value": 78.73}, {"time": "13:45", "value": 69.05}, {"time": "14:00", "value": 70.06}, {"time": "14:15", "value": 55.08}, {"time": "14:30", "value": 59.29}, {"time": "14:45", "value": 73.4}, {"time": "15:00", "value": 68.18}, {"time": "15:15", "value": 75.35}, {"time": "15:30", "value": 61.96}, {"time": "15:45", "value": 82.04}, {"time": "16:00", "value": 115.13}, {"time": "16:15", "value": 105.7}, {"time": "16:30", "value": 104.4}, {"time": "16:45", "value": 107.5}, {"time": "17:00", "value": 96.26}, {"time": "17:15", "value": 86.83}, {"time": "17:30", "value": 108.97}]}], "threshold": 102.02, "metrics": {"latest_kwh": {"alerts": 59, "events_detected": 9, "event_recall": 0.45, "alert_precision": 0.1525, "alerts_per_day": 0.9672, "false_alerts_per_day": 0.8197, "lead_minutes": {"15": 5, "30": 3, "45": 0, "60": 1}}, "ramp_15m_kwh": {"alerts": 86, "events_detected": 11, "event_recall": 0.55, "alert_precision": 0.1279, "alerts_per_day": 1.4098, "false_alerts_per_day": 1.2295, "lead_minutes": {"15": 3, "30": 4, "45": 2, "60": 2}}, "logistic": {"alerts": 52, "events_detected": 8, "event_recall": 0.4, "alert_precision": 0.1538, "alerts_per_day": 0.8525, "false_alerts_per_day": 0.7213, "lead_minutes": {"15": 3, "30": 2, "45": 0, "60": 3}}, "boosted_trees": {"alerts": 95, "events_detected": 13, "event_recall": 0.65, "alert_precision": 0.1368, "alerts_per_day": 1.5574, "false_alerts_per_day": 1.3443, "lead_minutes": {"15": 6, "30": 3, "45": 1, "60": 3}}}, "model": "boosted_trees", "events": 20, "engine": "Python reference"};
+const names = {latest_kwh:"Latest load", ramp_15m_kwh:"Sudden rise", logistic:"Logistic regression", boosted_trees:"Boosted trees", boosted:"Boosted trees"};
+const scenario = document.querySelector("#scenario");
+const button = document.querySelector("#reveal");
+const canvas = document.querySelector("#chart");
+const status = document.querySelector("#status");
+let revealed = false;
+replay.cases.forEach((item, index) => scenario.add(new Option(item.title, index)));
+document.querySelector("#summary").textContent =
+  replay.engine + " · " + replay.events + " eligible peak onsets. The highlighted model was selected on September–October data.";
+for (const [key, values] of Object.entries(replay.metrics)) {
+  const row = document.querySelector("#metrics").insertRow();
+  if (key === replay.model) row.className = "selected";
+  const lead = ["30","45","60"].reduce((total, minutes) => total + values.lead_minutes[minutes], 0);
+  [names[key], values.events_detected + "/" + replay.events, lead,
+   (values.alert_precision * 100).toFixed(1) + "%", values.false_alerts_per_day.toFixed(2)]
+    .forEach(value => {row.insertCell().textContent = value;});
+}
+function draw() {
+  const item = replay.cases[Number(scenario.value)];
+  if (!item) return;
+  const issueIndex = item.samples.findIndex(sample => sample.time === item.issue.slice(11,16));
+  const rows = revealed ? item.samples : item.samples.slice(0, issueIndex + 1);
+  const score = item.score === null ? "No warning was logged for this onset." :
+    "Model warning issued. Score " + item.score.toFixed(3) + ".";
+  const outcome = item.onset ? " Sustained peak began at " + item.onset.slice(11,16) + "." :
+    " No qualifying peak began in the next hour.";
+  status.textContent = item.issue + " plant time. " + score + (revealed ? outcome : "");
+  canvas.width = Math.round(canvas.clientWidth * devicePixelRatio);
+  canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const max = Math.max(140, Math.ceil(replay.threshold / 20) * 20,
+    ...rows.map(sample => Math.ceil(sample.value / 20) * 20));
+  const x = i => 38 + (width - 54) * i / (item.samples.length - 1);
+  const y = v => height - 32 - (height - 51) * v / max;
+  function line(x1,y1,x2,y2,color) {
+    ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  ctx.font="12px system-ui";ctx.fillStyle="#aec1c6";
+  for (let value=0;value<=max;value+=20) {
+    line(38,y(value),width-16,y(value),"#34505a");ctx.fillText(value,5,y(value)+4);
+  }
+  ctx.setLineDash([6,5]);line(38,y(replay.threshold),width-16,y(replay.threshold),"#ffd584");
+  ctx.setLineDash([]);line(x(issueIndex),12,x(issueIndex),height-32,"#aec1c6");
+  for (let i=1;i<rows.length;i++) {
+    ctx.lineWidth=2.5;
+    line(x(i-1),y(rows[i-1].value),x(i),y(rows[i].value),i<=issueIndex?"#91efc8":"#8ebcff");
+  }
+  for (const index of [0,issueIndex,item.samples.length-1]) {
+    ctx.fillText(item.samples[index].time,Math.min(width-37,Math.max(0,x(index)-17)),height-9);
+  }
+  button.textContent = revealed ? "Hide later readings" : "Reveal later readings";
+}
+scenario.addEventListener("change", () => {revealed=false;draw();});
+button.addEventListener("click", () => {revealed=!revealed;draw();});
+window.addEventListener("resize", draw);
+draw();
+</script>
+</html>
