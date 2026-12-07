@@ -1,0 +1,464 @@
+{
+  "validation_eligible_events": 14,
+  "holdout_eligible_events": 20,
+  "thresholds": {
+    "logistic": 0.07373913135845306,
+    "boosted": 0.055430245503341684
+  },
+  "validation": {
+    "logistic": {
+      "alerts": 74,
+      "events_detected": 9,
+      "event_recall": 0.6429,
+      "alert_precision": 0.1216,
+      "alerts_per_day": 1.2131,
+      "false_alerts_per_day": 1.0656,
+      "lead_minutes": {
+        "15": 2,
+        "30": 3,
+        "45": 3,
+        "60": 1
+      }
+    },
+    "boosted": {
+      "alerts": 85,
+      "events_detected": 9,
+      "event_recall": 0.6429,
+      "alert_precision": 0.1059,
+      "alerts_per_day": 1.3934,
+      "false_alerts_per_day": 1.2459,
+      "lead_minutes": {
+        "15": 3,
+        "30": 4,
+        "45": 2,
+        "60": 0
+      }
+    }
+  },
+  "training_peak_threshold_kwh": 102.02,
+  "selected_model": "logistic",
+  "holdout": {
+    "latest_kwh": {
+      "alerts": 59,
+      "events_detected": 9,
+      "event_recall": 0.45,
+      "alert_precision": 0.1525,
+      "alerts_per_day": 0.9672,
+      "false_alerts_per_day": 0.8197,
+      "lead_minutes": {
+        "15": 5,
+        "30": 3,
+        "45": 0,
+        "60": 1
+      }
+    },
+    "ramp_15m_kwh": {
+      "alerts": 86,
+      "events_detected": 11,
+      "event_recall": 0.55,
+      "alert_precision": 0.1279,
+      "alerts_per_day": 1.4098,
+      "false_alerts_per_day": 1.2295,
+      "lead_minutes": {
+        "15": 3,
+        "30": 4,
+        "45": 2,
+        "60": 2
+      }
+    },
+    "logistic": {
+      "alerts": 57,
+      "events_detected": 9,
+      "event_recall": 0.45,
+      "alert_precision": 0.1579,
+      "alerts_per_day": 0.9344,
+      "false_alerts_per_day": 0.7869,
+      "lead_minutes": {
+        "15": 5,
+        "30": 2,
+        "45": 0,
+        "60": 2
+      }
+    },
+    "boosted": {
+      "alerts": 76,
+      "events_detected": 14,
+      "event_recall": 0.7,
+      "alert_precision": 0.1842,
+      "alerts_per_day": 1.2459,
+      "false_alerts_per_day": 1.0164,
+      "lead_minutes": {
+        "15": 6,
+        "30": 4,
+        "45": 2,
+        "60": 2
+      }
+    }
+  },
+  "holdout_events": [
+    "2018-11-09 09:00:00",
+    "2018-11-12 16:00:00",
+    "2018-11-12 18:45:00",
+    "2018-11-13 08:30:00",
+    "2018-11-15 09:15:00",
+    "2018-11-15 11:00:00",
+    "2018-11-17 08:45:00",
+    "2018-11-17 14:00:00",
+    "2018-11-21 16:30:00",
+    "2018-11-21 18:30:00",
+    "2018-11-22 08:45:00",
+    "2018-11-27 09:30:00",
+    "2018-11-27 13:30:00",
+    "2018-11-29 09:30:00",
+    "2018-12-14 13:45:00",
+    "2018-12-14 16:30:00",
+    "2018-12-18 15:45:00",
+    "2018-12-19 11:15:00",
+    "2018-12-19 14:15:00",
+    "2018-12-19 15:30:00"
+  ],
+  "selected_alerts": [
+    {
+      "issue_time": "2018-11-01 09:30:00",
+      "onset_time": "",
+      "score": 0.07605298299862451,
+      "latest_kwh": 52.06
+    },
+    {
+      "issue_time": "2018-11-01 10:30:00",
+      "onset_time": "",
+      "score": 0.07435448914787243,
+      "latest_kwh": 56.52
+    },
+    {
+      "issue_time": "2018-11-01 12:00:00",
+      "onset_time": "",
+      "score": 0.10710064192676702,
+      "latest_kwh": 89.42
+    },
+    {
+      "issue_time": "2018-11-03 11:00:00",
+      "onset_time": "",
+      "score": 0.09541286085615677,
+      "latest_kwh": 92.59
+    },
+    {
+      "issue_time": "2018-11-04 10:45:00",
+      "onset_time": "",
+      "score": 0.08321861860956103,
+      "latest_kwh": 91.73
+    },
+    {
+      "issue_time": "2018-11-04 11:45:00",
+      "onset_time": "",
+      "score": 0.10288150763190412,
+      "latest_kwh": 93.31
+    },
+    {
+      "issue_time": "2018-11-05 08:30:00",
+      "onset_time": "",
+      "score": 0.07653761742344257,
+      "latest_kwh": 94.86
+    },
+    {
+      "issue_time": "2018-11-05 09:30:00",
+      "onset_time": "",
+      "score": 0.0777153263253962,
+      "latest_kwh": 73.48
+    },
+    {
+      "issue_time": "2018-11-05 11:00:00",
+      "onset_time": "",
+      "score": 0.07477885494837468,
+      "latest_kwh": 64.3
+    },
+    {
+      "issue_time": "2018-11-06 11:15:00",
+      "onset_time": "",
+      "score": 0.07661141871928294,
+      "latest_kwh": 85.75
+    },
+    {
+      "issue_time": "2018-11-09 09:45:00",
+      "onset_time": "",
+      "score": 0.11140125463128006,
+      "latest_kwh": 83.63
+    },
+    {
+      "issue_time": "2018-11-09 10:45:00",
+      "onset_time": "",
+      "score": 0.10029067957587873,
+      "latest_kwh": 55.98
+    },
+    {
+      "issue_time": "2018-11-13 09:15:00",
+      "onset_time": "",
+      "score": 0.13289262025331083,
+      "latest_kwh": 92.16
+    },
+    {
+      "issue_time": "2018-11-13 10:15:00",
+      "onset_time": "",
+      "score": 0.2166673663866278,
+      "latest_kwh": 87.55
+    },
+    {
+      "issue_time": "2018-11-13 11:30:00",
+      "onset_time": "",
+      "score": 0.2006386146118718,
+      "latest_kwh": 84.17
+    },
+    {
+      "issue_time": "2018-11-13 12:30:00",
+      "onset_time": "",
+      "score": 0.09802073510258343,
+      "latest_kwh": 31.14
+    },
+    {
+      "issue_time": "2018-11-13 13:30:00",
+      "onset_time": "",
+      "score": 0.09624270897429048,
+      "latest_kwh": 82.26
+    },
+    {
+      "issue_time": "2018-11-14 09:00:00",
+      "onset_time": "",
+      "score": 0.0788302672703127,
+      "latest_kwh": 95.18
+    },
+    {
+      "issue_time": "2018-11-14 10:00:00",
+      "onset_time": "",
+      "score": 0.15387977297876582,
+      "latest_kwh": 76.43
+    },
+    {
+      "issue_time": "2018-11-14 11:00:00",
+      "onset_time": "",
+      "score": 0.1604084522542437,
+      "latest_kwh": 75.2
+    },
+    {
+      "issue_time": "2018-11-14 12:00:00",
+      "onset_time": "",
+      "score": 0.0749012420834052,
+      "latest_kwh": 52.02
+    },
+    {
+      "issue_time": "2018-11-15 10:30:00",
+      "onset_time": "2018-11-15 11:00:00",
+      "score": 0.24095742348016413,
+      "latest_kwh": 88.42
+    },
+    {
+      "issue_time": "2018-11-15 12:00:00",
+      "onset_time": "",
+      "score": 0.19495847963452587,
+      "latest_kwh": 97.24
+    },
+    {
+      "issue_time": "2018-11-15 13:00:00",
+      "onset_time": "",
+      "score": 0.09583835872791716,
+      "latest_kwh": 4.54
+    },
+    {
+      "issue_time": "2018-11-17 10:45:00",
+      "onset_time": "",
+      "score": 0.2711930992395884,
+      "latest_kwh": 100.87
+    },
+    {
+      "issue_time": "2018-11-17 12:00:00",
+      "onset_time": "",
+      "score": 0.13414957658807236,
+      "latest_kwh": 78.73
+    },
+    {
+      "issue_time": "2018-11-17 13:00:00",
+      "onset_time": "2018-11-17 14:00:00",
+      "score": 0.08722277035942186,
+      "latest_kwh": 4.79
+    },
+    {
+      "issue_time": "2018-11-17 14:45:00",
+      "onset_time": "",
+      "score": 0.08444780181563503,
+      "latest_kwh": 100.01
+    },
+    {
+      "issue_time": "2018-11-21 11:30:00",
+      "onset_time": "",
+      "score": 0.10655871687840744,
+      "latest_kwh": 96.26
+    },
+    {
+      "issue_time": "2018-11-22 08:30:00",
+      "onset_time": "2018-11-22 08:45:00",
+      "score": 0.08907307726992315,
+      "latest_kwh": 101.48
+    },
+    {
+      "issue_time": "2018-11-22 11:30:00",
+      "onset_time": "",
+      "score": 0.36136885416363046,
+      "latest_kwh": 96.62
+    },
+    {
+      "issue_time": "2018-11-22 12:30:00",
+      "onset_time": "",
+      "score": 0.19537325296017638,
+      "latest_kwh": 6.44
+    },
+    {
+      "issue_time": "2018-11-22 13:30:00",
+      "onset_time": "",
+      "score": 0.20545817572608915,
+      "latest_kwh": 75.35
+    },
+    {
+      "issue_time": "2018-11-22 14:30:00",
+      "onset_time": "",
+      "score": 0.09047128809014501,
+      "latest_kwh": 89.06
+    },
+    {
+      "issue_time": "2018-11-23 10:00:00",
+      "onset_time": "",
+      "score": 0.09468378473866837,
+      "latest_kwh": 75.67
+    },
+    {
+      "issue_time": "2018-11-23 11:15:00",
+      "onset_time": "",
+      "score": 0.08380521111317686,
+      "latest_kwh": 73.66
+    },
+    {
+      "issue_time": "2018-11-26 09:15:00",
+      "onset_time": "",
+      "score": 0.09522137943072248,
+      "latest_kwh": 93.31
+    },
+    {
+      "issue_time": "2018-11-26 10:15:00",
+      "onset_time": "",
+      "score": 0.0959217667973574,
+      "latest_kwh": 64.55
+    },
+    {
+      "issue_time": "2018-11-26 11:15:00",
+      "onset_time": "",
+      "score": 0.11878010801607242,
+      "latest_kwh": 82.66
+    },
+    {
+      "issue_time": "2018-11-27 12:15:00",
+      "onset_time": "",
+      "score": 0.09813850554202222,
+      "latest_kwh": 7.81
+    },
+    {
+      "issue_time": "2018-11-27 13:15:00",
+      "onset_time": "2018-11-27 13:30:00",
+      "score": 0.28665981628983184,
+      "latest_kwh": 71.06
+    },
+    {
+      "issue_time": "2018-11-27 14:15:00",
+      "onset_time": "",
+      "score": 0.16719357210233476,
+      "latest_kwh": 93.46
+    },
+    {
+      "issue_time": "2018-11-27 15:15:00",
+      "onset_time": "",
+      "score": 0.09383251952222017,
+      "latest_kwh": 81.58
+    },
+    {
+      "issue_time": "2018-11-29 09:00:00",
+      "onset_time": "2018-11-29 09:30:00",
+      "score": 0.08059492843009654,
+      "latest_kwh": 100.58
+    },
+    {
+      "issue_time": "2018-11-29 10:45:00",
+      "onset_time": "",
+      "score": 0.23672280426469483,
+      "latest_kwh": 93.02
+    },
+    {
+      "issue_time": "2018-11-29 11:45:00",
+      "onset_time": "",
+      "score": 0.15828708136438868,
+      "latest_kwh": 64.58
+    },
+    {
+      "issue_time": "2018-12-13 10:45:00",
+      "onset_time": "",
+      "score": 0.0882436829539682,
+      "latest_kwh": 85.43
+    },
+    {
+      "issue_time": "2018-12-14 09:15:00",
+      "onset_time": "",
+      "score": 0.11844639983795376,
+      "latest_kwh": 93.67
+    },
+    {
+      "issue_time": "2018-12-14 10:45:00",
+      "onset_time": "",
+      "score": 0.2644309075571047,
+      "latest_kwh": 92.81
+    },
+    {
+      "issue_time": "2018-12-14 11:45:00",
+      "onset_time": "",
+      "score": 0.20183182377743755,
+      "latest_kwh": 88.85
+    },
+    {
+      "issue_time": "2018-12-14 12:45:00",
+      "onset_time": "2018-12-14 13:45:00",
+      "score": 0.10112962048182127,
+      "latest_kwh": 9.61
+    },
+    {
+      "issue_time": "2018-12-14 14:45:00",
+      "onset_time": "",
+      "score": 0.08733050629309552,
+      "latest_kwh": 84.74
+    },
+    {
+      "issue_time": "2018-12-19 11:00:00",
+      "onset_time": "2018-12-19 11:15:00",
+      "score": 0.07424274246944725,
+      "latest_kwh": 83.09
+    },
+    {
+      "issue_time": "2018-12-19 12:00:00",
+      "onset_time": "",
+      "score": 0.1785366769270334,
+      "latest_kwh": 101.99
+    },
+    {
+      "issue_time": "2018-12-19 13:00:00",
+      "onset_time": "",
+      "score": 0.08241252289023991,
+      "latest_kwh": 6.98
+    },
+    {
+      "issue_time": "2018-12-19 14:00:00",
+      "onset_time": "2018-12-19 14:15:00",
+      "score": 0.1104462229260075,
+      "latest_kwh": 98.03
+    },
+    {
+      "issue_time": "2018-12-19 15:15:00",
+      "onset_time": "2018-12-19 15:30:00",
+      "score": 0.1213174543998159,
+      "latest_kwh": 101.38
+    }
+  ]
+}

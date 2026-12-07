@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Peak warning">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Logistic validation training data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Logistic validation scoring data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Logistic validation training label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Logistic validation scoring label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="Logistic validation learner" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Logistic validation score" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Logistic validation export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\logistic_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Logistic validation training data" from_port="output" to_op="Logistic validation training label" to_port="example set input" />
+      <connect from_op="Logistic validation scoring data" from_port="output" to_op="Logistic validation scoring label" to_port="example set input" />
+      <connect from_op="Logistic validation training label" from_port="example set output" to_op="Logistic validation learner" to_port="training set" />
+      <connect from_op="Logistic validation learner" from_port="model" to_op="Logistic validation score" to_port="model" />
+      <connect from_op="Logistic validation scoring label" from_port="example set output" to_op="Logistic validation score" to_port="unlabelled data" />
+      <connect from_op="Logistic validation score" from_port="labelled data" to_op="Logistic validation export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Logistic test training data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Logistic test scoring data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Logistic test training label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Logistic test scoring label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="Logistic test learner" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Logistic test score" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Logistic test export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\logistic_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Logistic test training data" from_port="output" to_op="Logistic test training label" to_port="example set input" />
+      <connect from_op="Logistic test scoring data" from_port="output" to_op="Logistic test scoring label" to_port="example set input" />
+      <connect from_op="Logistic test training label" from_port="example set output" to_op="Logistic test learner" to_port="training set" />
+      <connect from_op="Logistic test learner" from_port="model" to_op="Logistic test score" to_port="model" />
+      <connect from_op="Logistic test scoring label" from_port="example set output" to_op="Logistic test score" to_port="unlabelled data" />
+      <connect from_op="Logistic test score" from_port="labelled data" to_op="Logistic test export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Boosted validation training data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Boosted validation scoring data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Boosted validation training label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Boosted validation scoring label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="Boosted validation learner">
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Boosted validation score" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Boosted validation export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\boosted_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Boosted validation training data" from_port="output" to_op="Boosted validation training label" to_port="example set input" />
+      <connect from_op="Boosted validation scoring data" from_port="output" to_op="Boosted validation scoring label" to_port="example set input" />
+      <connect from_op="Boosted validation training label" from_port="example set output" to_op="Boosted validation learner" to_port="training set" />
+      <connect from_op="Boosted validation learner" from_port="model" to_op="Boosted validation score" to_port="model" />
+      <connect from_op="Boosted validation scoring label" from_port="example set output" to_op="Boosted validation score" to_port="unlabelled data" />
+      <connect from_op="Boosted validation score" from_port="labelled data" to_op="Boosted validation export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Boosted test training data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Boosted test scoring data">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\inputs\test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Boosted test training label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="Boosted test scoring label">
+        <parameter key="attribute_name" value="peak_within_hour" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="Boosted test learner">
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Boosted test score" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Boosted test export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\boosted_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Boosted test training data" from_port="output" to_op="Boosted test training label" to_port="example set input" />
+      <connect from_op="Boosted test scoring data" from_port="output" to_op="Boosted test scoring label" to_port="example set input" />
+      <connect from_op="Boosted test training label" from_port="example set output" to_op="Boosted test learner" to_port="training set" />
+      <connect from_op="Boosted test learner" from_port="model" to_op="Boosted test score" to_port="model" />
+      <connect from_op="Boosted test scoring label" from_port="example set output" to_op="Boosted test score" to_port="unlabelled data" />
+      <connect from_op="Boosted test score" from_port="labelled data" to_op="Boosted test export" to_port="input" />
+    </process>
+  </operator>
+</process>
