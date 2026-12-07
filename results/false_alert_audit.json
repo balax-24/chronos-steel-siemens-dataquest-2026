@@ -1,0 +1,95 @@
+{
+  "walk_forward_native_lead_time": {
+    "true_positives": 11,
+    "false_alerts": 156,
+    "crossed_threshold_transiently": 79,
+    "near_peak_90kwh": 111,
+    "quiet_under_60kwh": 21,
+    "idle_shutdown_regime": 0,
+    "next_1h_max_median_kwh": 108.81,
+    "next_1h_max_q25_kwh": 78.75,
+    "next_1h_max_q75_kwh": 117.64
+  },
+  "holdout_false_alert_anatomy": {
+    "python_boosted": {
+      "total_alerts": 95,
+      "events_detected": 13,
+      "false_alerts": 82,
+      "shutdown_regime_false_alerts": 3,
+      "idle_4h_false_alerts": 28,
+      "dec20_31_holiday_false_alerts": 11,
+      "transient_threshold_crossings": 23,
+      "near_peak_90kwh": 31
+    },
+    "rapidminer_logistic": {
+      "total_alerts": 57,
+      "events_detected": 9,
+      "false_alerts": 48,
+      "shutdown_regime_false_alerts": 0,
+      "idle_4h_false_alerts": 0,
+      "dec20_31_holiday_false_alerts": 0,
+      "transient_threshold_crossings": 13,
+      "near_peak_90kwh": 21
+    }
+  },
+  "holdout_transient_spike_rows": 153,
+  "holdout_below_threshold_rows": 5680,
+  "strict_max_negative_cutoff": {
+    "monthly": [
+      {
+        "month": 5,
+        "cutoff": 0.31980733990926935,
+        "events": 2,
+        "hits": 0,
+        "alerts": 1,
+        "false_alerts": 1
+      },
+      {
+        "month": 6,
+        "cutoff": 0.45035994359538306,
+        "events": 1,
+        "hits": 0,
+        "alerts": 0,
+        "false_alerts": 0
+      },
+      {
+        "month": 7,
+        "cutoff": 0.2862314103340316,
+        "events": 1,
+        "hits": 0,
+        "alerts": 1,
+        "false_alerts": 1
+      },
+      {
+        "month": 8,
+        "cutoff": 0.30399289165441856,
+        "events": 3,
+        "hits": 0,
+        "alerts": 1,
+        "false_alerts": 1
+      },
+      {
+        "month": 9,
+        "cutoff": 0.34199442601116525,
+        "events": 1,
+        "hits": 0,
+        "alerts": 0,
+        "false_alerts": 0
+      },
+      {
+        "month": 10,
+        "cutoff": 0.3147245907384742,
+        "events": 12,
+        "hits": 0,
+        "alerts": 3,
+        "false_alerts": 3
+      }
+    ],
+    "totals": {
+      "events": 20,
+      "hits": 0,
+      "alerts": 6,
+      "false_alerts": 6
+    }
+  }
+}

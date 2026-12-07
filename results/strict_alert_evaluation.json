@@ -1,0 +1,50 @@
+[
+  {
+    "month": 5,
+    "cutoff": 0.31980733990926935,
+    "events": 2,
+    "hits": 0,
+    "alerts": 1,
+    "false_alerts": 1
+  },
+  {
+    "month": 6,
+    "cutoff": 0.45035994359538306,
+    "events": 1,
+    "hits": 0,
+    "alerts": 0,
+    "false_alerts": 0
+  },
+  {
+    "month": 7,
+    "cutoff": 0.2862314103340316,
+    "events": 1,
+    "hits": 0,
+    "alerts": 1,
+    "false_alerts": 1
+  },
+  {
+    "month": 8,
+    "cutoff": 0.30399289165441856,
+    "events": 3,
+    "hits": 0,
+    "alerts": 1,
+    "false_alerts": 1
+  },
+  {
+    "month": 9,
+    "cutoff": 0.34199442601116525,
+    "events": 1,
+    "hits": 0,
+    "alerts": 0,
+    "false_alerts": 0
+  },
+  {
+    "month": 10,
+    "cutoff": 0.3147245907384742,
+    "events": 12,
+    "hits": 0,
+    "alerts": 3,
+    "false_alerts": 3
+  }
+]
