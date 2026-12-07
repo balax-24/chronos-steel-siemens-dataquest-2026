@@ -1,0 +1,666 @@
+{
+  "folds": [
+    {
+      "month": "2018-05",
+      "days": 31,
+      "eligible_events": 2,
+      "calibration_events": 0,
+      "training_peak_kwh": 111.78,
+      "calibration_alert_cap": 42,
+      "reserve_cutoff": 0.04265888983877894,
+      "policies": {
+        "original_sudden_rise": {
+          "cutoff": 37.870000000000005,
+          "alerts": 35,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 1.129,
+          "false_alerts_per_day": 1.129,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "ramp_15m_kwh": {
+          "cutoff": 38.43791999999997,
+          "alerts": 35,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 1.129,
+          "false_alerts_per_day": 1.129,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "binary": {
+          "cutoff": 0.017762337999633636,
+          "alerts": 72,
+          "events_detected": 1,
+          "event_recall": 0.5,
+          "alert_precision": 0.0139,
+          "alerts_per_day": 2.3226,
+          "false_alerts_per_day": 2.2903,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 1,
+            "60": 0
+          }
+        },
+        "lead_aware": {
+          "cutoff": 0.007742322841303267,
+          "alerts": 60,
+          "events_detected": 1,
+          "event_recall": 0.5,
+          "alert_precision": 0.0167,
+          "alerts_per_day": 1.9355,
+          "false_alerts_per_day": 1.9032,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 1,
+            "60": 0
+          }
+        },
+        "lead_aware_capped": {
+          "cutoff": 0.007742322841303267,
+          "alerts": 29,
+          "events_detected": 1,
+          "event_recall": 0.5,
+          "alert_precision": 0.0345,
+          "alerts_per_day": 0.9355,
+          "false_alerts_per_day": 0.9032,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 1,
+            "60": 0
+          }
+        },
+        "lead_aware_reserved": {
+          "cutoff": 0.007742322841303267,
+          "alerts": 22,
+          "events_detected": 2,
+          "event_recall": 1.0,
+          "alert_precision": 0.0909,
+          "alerts_per_day": 0.7097,
+          "false_alerts_per_day": 0.6452,
+          "lead_minutes": {
+            "15": 1,
+            "30": 0,
+            "45": 0,
+            "60": 1
+          }
+        }
+      }
+    },
+    {
+      "month": "2018-06",
+      "days": 30,
+      "eligible_events": 1,
+      "calibration_events": 6,
+      "training_peak_kwh": 108.04,
+      "calibration_alert_cap": 43,
+      "reserve_cutoff": 0.19104645929195666,
+      "policies": {
+        "original_sudden_rise": {
+          "cutoff": 37.76,
+          "alerts": 20,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.6667,
+          "false_alerts_per_day": 0.6667,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "ramp_15m_kwh": {
+          "cutoff": 32.03144,
+          "alerts": 43,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 1.4333,
+          "false_alerts_per_day": 1.4333,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "binary": {
+          "cutoff": 0.15181674818688723,
+          "alerts": 7,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.2333,
+          "false_alerts_per_day": 0.2333,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware": {
+          "cutoff": 0.05991492400158923,
+          "alerts": 9,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.3,
+          "false_alerts_per_day": 0.3,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware_capped": {
+          "cutoff": 0.05991492400158923,
+          "alerts": 8,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.2667,
+          "false_alerts_per_day": 0.2667,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware_reserved": {
+          "cutoff": 0.05991492400158923,
+          "alerts": 7,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.2333,
+          "false_alerts_per_day": 0.2333,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        }
+      }
+    },
+    {
+      "month": "2018-07",
+      "days": 31,
+      "eligible_events": 1,
+      "calibration_events": 1,
+      "training_peak_kwh": 106.88,
+      "calibration_alert_cap": 42,
+      "reserve_cutoff": 0.6638879395203366,
+      "policies": {
+        "original_sudden_rise": {
+          "cutoff": 37.55,
+          "alerts": 23,
+          "events_detected": 1,
+          "event_recall": 1.0,
+          "alert_precision": 0.0435,
+          "alerts_per_day": 0.7419,
+          "false_alerts_per_day": 0.7097,
+          "lead_minutes": {
+            "15": 1,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "ramp_15m_kwh": {
+          "cutoff": 75.88000000000001,
+          "alerts": 0,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.0,
+          "false_alerts_per_day": 0.0,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "binary": {
+          "cutoff": 0.0693411256684865,
+          "alerts": 15,
+          "events_detected": 1,
+          "event_recall": 1.0,
+          "alert_precision": 0.0667,
+          "alerts_per_day": 0.4839,
+          "false_alerts_per_day": 0.4516,
+          "lead_minutes": {
+            "15": 1,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware": {
+          "cutoff": 0.6638879395203366,
+          "alerts": 0,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.0,
+          "false_alerts_per_day": 0.0,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware_capped": {
+          "cutoff": 0.6638879395203366,
+          "alerts": 0,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.0,
+          "false_alerts_per_day": 0.0,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware_reserved": {
+          "cutoff": 0.6638879395203366,
+          "alerts": 0,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.0,
+          "false_alerts_per_day": 0.0,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        }
+      }
+    },
+    {
+      "month": "2018-08",
+      "days": 31,
+      "eligible_events": 3,
+      "calibration_events": 1,
+      "training_peak_kwh": 104.62,
+      "calibration_alert_cap": 43,
+      "reserve_cutoff": 0.029579154889905028,
+      "policies": {
+        "original_sudden_rise": {
+          "cutoff": 30.099999999999994,
+          "alerts": 46,
+          "events_detected": 1,
+          "event_recall": 0.3333,
+          "alert_precision": 0.0217,
+          "alerts_per_day": 1.4839,
+          "false_alerts_per_day": 1.4516,
+          "lead_minutes": {
+            "15": 0,
+            "30": 1,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "ramp_15m_kwh": {
+          "cutoff": 52.383173333333474,
+          "alerts": 14,
+          "events_detected": 1,
+          "event_recall": 0.3333,
+          "alert_precision": 0.0714,
+          "alerts_per_day": 0.4516,
+          "false_alerts_per_day": 0.4194,
+          "lead_minutes": {
+            "15": 0,
+            "30": 1,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "binary": {
+          "cutoff": 0.04026707414094999,
+          "alerts": 40,
+          "events_detected": 3,
+          "event_recall": 1.0,
+          "alert_precision": 0.075,
+          "alerts_per_day": 1.2903,
+          "false_alerts_per_day": 1.1935,
+          "lead_minutes": {
+            "15": 0,
+            "30": 2,
+            "45": 0,
+            "60": 1
+          }
+        },
+        "lead_aware": {
+          "cutoff": 0.008441809625899984,
+          "alerts": 54,
+          "events_detected": 3,
+          "event_recall": 1.0,
+          "alert_precision": 0.0556,
+          "alerts_per_day": 1.7419,
+          "false_alerts_per_day": 1.6452,
+          "lead_minutes": {
+            "15": 0,
+            "30": 2,
+            "45": 0,
+            "60": 1
+          }
+        },
+        "lead_aware_capped": {
+          "cutoff": 0.008441809625899984,
+          "alerts": 30,
+          "events_detected": 1,
+          "event_recall": 0.3333,
+          "alert_precision": 0.0333,
+          "alerts_per_day": 0.9677,
+          "false_alerts_per_day": 0.9355,
+          "lead_minutes": {
+            "15": 0,
+            "30": 1,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware_reserved": {
+          "cutoff": 0.008441809625899984,
+          "alerts": 24,
+          "events_detected": 1,
+          "event_recall": 0.3333,
+          "alert_precision": 0.0417,
+          "alerts_per_day": 0.7742,
+          "false_alerts_per_day": 0.7419,
+          "lead_minutes": {
+            "15": 0,
+            "30": 1,
+            "45": 0,
+            "60": 0
+          }
+        }
+      }
+    },
+    {
+      "month": "2018-09",
+      "days": 30,
+      "eligible_events": 1,
+      "calibration_events": 4,
+      "training_peak_kwh": 102.82,
+      "calibration_alert_cap": 43,
+      "reserve_cutoff": 0.10713307648833903,
+      "policies": {
+        "original_sudden_rise": {
+          "cutoff": 29.770000000000003,
+          "alerts": 24,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.8,
+          "false_alerts_per_day": 0.8,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "ramp_15m_kwh": {
+          "cutoff": 53.855199999999876,
+          "alerts": 4,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.1333,
+          "false_alerts_per_day": 0.1333,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "binary": {
+          "cutoff": 0.08029904277462918,
+          "alerts": 29,
+          "events_detected": 1,
+          "event_recall": 1.0,
+          "alert_precision": 0.0345,
+          "alerts_per_day": 0.9667,
+          "false_alerts_per_day": 0.9333,
+          "lead_minutes": {
+            "15": 1,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware": {
+          "cutoff": 0.024681334085899374,
+          "alerts": 23,
+          "events_detected": 1,
+          "event_recall": 1.0,
+          "alert_precision": 0.0435,
+          "alerts_per_day": 0.7667,
+          "false_alerts_per_day": 0.7333,
+          "lead_minutes": {
+            "15": 1,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware_capped": {
+          "cutoff": 0.024681334085899374,
+          "alerts": 14,
+          "events_detected": 1,
+          "event_recall": 1.0,
+          "alert_precision": 0.0714,
+          "alerts_per_day": 0.4667,
+          "false_alerts_per_day": 0.4333,
+          "lead_minutes": {
+            "15": 1,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        },
+        "lead_aware_reserved": {
+          "cutoff": 0.024681334085899374,
+          "alerts": 9,
+          "events_detected": 0,
+          "event_recall": 0.0,
+          "alert_precision": 0.0,
+          "alerts_per_day": 0.3,
+          "false_alerts_per_day": 0.3,
+          "lead_minutes": {
+            "15": 0,
+            "30": 0,
+            "45": 0,
+            "60": 0
+          }
+        }
+      }
+    },
+    {
+      "month": "2018-10",
+      "days": 31,
+      "eligible_events": 12,
+      "calibration_events": 2,
+      "training_peak_kwh": 102.02,
+      "calibration_alert_cap": 42,
+      "reserve_cutoff": 0.07694243835232514,
+      "policies": {
+        "original_sudden_rise": {
+          "cutoff": 27.929999999999996,
+          "alerts": 58,
+          "events_detected": 7,
+          "event_recall": 0.5833,
+          "alert_precision": 0.1207,
+          "alerts_per_day": 1.871,
+          "false_alerts_per_day": 1.6452,
+          "lead_minutes": {
+            "15": 3,
+            "30": 1,
+            "45": 2,
+            "60": 1
+          }
+        },
+        "ramp_15m_kwh": {
+          "cutoff": 28.13456000000001,
+          "alerts": 57,
+          "events_detected": 7,
+          "event_recall": 0.5833,
+          "alert_precision": 0.1228,
+          "alerts_per_day": 1.8387,
+          "false_alerts_per_day": 1.6129,
+          "lead_minutes": {
+            "15": 3,
+            "30": 1,
+            "45": 2,
+            "60": 1
+          }
+        },
+        "binary": {
+          "cutoff": 0.10267229604113859,
+          "alerts": 31,
+          "events_detected": 4,
+          "event_recall": 0.3333,
+          "alert_precision": 0.129,
+          "alerts_per_day": 1.0,
+          "false_alerts_per_day": 0.871,
+          "lead_minutes": {
+            "15": 1,
+            "30": 0,
+            "45": 2,
+            "60": 1
+          }
+        },
+        "lead_aware": {
+          "cutoff": 0.01362727098664948,
+          "alerts": 67,
+          "events_detected": 8,
+          "event_recall": 0.6667,
+          "alert_precision": 0.1194,
+          "alerts_per_day": 2.1613,
+          "false_alerts_per_day": 1.9032,
+          "lead_minutes": {
+            "15": 3,
+            "30": 3,
+            "45": 1,
+            "60": 1
+          }
+        },
+        "lead_aware_capped": {
+          "cutoff": 0.01362727098664948,
+          "alerts": 35,
+          "events_detected": 4,
+          "event_recall": 0.3333,
+          "alert_precision": 0.1143,
+          "alerts_per_day": 1.129,
+          "false_alerts_per_day": 1.0,
+          "lead_minutes": {
+            "15": 0,
+            "30": 1,
+            "45": 1,
+            "60": 2
+          }
+        },
+        "lead_aware_reserved": {
+          "cutoff": 0.01362727098664948,
+          "alerts": 23,
+          "events_detected": 4,
+          "event_recall": 0.3333,
+          "alert_precision": 0.1739,
+          "alerts_per_day": 0.7419,
+          "false_alerts_per_day": 0.6129,
+          "lead_minutes": {
+            "15": 1,
+            "30": 1,
+            "45": 1,
+            "60": 1
+          }
+        }
+      }
+    }
+  ],
+  "totals": {
+    "original_sudden_rise": {
+      "events_detected": 9,
+      "eligible_events": 20,
+      "early_hits": 5,
+      "alerts": 206,
+      "false_alerts": 197,
+      "precision": 0.0437,
+      "false_alerts_per_day": 1.0707
+    },
+    "ramp_15m_kwh": {
+      "events_detected": 8,
+      "eligible_events": 20,
+      "early_hits": 5,
+      "alerts": 153,
+      "false_alerts": 145,
+      "precision": 0.0523,
+      "false_alerts_per_day": 0.788
+    },
+    "binary": {
+      "events_detected": 10,
+      "eligible_events": 20,
+      "early_hits": 7,
+      "alerts": 194,
+      "false_alerts": 184,
+      "precision": 0.0515,
+      "false_alerts_per_day": 1.0
+    },
+    "lead_aware": {
+      "events_detected": 13,
+      "eligible_events": 20,
+      "early_hits": 9,
+      "alerts": 213,
+      "false_alerts": 200,
+      "precision": 0.061,
+      "false_alerts_per_day": 1.087
+    },
+    "lead_aware_capped": {
+      "events_detected": 7,
+      "eligible_events": 20,
+      "early_hits": 6,
+      "alerts": 116,
+      "false_alerts": 109,
+      "precision": 0.0603,
+      "false_alerts_per_day": 0.5924
+    },
+    "lead_aware_reserved": {
+      "events_detected": 7,
+      "eligible_events": 20,
+      "early_hits": 5,
+      "alerts": 85,
+      "false_alerts": 78,
+      "precision": 0.0824,
+      "false_alerts_per_day": 0.4239
+    }
+  }
+}

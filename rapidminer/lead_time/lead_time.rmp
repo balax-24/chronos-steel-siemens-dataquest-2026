@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Lead-time walk-forward evaluation">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="05 calibration train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_05_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="05 calibration input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_05_calibration.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="05 calibration train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="05 calibration input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="05 calibration boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="05 calibration apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="05 calibration export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_05_calibration_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="05 calibration train" from_port="output" to_op="05 calibration train label" to_port="example set input" />
+      <connect from_op="05 calibration input" from_port="output" to_op="05 calibration input label" to_port="example set input" />
+      <connect from_op="05 calibration train label" from_port="example set output" to_op="05 calibration boosted trees" to_port="training set" />
+      <connect from_op="05 calibration boosted trees" from_port="model" to_op="05 calibration apply" to_port="model" />
+      <connect from_op="05 calibration input label" from_port="example set output" to_op="05 calibration apply" to_port="unlabelled data" />
+      <connect from_op="05 calibration apply" from_port="labelled data" to_op="05 calibration export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="05 score train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_05_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="05 score input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_05_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="05 score train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="05 score input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="05 score boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="05 score apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="05 score export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_05_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="05 score train" from_port="output" to_op="05 score train label" to_port="example set input" />
+      <connect from_op="05 score input" from_port="output" to_op="05 score input label" to_port="example set input" />
+      <connect from_op="05 score train label" from_port="example set output" to_op="05 score boosted trees" to_port="training set" />
+      <connect from_op="05 score boosted trees" from_port="model" to_op="05 score apply" to_port="model" />
+      <connect from_op="05 score input label" from_port="example set output" to_op="05 score apply" to_port="unlabelled data" />
+      <connect from_op="05 score apply" from_port="labelled data" to_op="05 score export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="06 calibration train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_06_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="06 calibration input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_06_calibration.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="06 calibration train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="06 calibration input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="06 calibration boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="06 calibration apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="06 calibration export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_06_calibration_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="06 calibration train" from_port="output" to_op="06 calibration train label" to_port="example set input" />
+      <connect from_op="06 calibration input" from_port="output" to_op="06 calibration input label" to_port="example set input" />
+      <connect from_op="06 calibration train label" from_port="example set output" to_op="06 calibration boosted trees" to_port="training set" />
+      <connect from_op="06 calibration boosted trees" from_port="model" to_op="06 calibration apply" to_port="model" />
+      <connect from_op="06 calibration input label" from_port="example set output" to_op="06 calibration apply" to_port="unlabelled data" />
+      <connect from_op="06 calibration apply" from_port="labelled data" to_op="06 calibration export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="06 score train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_06_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="06 score input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_06_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="06 score train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="06 score input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="06 score boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="06 score apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="06 score export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_06_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="06 score train" from_port="output" to_op="06 score train label" to_port="example set input" />
+      <connect from_op="06 score input" from_port="output" to_op="06 score input label" to_port="example set input" />
+      <connect from_op="06 score train label" from_port="example set output" to_op="06 score boosted trees" to_port="training set" />
+      <connect from_op="06 score boosted trees" from_port="model" to_op="06 score apply" to_port="model" />
+      <connect from_op="06 score input label" from_port="example set output" to_op="06 score apply" to_port="unlabelled data" />
+      <connect from_op="06 score apply" from_port="labelled data" to_op="06 score export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="07 calibration train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_07_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="07 calibration input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_07_calibration.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="07 calibration train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="07 calibration input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="07 calibration boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="07 calibration apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="07 calibration export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_07_calibration_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="07 calibration train" from_port="output" to_op="07 calibration train label" to_port="example set input" />
+      <connect from_op="07 calibration input" from_port="output" to_op="07 calibration input label" to_port="example set input" />
+      <connect from_op="07 calibration train label" from_port="example set output" to_op="07 calibration boosted trees" to_port="training set" />
+      <connect from_op="07 calibration boosted trees" from_port="model" to_op="07 calibration apply" to_port="model" />
+      <connect from_op="07 calibration input label" from_port="example set output" to_op="07 calibration apply" to_port="unlabelled data" />
+      <connect from_op="07 calibration apply" from_port="labelled data" to_op="07 calibration export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="07 score train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_07_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="07 score input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_07_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="07 score train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="07 score input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="07 score boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="07 score apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="07 score export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_07_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="07 score train" from_port="output" to_op="07 score train label" to_port="example set input" />
+      <connect from_op="07 score input" from_port="output" to_op="07 score input label" to_port="example set input" />
+      <connect from_op="07 score train label" from_port="example set output" to_op="07 score boosted trees" to_port="training set" />
+      <connect from_op="07 score boosted trees" from_port="model" to_op="07 score apply" to_port="model" />
+      <connect from_op="07 score input label" from_port="example set output" to_op="07 score apply" to_port="unlabelled data" />
+      <connect from_op="07 score apply" from_port="labelled data" to_op="07 score export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="08 calibration train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_08_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="08 calibration input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_08_calibration.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="08 calibration train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="08 calibration input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="08 calibration boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="08 calibration apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="08 calibration export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_08_calibration_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="08 calibration train" from_port="output" to_op="08 calibration train label" to_port="example set input" />
+      <connect from_op="08 calibration input" from_port="output" to_op="08 calibration input label" to_port="example set input" />
+      <connect from_op="08 calibration train label" from_port="example set output" to_op="08 calibration boosted trees" to_port="training set" />
+      <connect from_op="08 calibration boosted trees" from_port="model" to_op="08 calibration apply" to_port="model" />
+      <connect from_op="08 calibration input label" from_port="example set output" to_op="08 calibration apply" to_port="unlabelled data" />
+      <connect from_op="08 calibration apply" from_port="labelled data" to_op="08 calibration export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="08 score train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_08_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="08 score input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_08_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="08 score train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="08 score input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="08 score boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="08 score apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="08 score export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_08_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="08 score train" from_port="output" to_op="08 score train label" to_port="example set input" />
+      <connect from_op="08 score input" from_port="output" to_op="08 score input label" to_port="example set input" />
+      <connect from_op="08 score train label" from_port="example set output" to_op="08 score boosted trees" to_port="training set" />
+      <connect from_op="08 score boosted trees" from_port="model" to_op="08 score apply" to_port="model" />
+      <connect from_op="08 score input label" from_port="example set output" to_op="08 score apply" to_port="unlabelled data" />
+      <connect from_op="08 score apply" from_port="labelled data" to_op="08 score export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="09 calibration train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_09_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="09 calibration input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_09_calibration.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="09 calibration train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="09 calibration input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="09 calibration boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="09 calibration apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="09 calibration export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_09_calibration_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="09 calibration train" from_port="output" to_op="09 calibration train label" to_port="example set input" />
+      <connect from_op="09 calibration input" from_port="output" to_op="09 calibration input label" to_port="example set input" />
+      <connect from_op="09 calibration train label" from_port="example set output" to_op="09 calibration boosted trees" to_port="training set" />
+      <connect from_op="09 calibration boosted trees" from_port="model" to_op="09 calibration apply" to_port="model" />
+      <connect from_op="09 calibration input label" from_port="example set output" to_op="09 calibration apply" to_port="unlabelled data" />
+      <connect from_op="09 calibration apply" from_port="labelled data" to_op="09 calibration export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="09 score train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_09_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="09 score input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_09_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="09 score train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="09 score input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="09 score boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="09 score apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="09 score export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_09_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="09 score train" from_port="output" to_op="09 score train label" to_port="example set input" />
+      <connect from_op="09 score input" from_port="output" to_op="09 score input label" to_port="example set input" />
+      <connect from_op="09 score train label" from_port="example set output" to_op="09 score boosted trees" to_port="training set" />
+      <connect from_op="09 score boosted trees" from_port="model" to_op="09 score apply" to_port="model" />
+      <connect from_op="09 score input label" from_port="example set output" to_op="09 score apply" to_port="unlabelled data" />
+      <connect from_op="09 score apply" from_port="labelled data" to_op="09 score export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="10 calibration train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_10_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="10 calibration input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_10_calibration.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="10 calibration train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="10 calibration input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="10 calibration boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="10 calibration apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="10 calibration export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_10_calibration_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="10 calibration train" from_port="output" to_op="10 calibration train label" to_port="example set input" />
+      <connect from_op="10 calibration input" from_port="output" to_op="10 calibration input label" to_port="example set input" />
+      <connect from_op="10 calibration train label" from_port="example set output" to_op="10 calibration boosted trees" to_port="training set" />
+      <connect from_op="10 calibration boosted trees" from_port="model" to_op="10 calibration apply" to_port="model" />
+      <connect from_op="10 calibration input label" from_port="example set output" to_op="10 calibration apply" to_port="unlabelled data" />
+      <connect from_op="10 calibration apply" from_port="labelled data" to_op="10 calibration export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="10 score train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_10_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="10 score input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_10_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="10 score train label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="10 score input label">
+        <parameter key="attribute_name" value="onset_at" />
+        <parameter key="target_role" value="label" />
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="10 score boosted trees">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="2" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="10 score apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="10 score export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\lead_time\month_10_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="10 score train" from_port="output" to_op="10 score train label" to_port="example set input" />
+      <connect from_op="10 score input" from_port="output" to_op="10 score input label" to_port="example set input" />
+      <connect from_op="10 score train label" from_port="example set output" to_op="10 score boosted trees" to_port="training set" />
+      <connect from_op="10 score boosted trees" from_port="model" to_op="10 score apply" to_port="model" />
+      <connect from_op="10 score input label" from_port="example set output" to_op="10 score apply" to_port="unlabelled data" />
+      <connect from_op="10 score apply" from_port="labelled data" to_op="10 score export" to_port="input" />
+    </process>
+  </operator>
+</process>

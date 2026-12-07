@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel plant peak warning · Lead-time model</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10191d;color:#eef3f3;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:clamp(20px,5vw,60px)}
+h1{font-size:clamp(34px,7vw,66px);line-height:1.05;margin:.25em 0}
+section{margin-top:24px;padding:clamp(14px,4vw,27px);background:#17252b;border:1px solid #34505a;border-radius:14px}
+p{color:#bcd0d5} h2{margin-top:0}
+.probabilities div{display:grid;grid-template-columns:minmax(115px,190px) 1fr 58px;align-items:center;gap:8px}
+meter{width:100%;height:24px;accent-color:#91efc8}
+details{margin-top:16px} summary{color:#91efc8;cursor:pointer;font-weight:700}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px;text-align:left;border-bottom:1px solid #34505a;white-space:nowrap}
+</style>
+</head>
+<body><main>
+<p>Siemens ICX AI Studio · Historical development replay</p>
+<h1>When will the peak begin?</h1>
+<p>The system forecasts the timing of a sustained electricity peak so a shift operator can review discretionary demand.</p>
+<section><h2>Read the warning before revealing the outcome</h2>
+        <p><strong>Issue time</strong> 2018-05-23 09:30:00 &middot;
+        <strong>Latest reading</strong> 103.82 kWh &middot;
+        <strong>Peak threshold</strong> 111.78 kWh</p>
+        <p>The weighted warning score was 0.2505, above the cutoff of 0.1728.</p>
+        <div class="probabilities"><div><span>No peak within an hour</span><meter min='0' max='100' value='67.5909' aria-label='No peak within an hour'></meter><b>67.6%</b></div><div><span>15 min</span><meter min='0' max='100' value='11.3162' aria-label='15 min'></meter><b>11.3%</b></div><div><span>30 min</span><meter min='0' max='100' value='6.3601' aria-label='30 min'></meter><b>6.4%</b></div><div><span>45 min</span><meter min='0' max='100' value='8.9019' aria-label='45 min'></meter><b>8.9%</b></div><div><span>60 min</span><meter min='0' max='100' value='5.8310' aria-label='60 min'></meter><b>5.8%</b></div></div>
+        <details><summary>Reveal the next hour</summary><p>The observed peak began at
+        2018-05-23 10:15:00. This warning gave the operator
+        <strong>45 minutes</strong> of lead time.</p></details>
+    </section>
+<section><h2>May–October walk-forward evaluation</h2>
+<p>Each month uses a model trained and calibrated on earlier dates. The alert limits are evaluated alongside event recall and useful lead time.</p>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Peaks caught</th><th>30+ min early</th>
+<th>False alerts/day</th></tr></thead><tbody><tr><th scope='row'>Sudden-rise baseline</th><td>9/20</td><td>5</td><td>1.07</td></tr><tr><th scope='row'>Sudden rise, matched calibration</th><td>8/20</td><td>5</td><td>0.79</td></tr><tr><th scope='row'>Binary model, Python reference</th><td>10/20</td><td>7</td><td>1.00</td></tr><tr><th scope='row'>Native lead-time model</th><td>11/20</td><td>7</td><td>0.85</td></tr><tr><th scope='row'>Native lead time, two-alert cap</th><td>7/20</td><td>6</td><td>0.43</td></tr><tr><th scope='row'>Native lead time, reserved slot</th><td>3/20</td><td>3</td><td>0.35</td></tr></tbody></table></div>
+</section>
+</main></body></html>
