@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peak warning policy comparison</title>
+<style>body{max-width:920px;margin:5vh auto;padding:20px;background:#142229;color:#ecf4f2;font:17px/1.5 system-ui}label{display:block;margin:16px 0}input{width:min(50vw,320px);vertical-align:middle}th,td{text-align:left;padding:9px;border-bottom:1px solid #44616a}section{overflow:auto}output,strong{color:#91efc8}</style>
+<h1>Which warning policy fits the shift?</h1>
+<p>Express each consequence in units of one false-alert review. These are hypothetical operating costs. Adjust them to explore six historical evaluation months.</p>
+<label>Cost of missing a peak <input id="miss" type="range" min="1" max="100" value="20"> <output id="m"></output></label>
+<label>Cost of catching it only 15 minutes early, as a percentage of a miss <input id="late" type="range" min="0" max="100" value="50"> <output id="l"></output></label>
+<p id="result" aria-live="polite"></p>
+<section><table><thead><tr><th>Policy</th><th>Misses</th><th>15-min catches</th><th>False alerts</th><th>Total cost</th><th>Worst monthly regret/day</th></tr></thead><tbody id="rows"></tbody></table></section>
+<p>Total cost adds false-alert reviews, missed peaks and late warnings. A warning at least 30 minutes early has zero assumed penalty. Monthly regret is the extra cost per day above the lowest-cost policy for that month. The comparison includes a silent policy that misses every peak.</p>
+<script>
+const folds=FOLD_DATA;
+const policies={silent:"No warnings",original_sudden_rise:"Sudden rise",ramp_15m_kwh:"Recalibrated sudden rise",lead_aware:"Native lead-time model",lead_aware_capped:"Two-alert cap",lead_aware_reserved:"Reserved second slot"};
+const get=id=>document.getElementById(id);
+function render(){
+  const miss=Number(get("miss").value),late=Number(get("late").value)/100;
+  get("m").textContent=miss;get("l").textContent=Math.round(late*100)+"%";
+  const totals=Object.fromEntries(Object.keys(policies).map(key=>[key,{misses:0,short:0,falseAlarms:0,cost:0,regret:0}]));
+  for(const fold of folds){
+    const daily={};
+    for(const key of Object.keys(policies)){
+      const stats=fold.policies[key];
+      const hits=stats?.events_detected??0,short=stats?.lead_minutes["15"]??0;
+      const misses=fold.eligible_events-hits,falseAlarms=(stats?.alerts??0)-hits;
+      const cost=falseAlarms+miss*(misses+late*short);
+      const t=totals[key];t.misses+=misses;t.short+=short;t.falseAlarms+=falseAlarms;t.cost+=cost;
+      daily[key]=cost/fold.days;
+    }
+    const best=Math.min(...Object.values(daily));
+    for(const key of Object.keys(daily))totals[key].regret=Math.max(totals[key].regret,daily[key]-best);
+  }
+  const ranked=Object.entries(totals).sort((a,b)=>a[1].cost-b[1].cost);
+  const winners=metric=>{const best=Math.min(...ranked.map(([,t])=>t[metric]));return ranked.filter(([,t])=>Math.abs(t[metric]-best)<1e-8).map(([k])=>policies[k]).join(" / ");};
+  get("result").textContent="Lowest total cost: "+winners("cost")+". Smallest worst-month regret: "+winners("regret")+".";
+  const body=get("rows");body.replaceChildren();
+  for(const [key,t] of ranked){const row=body.insertRow();for(const value of [policies[key],t.misses,t.short,t.falseAlarms,t.cost.toFixed(1),t.regret.toFixed(2)])row.insertCell().textContent=value;}
+}
+get("miss").addEventListener("input",render);get("late").addEventListener("input",render);render();
+</script></html>
