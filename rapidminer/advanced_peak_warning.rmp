@@ -1,0 +1,255 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Advanced 64-feature multi-task peak warning">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Logistic validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Logistic validation score_in">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Logistic validation train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Logistic validation score_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="Adv Logistic validation learner">
+        <parameter key="standardize" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Adv Logistic validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Adv Logistic validation export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\adv_logistic_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Adv Logistic validation train" from_port="output" to_op="Adv Logistic validation train_role" to_port="example set input" />
+      <connect from_op="Adv Logistic validation score_in" from_port="output" to_op="Adv Logistic validation score_role" to_port="example set input" />
+      <connect from_op="Adv Logistic validation train_role" from_port="example set output" to_op="Adv Logistic validation learner" to_port="training set" />
+      <connect from_op="Adv Logistic validation learner" from_port="model" to_op="Adv Logistic validation apply" to_port="model" />
+      <connect from_op="Adv Logistic validation score_role" from_port="example set output" to_op="Adv Logistic validation apply" to_port="unlabelled data" />
+      <connect from_op="Adv Logistic validation apply" from_port="labelled data" to_op="Adv Logistic validation export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary validation score_in">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary validation train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary validation score_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary validation learner">
+        <parameter key="number_of_trees" value="160" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="35" />
+        <parameter key="learning_rate" value="0.06" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary validation export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\adv_boosted_bin_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Adv Boosted Binary validation train" from_port="output" to_op="Adv Boosted Binary validation train_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Binary validation score_in" from_port="output" to_op="Adv Boosted Binary validation score_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Binary validation train_role" from_port="example set output" to_op="Adv Boosted Binary validation learner" to_port="training set" />
+      <connect from_op="Adv Boosted Binary validation learner" from_port="model" to_op="Adv Boosted Binary validation apply" to_port="model" />
+      <connect from_op="Adv Boosted Binary validation score_role" from_port="example set output" to_op="Adv Boosted Binary validation apply" to_port="unlabelled data" />
+      <connect from_op="Adv Boosted Binary validation apply" from_port="labelled data" to_op="Adv Boosted Binary validation export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead validation score_in">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead validation train_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead validation score_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead validation learner">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="160" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="35" />
+        <parameter key="learning_rate" value="0.06" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead validation export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\adv_boosted_lead_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Adv Boosted Lead validation train" from_port="output" to_op="Adv Boosted Lead validation train_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Lead validation score_in" from_port="output" to_op="Adv Boosted Lead validation score_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Lead validation train_role" from_port="example set output" to_op="Adv Boosted Lead validation learner" to_port="training set" />
+      <connect from_op="Adv Boosted Lead validation learner" from_port="model" to_op="Adv Boosted Lead validation apply" to_port="model" />
+      <connect from_op="Adv Boosted Lead validation score_role" from_port="example set output" to_op="Adv Boosted Lead validation apply" to_port="unlabelled data" />
+      <connect from_op="Adv Boosted Lead validation apply" from_port="labelled data" to_op="Adv Boosted Lead validation export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Logistic test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Logistic test score_in">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Logistic test train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Logistic test score_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="Adv Logistic test learner">
+        <parameter key="standardize" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Adv Logistic test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Adv Logistic test export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\adv_logistic_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Adv Logistic test train" from_port="output" to_op="Adv Logistic test train_role" to_port="example set input" />
+      <connect from_op="Adv Logistic test score_in" from_port="output" to_op="Adv Logistic test score_role" to_port="example set input" />
+      <connect from_op="Adv Logistic test train_role" from_port="example set output" to_op="Adv Logistic test learner" to_port="training set" />
+      <connect from_op="Adv Logistic test learner" from_port="model" to_op="Adv Logistic test apply" to_port="model" />
+      <connect from_op="Adv Logistic test score_role" from_port="example set output" to_op="Adv Logistic test apply" to_port="unlabelled data" />
+      <connect from_op="Adv Logistic test apply" from_port="labelled data" to_op="Adv Logistic test export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary test score_in">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary test train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary test score_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary test learner">
+        <parameter key="number_of_trees" value="160" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="35" />
+        <parameter key="learning_rate" value="0.06" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Binary test export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\adv_boosted_bin_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Adv Boosted Binary test train" from_port="output" to_op="Adv Boosted Binary test train_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Binary test score_in" from_port="output" to_op="Adv Boosted Binary test score_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Binary test train_role" from_port="example set output" to_op="Adv Boosted Binary test learner" to_port="training set" />
+      <connect from_op="Adv Boosted Binary test learner" from_port="model" to_op="Adv Boosted Binary test apply" to_port="model" />
+      <connect from_op="Adv Boosted Binary test score_role" from_port="example set output" to_op="Adv Boosted Binary test apply" to_port="unlabelled data" />
+      <connect from_op="Adv Boosted Binary test apply" from_port="labelled data" to_op="Adv Boosted Binary test export" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead test score_in">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead test train_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead test score_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead test learner">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="160" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="35" />
+        <parameter key="learning_rate" value="0.06" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Adv Boosted Lead test export">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\adv_boosted_lead_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Adv Boosted Lead test train" from_port="output" to_op="Adv Boosted Lead test train_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Lead test score_in" from_port="output" to_op="Adv Boosted Lead test score_role" to_port="example set input" />
+      <connect from_op="Adv Boosted Lead test train_role" from_port="example set output" to_op="Adv Boosted Lead test learner" to_port="training set" />
+      <connect from_op="Adv Boosted Lead test learner" from_port="model" to_op="Adv Boosted Lead test apply" to_port="model" />
+      <connect from_op="Adv Boosted Lead test score_role" from_port="example set output" to_op="Adv Boosted Lead test apply" to_port="unlabelled data" />
+      <connect from_op="Adv Boosted Lead test apply" from_port="labelled data" to_op="Adv Boosted Lead test export" to_port="input" />
+    </process>
+  </operator>
+</process>

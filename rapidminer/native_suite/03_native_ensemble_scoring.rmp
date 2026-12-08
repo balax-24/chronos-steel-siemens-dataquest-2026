@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Stage 3 - Native 4-Family Consensus Join &amp; ISA-18.2 Tiering">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read RF validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_random_forest_validation_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read GLM validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_logistic_validation_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read GBT validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_binary_validation_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read 5Class validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_5class_lead_validation_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID RF validation">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID GLM validation">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID GBT validation">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID 5Class validation">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Prep GLM validation">
+        <list key="function_descriptions">
+          <parameter key="glm_prob_yes" value="[confidence(yes)]" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.2" expanded="true" name="Select GLM validation">
+        <parameter key="type" value="include attributes" />
+        <parameter key="attribute_filter_type" value="a subset" />
+        <parameter key="select_subset" value="glm_prob_yes" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Prep GBT validation">
+        <list key="function_descriptions">
+          <parameter key="gbt_prob_yes" value="[confidence(yes)]" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.2" expanded="true" name="Select GBT validation">
+        <parameter key="type" value="include attributes" />
+        <parameter key="attribute_filter_type" value="a subset" />
+        <parameter key="select_subset" value="gbt_prob_yes" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Prep 5Class validation">
+        <list key="function_descriptions">
+          <parameter key="lead_weighted_prob" value="0.78 * [confidence(m15)] + 1.0 * [confidence(m30)] + 1.0 * [confidence(m45)] + 1.0 * [confidence(m60)]" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.2" expanded="true" name="Select 5Class validation">
+        <parameter key="type" value="include attributes" />
+        <parameter key="attribute_filter_type" value="a subset" />
+        <parameter key="select_subset" value="lead_weighted_prob" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.2.2" expanded="true" name="Join RF+GLM validation">
+        <parameter key="join_type" value="inner" />
+        <parameter key="use_id_attribute_as_key" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.2.2" expanded="true" name="Join +GBT validation">
+        <parameter key="join_type" value="inner" />
+        <parameter key="use_id_attribute_as_key" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.2.2" expanded="true" name="Join +5Class validation">
+        <parameter key="join_type" value="inner" />
+        <parameter key="use_id_attribute_as_key" value="true" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Native 4-Family Consensus validation">
+        <list key="function_descriptions">
+          <parameter key="active_plant_gate" value="if((max_24h_kwh &lt; 45 &amp;&amp; precursor_electrical_activity &lt; 0.5) || (max_24h_kwh &lt; 25 &amp;&amp; latest_kwh &lt; 25), 0.01, 1.0)" />
+          <parameter key="native_consensus_score" value="active_plant_gate * (0.38 * [confidence(yes)] + 0.24 * glm_prob_yes + 0.20 * lead_weighted_prob + 0.18 * gbt_prob_yes)" />
+          <parameter key="native_isa_tier" value="if(native_consensus_score &gt;= 0.20, &quot;tier1_actionable&quot;, if(native_consensus_score &gt;= 0.13, &quot;tier2_balanced&quot;, if(native_consensus_score &gt;= 0.08, &quot;tier3_early_watch&quot;, &quot;normal&quot;)))" />
+        </list>
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Export Tiered Native validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\native_tiered_validation.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Read RF validation" from_port="output" to_op="ID RF validation" to_port="example set input" />
+      <connect from_op="Read GLM validation" from_port="output" to_op="ID GLM validation" to_port="example set input" />
+      <connect from_op="Read GBT validation" from_port="output" to_op="ID GBT validation" to_port="example set input" />
+      <connect from_op="Read 5Class validation" from_port="output" to_op="ID 5Class validation" to_port="example set input" />
+      <connect from_op="ID GLM validation" from_port="example set output" to_op="Prep GLM validation" to_port="table input" />
+      <connect from_op="Prep GLM validation" from_port="table output" to_op="Select GLM validation" to_port="example set input" />
+      <connect from_op="ID GBT validation" from_port="example set output" to_op="Prep GBT validation" to_port="table input" />
+      <connect from_op="Prep GBT validation" from_port="table output" to_op="Select GBT validation" to_port="example set input" />
+      <connect from_op="ID 5Class validation" from_port="example set output" to_op="Prep 5Class validation" to_port="table input" />
+      <connect from_op="Prep 5Class validation" from_port="table output" to_op="Select 5Class validation" to_port="example set input" />
+      <connect from_op="ID RF validation" from_port="example set output" to_op="Join RF+GLM validation" to_port="left" />
+      <connect from_op="Select GLM validation" from_port="example set output" to_op="Join RF+GLM validation" to_port="right" />
+      <connect from_op="Join RF+GLM validation" from_port="join" to_op="Join +GBT validation" to_port="left" />
+      <connect from_op="Select GBT validation" from_port="example set output" to_op="Join +GBT validation" to_port="right" />
+      <connect from_op="Join +GBT validation" from_port="join" to_op="Join +5Class validation" to_port="left" />
+      <connect from_op="Select 5Class validation" from_port="example set output" to_op="Join +5Class validation" to_port="right" />
+      <connect from_op="Join +5Class validation" from_port="join" to_op="Native 4-Family Consensus validation" to_port="table input" />
+      <connect from_op="Native 4-Family Consensus validation" from_port="table output" to_op="Export Tiered Native validation" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read RF test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_random_forest_test_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read GLM test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_logistic_test_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read GBT test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_binary_test_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read 5Class test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_5class_lead_test_scores.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID RF test">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID GLM test">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID GBT test">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.2" expanded="true" name="ID 5Class test">
+        <parameter key="attribute_name" value="row_id" />
+        <parameter key="target_role" value="id" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Prep GLM test">
+        <list key="function_descriptions">
+          <parameter key="glm_prob_yes" value="[confidence(yes)]" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.2" expanded="true" name="Select GLM test">
+        <parameter key="type" value="include attributes" />
+        <parameter key="attribute_filter_type" value="a subset" />
+        <parameter key="select_subset" value="glm_prob_yes" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Prep GBT test">
+        <list key="function_descriptions">
+          <parameter key="gbt_prob_yes" value="[confidence(yes)]" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.2" expanded="true" name="Select GBT test">
+        <parameter key="type" value="include attributes" />
+        <parameter key="attribute_filter_type" value="a subset" />
+        <parameter key="select_subset" value="gbt_prob_yes" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Prep 5Class test">
+        <list key="function_descriptions">
+          <parameter key="lead_weighted_prob" value="0.78 * [confidence(m15)] + 1.0 * [confidence(m30)] + 1.0 * [confidence(m45)] + 1.0 * [confidence(m60)]" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.2" expanded="true" name="Select 5Class test">
+        <parameter key="type" value="include attributes" />
+        <parameter key="attribute_filter_type" value="a subset" />
+        <parameter key="select_subset" value="lead_weighted_prob" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.2.2" expanded="true" name="Join RF+GLM test">
+        <parameter key="join_type" value="inner" />
+        <parameter key="use_id_attribute_as_key" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.2.2" expanded="true" name="Join +GBT test">
+        <parameter key="join_type" value="inner" />
+        <parameter key="use_id_attribute_as_key" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.2.2" expanded="true" name="Join +5Class test">
+        <parameter key="join_type" value="inner" />
+        <parameter key="use_id_attribute_as_key" value="true" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Native 4-Family Consensus test">
+        <list key="function_descriptions">
+          <parameter key="active_plant_gate" value="if((max_24h_kwh &lt; 45 &amp;&amp; precursor_electrical_activity &lt; 0.5) || (max_24h_kwh &lt; 25 &amp;&amp; latest_kwh &lt; 25), 0.01, 1.0)" />
+          <parameter key="native_consensus_score" value="active_plant_gate * (0.38 * [confidence(yes)] + 0.24 * glm_prob_yes + 0.20 * lead_weighted_prob + 0.18 * gbt_prob_yes)" />
+          <parameter key="native_isa_tier" value="if(native_consensus_score &gt;= 0.20, &quot;tier1_actionable&quot;, if(native_consensus_score &gt;= 0.13, &quot;tier2_balanced&quot;, if(native_consensus_score &gt;= 0.08, &quot;tier3_early_watch&quot;, &quot;normal&quot;)))" />
+        </list>
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Export Tiered Native test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\native_tiered_test.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Read RF test" from_port="output" to_op="ID RF test" to_port="example set input" />
+      <connect from_op="Read GLM test" from_port="output" to_op="ID GLM test" to_port="example set input" />
+      <connect from_op="Read GBT test" from_port="output" to_op="ID GBT test" to_port="example set input" />
+      <connect from_op="Read 5Class test" from_port="output" to_op="ID 5Class test" to_port="example set input" />
+      <connect from_op="ID GLM test" from_port="example set output" to_op="Prep GLM test" to_port="table input" />
+      <connect from_op="Prep GLM test" from_port="table output" to_op="Select GLM test" to_port="example set input" />
+      <connect from_op="ID GBT test" from_port="example set output" to_op="Prep GBT test" to_port="table input" />
+      <connect from_op="Prep GBT test" from_port="table output" to_op="Select GBT test" to_port="example set input" />
+      <connect from_op="ID 5Class test" from_port="example set output" to_op="Prep 5Class test" to_port="table input" />
+      <connect from_op="Prep 5Class test" from_port="table output" to_op="Select 5Class test" to_port="example set input" />
+      <connect from_op="ID RF test" from_port="example set output" to_op="Join RF+GLM test" to_port="left" />
+      <connect from_op="Select GLM test" from_port="example set output" to_op="Join RF+GLM test" to_port="right" />
+      <connect from_op="Join RF+GLM test" from_port="join" to_op="Join +GBT test" to_port="left" />
+      <connect from_op="Select GBT test" from_port="example set output" to_op="Join +GBT test" to_port="right" />
+      <connect from_op="Join +GBT test" from_port="join" to_op="Join +5Class test" to_port="left" />
+      <connect from_op="Select 5Class test" from_port="example set output" to_op="Join +5Class test" to_port="right" />
+      <connect from_op="Join +5Class test" from_port="join" to_op="Native 4-Family Consensus test" to_port="table input" />
+      <connect from_op="Native 4-Family Consensus test" from_port="table output" to_op="Export Tiered Native test" to_port="input" />
+    </process>
+  </operator>
+</process>

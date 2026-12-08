@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Stage 1 - Native Ingest and AC Phasor Telemetry Audit">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Raw Steel CSV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\data\Steel_industry_data.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Derive AC Phasor &amp; Carbon Telemetry">
+        <list key="function_descriptions">
+          <parameter key="apparent_power_kva" value="4.0 * sqrt(pow(Usage_kWh, 2) + pow([Lagging_Current_Reactive.Power_kVarh] - Leading_Current_Reactive_Power_kVarh, 2))" />
+          <parameter key="reactive_active_ratio" value="[Lagging_Current_Reactive.Power_kVarh] / (Usage_kWh + 1.0)" />
+          <parameter key="pf_penalty_deficit" value="if(Usage_kWh &gt; 20 &amp;&amp; Lagging_Current_Power_Factor &lt; 90, 90 - Lagging_Current_Power_Factor, 0)" />
+          <parameter key="specific_co2_kg_per_kwh" value="1000.0 * [CO2(tCO2)] / (Usage_kWh + 0.5)" />
+        </list>
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Export Audited Raw Telemetry">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\audited_raw_telemetry.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Read Raw Steel CSV" from_port="output" to_op="Derive AC Phasor &amp; Carbon Telemetry" to_port="table input" />
+      <connect from_op="Derive AC Phasor &amp; Carbon Telemetry" from_port="table output" to_op="Export Audited Raw Telemetry" to_port="input" />
+    </process>
+  </operator>
+</process>

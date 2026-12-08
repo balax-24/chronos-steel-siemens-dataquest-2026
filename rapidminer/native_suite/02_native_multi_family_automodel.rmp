@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Stage 2 - 64-Feature Multi-Family Native AI Studio Training">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Logistic validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Logistic validation input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Logistic validation train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Logistic validation input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="RM Logistic validation fit">
+        <parameter key="standardize" value="true" />
+        <parameter key="use_regularization" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM Logistic validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM Logistic validation write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_logistic_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM Logistic validation train" from_port="output" to_op="RM Logistic validation train_role" to_port="example set input" />
+      <connect from_op="RM Logistic validation input" from_port="output" to_op="RM Logistic validation input_role" to_port="example set input" />
+      <connect from_op="RM Logistic validation train_role" from_port="example set output" to_op="RM Logistic validation fit" to_port="training set" />
+      <connect from_op="RM Logistic validation fit" from_port="model" to_op="RM Logistic validation apply" to_port="model" />
+      <connect from_op="RM Logistic validation input_role" from_port="example set output" to_op="RM Logistic validation apply" to_port="unlabelled data" />
+      <connect from_op="RM Logistic validation apply" from_port="labelled data" to_op="RM Logistic validation write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Logistic test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Logistic test input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Logistic test train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Logistic test input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="RM Logistic test fit">
+        <parameter key="standardize" value="true" />
+        <parameter key="use_regularization" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM Logistic test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM Logistic test write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_logistic_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM Logistic test train" from_port="output" to_op="RM Logistic test train_role" to_port="example set input" />
+      <connect from_op="RM Logistic test input" from_port="output" to_op="RM Logistic test input_role" to_port="example set input" />
+      <connect from_op="RM Logistic test train_role" from_port="example set output" to_op="RM Logistic test fit" to_port="training set" />
+      <connect from_op="RM Logistic test fit" from_port="model" to_op="RM Logistic test apply" to_port="model" />
+      <connect from_op="RM Logistic test input_role" from_port="example set output" to_op="RM Logistic test apply" to_port="unlabelled data" />
+      <connect from_op="RM Logistic test apply" from_port="labelled data" to_op="RM Logistic test write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT Binary validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT Binary validation input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT Binary validation train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT Binary validation input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="RM GBT Binary validation fit">
+        <parameter key="number_of_trees" value="140" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM GBT Binary validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM GBT Binary validation write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_binary_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM GBT Binary validation train" from_port="output" to_op="RM GBT Binary validation train_role" to_port="example set input" />
+      <connect from_op="RM GBT Binary validation input" from_port="output" to_op="RM GBT Binary validation input_role" to_port="example set input" />
+      <connect from_op="RM GBT Binary validation train_role" from_port="example set output" to_op="RM GBT Binary validation fit" to_port="training set" />
+      <connect from_op="RM GBT Binary validation fit" from_port="model" to_op="RM GBT Binary validation apply" to_port="model" />
+      <connect from_op="RM GBT Binary validation input_role" from_port="example set output" to_op="RM GBT Binary validation apply" to_port="unlabelled data" />
+      <connect from_op="RM GBT Binary validation apply" from_port="labelled data" to_op="RM GBT Binary validation write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT Binary test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT Binary test input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT Binary test train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT Binary test input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="RM GBT Binary test fit">
+        <parameter key="number_of_trees" value="140" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM GBT Binary test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM GBT Binary test write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_binary_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM GBT Binary test train" from_port="output" to_op="RM GBT Binary test train_role" to_port="example set input" />
+      <connect from_op="RM GBT Binary test input" from_port="output" to_op="RM GBT Binary test input_role" to_port="example set input" />
+      <connect from_op="RM GBT Binary test train_role" from_port="example set output" to_op="RM GBT Binary test fit" to_port="training set" />
+      <connect from_op="RM GBT Binary test fit" from_port="model" to_op="RM GBT Binary test apply" to_port="model" />
+      <connect from_op="RM GBT Binary test input_role" from_port="example set output" to_op="RM GBT Binary test apply" to_port="unlabelled data" />
+      <connect from_op="RM GBT Binary test apply" from_port="labelled data" to_op="RM GBT Binary test write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Deep Learning validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Deep Learning validation input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Deep Learning validation train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Deep Learning validation input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:deep_learning" compatibility="12.2.2" expanded="true" name="RM Deep Learning validation fit">
+        <parameter key="epochs" value="18" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="activation" value="Rectifier" />
+        <parameter key="standardize" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM Deep Learning validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM Deep Learning validation write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_deep_learning_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM Deep Learning validation train" from_port="output" to_op="RM Deep Learning validation train_role" to_port="example set input" />
+      <connect from_op="RM Deep Learning validation input" from_port="output" to_op="RM Deep Learning validation input_role" to_port="example set input" />
+      <connect from_op="RM Deep Learning validation train_role" from_port="example set output" to_op="RM Deep Learning validation fit" to_port="training set" />
+      <connect from_op="RM Deep Learning validation fit" from_port="model" to_op="RM Deep Learning validation apply" to_port="model" />
+      <connect from_op="RM Deep Learning validation input_role" from_port="example set output" to_op="RM Deep Learning validation apply" to_port="unlabelled data" />
+      <connect from_op="RM Deep Learning validation apply" from_port="labelled data" to_op="RM Deep Learning validation write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Deep Learning test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Deep Learning test input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Deep Learning test train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Deep Learning test input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:deep_learning" compatibility="12.2.2" expanded="true" name="RM Deep Learning test fit">
+        <parameter key="epochs" value="18" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="activation" value="Rectifier" />
+        <parameter key="standardize" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM Deep Learning test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM Deep Learning test write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_deep_learning_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM Deep Learning test train" from_port="output" to_op="RM Deep Learning test train_role" to_port="example set input" />
+      <connect from_op="RM Deep Learning test input" from_port="output" to_op="RM Deep Learning test input_role" to_port="example set input" />
+      <connect from_op="RM Deep Learning test train_role" from_port="example set output" to_op="RM Deep Learning test fit" to_port="training set" />
+      <connect from_op="RM Deep Learning test fit" from_port="model" to_op="RM Deep Learning test apply" to_port="model" />
+      <connect from_op="RM Deep Learning test input_role" from_port="example set output" to_op="RM Deep Learning test apply" to_port="unlabelled data" />
+      <connect from_op="RM Deep Learning test apply" from_port="labelled data" to_op="RM Deep Learning test write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Random Forest validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Random Forest validation input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Random Forest validation train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Random Forest validation input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.2" expanded="true" name="RM Random Forest validation fit">
+        <parameter key="number_of_trees" value="140" />
+        <parameter key="maximal_depth" value="10" />
+        <parameter key="minimal_leaf_size" value="18" />
+        <parameter key="apply_pruning" value="false" />
+        <parameter key="apply_prepruning" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM Random Forest validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM Random Forest validation write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_random_forest_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM Random Forest validation train" from_port="output" to_op="RM Random Forest validation train_role" to_port="example set input" />
+      <connect from_op="RM Random Forest validation input" from_port="output" to_op="RM Random Forest validation input_role" to_port="example set input" />
+      <connect from_op="RM Random Forest validation train_role" from_port="example set output" to_op="RM Random Forest validation fit" to_port="training set" />
+      <connect from_op="RM Random Forest validation fit" from_port="model" to_op="RM Random Forest validation apply" to_port="model" />
+      <connect from_op="RM Random Forest validation input_role" from_port="example set output" to_op="RM Random Forest validation apply" to_port="unlabelled data" />
+      <connect from_op="RM Random Forest validation apply" from_port="labelled data" to_op="RM Random Forest validation write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Random Forest test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM Random Forest test input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Random Forest test train_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM Random Forest test input_role">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.2" expanded="true" name="RM Random Forest test fit">
+        <parameter key="number_of_trees" value="140" />
+        <parameter key="maximal_depth" value="10" />
+        <parameter key="minimal_leaf_size" value="18" />
+        <parameter key="apply_pruning" value="false" />
+        <parameter key="apply_prepruning" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM Random Forest test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM Random Forest test write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_random_forest_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM Random Forest test train" from_port="output" to_op="RM Random Forest test train_role" to_port="example set input" />
+      <connect from_op="RM Random Forest test input" from_port="output" to_op="RM Random Forest test input_role" to_port="example set input" />
+      <connect from_op="RM Random Forest test train_role" from_port="example set output" to_op="RM Random Forest test fit" to_port="training set" />
+      <connect from_op="RM Random Forest test fit" from_port="model" to_op="RM Random Forest test apply" to_port="model" />
+      <connect from_op="RM Random Forest test input_role" from_port="example set output" to_op="RM Random Forest test apply" to_port="unlabelled data" />
+      <connect from_op="RM Random Forest test apply" from_port="labelled data" to_op="RM Random Forest test write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead validation train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead validation input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead validation train_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead validation input_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead validation fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="140" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead validation apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead validation write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_5class_lead_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM GBT 5Class Lead validation train" from_port="output" to_op="RM GBT 5Class Lead validation train_role" to_port="example set input" />
+      <connect from_op="RM GBT 5Class Lead validation input" from_port="output" to_op="RM GBT 5Class Lead validation input_role" to_port="example set input" />
+      <connect from_op="RM GBT 5Class Lead validation train_role" from_port="example set output" to_op="RM GBT 5Class Lead validation fit" to_port="training set" />
+      <connect from_op="RM GBT 5Class Lead validation fit" from_port="model" to_op="RM GBT 5Class Lead validation apply" to_port="model" />
+      <connect from_op="RM GBT 5Class Lead validation input_role" from_port="example set output" to_op="RM GBT 5Class Lead validation apply" to_port="unlabelled data" />
+      <connect from_op="RM GBT 5Class Lead validation apply" from_port="labelled data" to_op="RM GBT 5Class Lead validation write" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead test train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead test input">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\multiclass_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead test train_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead test input_role">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead test fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="140" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead test apply" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="RM GBT 5Class Lead test write">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_gbt_5class_lead_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RM GBT 5Class Lead test train" from_port="output" to_op="RM GBT 5Class Lead test train_role" to_port="example set input" />
+      <connect from_op="RM GBT 5Class Lead test input" from_port="output" to_op="RM GBT 5Class Lead test input_role" to_port="example set input" />
+      <connect from_op="RM GBT 5Class Lead test train_role" from_port="example set output" to_op="RM GBT 5Class Lead test fit" to_port="training set" />
+      <connect from_op="RM GBT 5Class Lead test fit" from_port="model" to_op="RM GBT 5Class Lead test apply" to_port="model" />
+      <connect from_op="RM GBT 5Class Lead test input_role" from_port="example set output" to_op="RM GBT 5Class Lead test apply" to_port="unlabelled data" />
+      <connect from_op="RM GBT 5Class Lead test apply" from_port="labelled data" to_op="RM GBT 5Class Lead test write" to_port="input" />
+    </process>
+  </operator>
+</process>

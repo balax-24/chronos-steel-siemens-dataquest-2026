@@ -1,0 +1,1051 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="64-Feature Walk-Forward RapidMiner H2O Suite">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 bin cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 bin cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_bin_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 bin cal tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 bin cal sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M05 bin cal fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M05 bin cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M05 bin cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_bin_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M05 bin cal tr" from_port="output" to_op="M05 bin cal tr_rl" to_port="example set input" />
+      <connect from_op="M05 bin cal sc" from_port="output" to_op="M05 bin cal sc_rl" to_port="example set input" />
+      <connect from_op="M05 bin cal tr_rl" from_port="example set output" to_op="M05 bin cal fit" to_port="training set" />
+      <connect from_op="M05 bin cal fit" from_port="model" to_op="M05 bin cal app" to_port="model" />
+      <connect from_op="M05 bin cal sc_rl" from_port="example set output" to_op="M05 bin cal app" to_port="unlabelled data" />
+      <connect from_op="M05 bin cal app" from_port="labelled data" to_op="M05 bin cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 bin score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 bin score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_bin_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 bin score tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 bin score sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M05 bin score fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M05 bin score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M05 bin score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_bin_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M05 bin score tr" from_port="output" to_op="M05 bin score tr_rl" to_port="example set input" />
+      <connect from_op="M05 bin score sc" from_port="output" to_op="M05 bin score sc_rl" to_port="example set input" />
+      <connect from_op="M05 bin score tr_rl" from_port="example set output" to_op="M05 bin score fit" to_port="training set" />
+      <connect from_op="M05 bin score fit" from_port="model" to_op="M05 bin score app" to_port="model" />
+      <connect from_op="M05 bin score sc_rl" from_port="example set output" to_op="M05 bin score app" to_port="unlabelled data" />
+      <connect from_op="M05 bin score app" from_port="labelled data" to_op="M05 bin score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 mc cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 mc cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_mc_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 mc cal tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 mc cal sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M05 mc cal fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M05 mc cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M05 mc cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_mc_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M05 mc cal tr" from_port="output" to_op="M05 mc cal tr_rl" to_port="example set input" />
+      <connect from_op="M05 mc cal sc" from_port="output" to_op="M05 mc cal sc_rl" to_port="example set input" />
+      <connect from_op="M05 mc cal tr_rl" from_port="example set output" to_op="M05 mc cal fit" to_port="training set" />
+      <connect from_op="M05 mc cal fit" from_port="model" to_op="M05 mc cal app" to_port="model" />
+      <connect from_op="M05 mc cal sc_rl" from_port="example set output" to_op="M05 mc cal app" to_port="unlabelled data" />
+      <connect from_op="M05 mc cal app" from_port="labelled data" to_op="M05 mc cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 mc score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M05 mc score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_mc_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 mc score tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M05 mc score sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M05 mc score fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M05 mc score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M05 mc score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m05_mc_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M05 mc score tr" from_port="output" to_op="M05 mc score tr_rl" to_port="example set input" />
+      <connect from_op="M05 mc score sc" from_port="output" to_op="M05 mc score sc_rl" to_port="example set input" />
+      <connect from_op="M05 mc score tr_rl" from_port="example set output" to_op="M05 mc score fit" to_port="training set" />
+      <connect from_op="M05 mc score fit" from_port="model" to_op="M05 mc score app" to_port="model" />
+      <connect from_op="M05 mc score sc_rl" from_port="example set output" to_op="M05 mc score app" to_port="unlabelled data" />
+      <connect from_op="M05 mc score app" from_port="labelled data" to_op="M05 mc score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 bin cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 bin cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_bin_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 bin cal tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 bin cal sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M06 bin cal fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M06 bin cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M06 bin cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_bin_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M06 bin cal tr" from_port="output" to_op="M06 bin cal tr_rl" to_port="example set input" />
+      <connect from_op="M06 bin cal sc" from_port="output" to_op="M06 bin cal sc_rl" to_port="example set input" />
+      <connect from_op="M06 bin cal tr_rl" from_port="example set output" to_op="M06 bin cal fit" to_port="training set" />
+      <connect from_op="M06 bin cal fit" from_port="model" to_op="M06 bin cal app" to_port="model" />
+      <connect from_op="M06 bin cal sc_rl" from_port="example set output" to_op="M06 bin cal app" to_port="unlabelled data" />
+      <connect from_op="M06 bin cal app" from_port="labelled data" to_op="M06 bin cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 bin score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 bin score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_bin_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 bin score tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 bin score sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M06 bin score fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M06 bin score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M06 bin score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_bin_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M06 bin score tr" from_port="output" to_op="M06 bin score tr_rl" to_port="example set input" />
+      <connect from_op="M06 bin score sc" from_port="output" to_op="M06 bin score sc_rl" to_port="example set input" />
+      <connect from_op="M06 bin score tr_rl" from_port="example set output" to_op="M06 bin score fit" to_port="training set" />
+      <connect from_op="M06 bin score fit" from_port="model" to_op="M06 bin score app" to_port="model" />
+      <connect from_op="M06 bin score sc_rl" from_port="example set output" to_op="M06 bin score app" to_port="unlabelled data" />
+      <connect from_op="M06 bin score app" from_port="labelled data" to_op="M06 bin score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 mc cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 mc cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_mc_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 mc cal tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 mc cal sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M06 mc cal fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M06 mc cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M06 mc cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_mc_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M06 mc cal tr" from_port="output" to_op="M06 mc cal tr_rl" to_port="example set input" />
+      <connect from_op="M06 mc cal sc" from_port="output" to_op="M06 mc cal sc_rl" to_port="example set input" />
+      <connect from_op="M06 mc cal tr_rl" from_port="example set output" to_op="M06 mc cal fit" to_port="training set" />
+      <connect from_op="M06 mc cal fit" from_port="model" to_op="M06 mc cal app" to_port="model" />
+      <connect from_op="M06 mc cal sc_rl" from_port="example set output" to_op="M06 mc cal app" to_port="unlabelled data" />
+      <connect from_op="M06 mc cal app" from_port="labelled data" to_op="M06 mc cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 mc score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M06 mc score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_mc_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 mc score tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M06 mc score sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M06 mc score fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M06 mc score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M06 mc score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m06_mc_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M06 mc score tr" from_port="output" to_op="M06 mc score tr_rl" to_port="example set input" />
+      <connect from_op="M06 mc score sc" from_port="output" to_op="M06 mc score sc_rl" to_port="example set input" />
+      <connect from_op="M06 mc score tr_rl" from_port="example set output" to_op="M06 mc score fit" to_port="training set" />
+      <connect from_op="M06 mc score fit" from_port="model" to_op="M06 mc score app" to_port="model" />
+      <connect from_op="M06 mc score sc_rl" from_port="example set output" to_op="M06 mc score app" to_port="unlabelled data" />
+      <connect from_op="M06 mc score app" from_port="labelled data" to_op="M06 mc score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 bin cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 bin cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_bin_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 bin cal tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 bin cal sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M07 bin cal fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M07 bin cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M07 bin cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_bin_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M07 bin cal tr" from_port="output" to_op="M07 bin cal tr_rl" to_port="example set input" />
+      <connect from_op="M07 bin cal sc" from_port="output" to_op="M07 bin cal sc_rl" to_port="example set input" />
+      <connect from_op="M07 bin cal tr_rl" from_port="example set output" to_op="M07 bin cal fit" to_port="training set" />
+      <connect from_op="M07 bin cal fit" from_port="model" to_op="M07 bin cal app" to_port="model" />
+      <connect from_op="M07 bin cal sc_rl" from_port="example set output" to_op="M07 bin cal app" to_port="unlabelled data" />
+      <connect from_op="M07 bin cal app" from_port="labelled data" to_op="M07 bin cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 bin score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 bin score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_bin_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 bin score tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 bin score sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M07 bin score fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M07 bin score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M07 bin score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_bin_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M07 bin score tr" from_port="output" to_op="M07 bin score tr_rl" to_port="example set input" />
+      <connect from_op="M07 bin score sc" from_port="output" to_op="M07 bin score sc_rl" to_port="example set input" />
+      <connect from_op="M07 bin score tr_rl" from_port="example set output" to_op="M07 bin score fit" to_port="training set" />
+      <connect from_op="M07 bin score fit" from_port="model" to_op="M07 bin score app" to_port="model" />
+      <connect from_op="M07 bin score sc_rl" from_port="example set output" to_op="M07 bin score app" to_port="unlabelled data" />
+      <connect from_op="M07 bin score app" from_port="labelled data" to_op="M07 bin score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 mc cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 mc cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_mc_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 mc cal tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 mc cal sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M07 mc cal fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M07 mc cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M07 mc cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_mc_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M07 mc cal tr" from_port="output" to_op="M07 mc cal tr_rl" to_port="example set input" />
+      <connect from_op="M07 mc cal sc" from_port="output" to_op="M07 mc cal sc_rl" to_port="example set input" />
+      <connect from_op="M07 mc cal tr_rl" from_port="example set output" to_op="M07 mc cal fit" to_port="training set" />
+      <connect from_op="M07 mc cal fit" from_port="model" to_op="M07 mc cal app" to_port="model" />
+      <connect from_op="M07 mc cal sc_rl" from_port="example set output" to_op="M07 mc cal app" to_port="unlabelled data" />
+      <connect from_op="M07 mc cal app" from_port="labelled data" to_op="M07 mc cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 mc score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M07 mc score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_mc_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 mc score tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M07 mc score sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M07 mc score fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M07 mc score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M07 mc score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m07_mc_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M07 mc score tr" from_port="output" to_op="M07 mc score tr_rl" to_port="example set input" />
+      <connect from_op="M07 mc score sc" from_port="output" to_op="M07 mc score sc_rl" to_port="example set input" />
+      <connect from_op="M07 mc score tr_rl" from_port="example set output" to_op="M07 mc score fit" to_port="training set" />
+      <connect from_op="M07 mc score fit" from_port="model" to_op="M07 mc score app" to_port="model" />
+      <connect from_op="M07 mc score sc_rl" from_port="example set output" to_op="M07 mc score app" to_port="unlabelled data" />
+      <connect from_op="M07 mc score app" from_port="labelled data" to_op="M07 mc score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 bin cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 bin cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_bin_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 bin cal tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 bin cal sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M08 bin cal fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M08 bin cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M08 bin cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_bin_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M08 bin cal tr" from_port="output" to_op="M08 bin cal tr_rl" to_port="example set input" />
+      <connect from_op="M08 bin cal sc" from_port="output" to_op="M08 bin cal sc_rl" to_port="example set input" />
+      <connect from_op="M08 bin cal tr_rl" from_port="example set output" to_op="M08 bin cal fit" to_port="training set" />
+      <connect from_op="M08 bin cal fit" from_port="model" to_op="M08 bin cal app" to_port="model" />
+      <connect from_op="M08 bin cal sc_rl" from_port="example set output" to_op="M08 bin cal app" to_port="unlabelled data" />
+      <connect from_op="M08 bin cal app" from_port="labelled data" to_op="M08 bin cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 bin score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 bin score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_bin_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 bin score tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 bin score sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M08 bin score fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M08 bin score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M08 bin score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_bin_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M08 bin score tr" from_port="output" to_op="M08 bin score tr_rl" to_port="example set input" />
+      <connect from_op="M08 bin score sc" from_port="output" to_op="M08 bin score sc_rl" to_port="example set input" />
+      <connect from_op="M08 bin score tr_rl" from_port="example set output" to_op="M08 bin score fit" to_port="training set" />
+      <connect from_op="M08 bin score fit" from_port="model" to_op="M08 bin score app" to_port="model" />
+      <connect from_op="M08 bin score sc_rl" from_port="example set output" to_op="M08 bin score app" to_port="unlabelled data" />
+      <connect from_op="M08 bin score app" from_port="labelled data" to_op="M08 bin score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 mc cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 mc cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_mc_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 mc cal tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 mc cal sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M08 mc cal fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M08 mc cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M08 mc cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_mc_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M08 mc cal tr" from_port="output" to_op="M08 mc cal tr_rl" to_port="example set input" />
+      <connect from_op="M08 mc cal sc" from_port="output" to_op="M08 mc cal sc_rl" to_port="example set input" />
+      <connect from_op="M08 mc cal tr_rl" from_port="example set output" to_op="M08 mc cal fit" to_port="training set" />
+      <connect from_op="M08 mc cal fit" from_port="model" to_op="M08 mc cal app" to_port="model" />
+      <connect from_op="M08 mc cal sc_rl" from_port="example set output" to_op="M08 mc cal app" to_port="unlabelled data" />
+      <connect from_op="M08 mc cal app" from_port="labelled data" to_op="M08 mc cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 mc score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M08 mc score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_mc_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 mc score tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M08 mc score sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M08 mc score fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M08 mc score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M08 mc score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m08_mc_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M08 mc score tr" from_port="output" to_op="M08 mc score tr_rl" to_port="example set input" />
+      <connect from_op="M08 mc score sc" from_port="output" to_op="M08 mc score sc_rl" to_port="example set input" />
+      <connect from_op="M08 mc score tr_rl" from_port="example set output" to_op="M08 mc score fit" to_port="training set" />
+      <connect from_op="M08 mc score fit" from_port="model" to_op="M08 mc score app" to_port="model" />
+      <connect from_op="M08 mc score sc_rl" from_port="example set output" to_op="M08 mc score app" to_port="unlabelled data" />
+      <connect from_op="M08 mc score app" from_port="labelled data" to_op="M08 mc score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 bin cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 bin cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_bin_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 bin cal tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 bin cal sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M09 bin cal fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M09 bin cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M09 bin cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_bin_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M09 bin cal tr" from_port="output" to_op="M09 bin cal tr_rl" to_port="example set input" />
+      <connect from_op="M09 bin cal sc" from_port="output" to_op="M09 bin cal sc_rl" to_port="example set input" />
+      <connect from_op="M09 bin cal tr_rl" from_port="example set output" to_op="M09 bin cal fit" to_port="training set" />
+      <connect from_op="M09 bin cal fit" from_port="model" to_op="M09 bin cal app" to_port="model" />
+      <connect from_op="M09 bin cal sc_rl" from_port="example set output" to_op="M09 bin cal app" to_port="unlabelled data" />
+      <connect from_op="M09 bin cal app" from_port="labelled data" to_op="M09 bin cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 bin score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 bin score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_bin_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 bin score tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 bin score sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M09 bin score fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M09 bin score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M09 bin score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_bin_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M09 bin score tr" from_port="output" to_op="M09 bin score tr_rl" to_port="example set input" />
+      <connect from_op="M09 bin score sc" from_port="output" to_op="M09 bin score sc_rl" to_port="example set input" />
+      <connect from_op="M09 bin score tr_rl" from_port="example set output" to_op="M09 bin score fit" to_port="training set" />
+      <connect from_op="M09 bin score fit" from_port="model" to_op="M09 bin score app" to_port="model" />
+      <connect from_op="M09 bin score sc_rl" from_port="example set output" to_op="M09 bin score app" to_port="unlabelled data" />
+      <connect from_op="M09 bin score app" from_port="labelled data" to_op="M09 bin score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 mc cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 mc cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_mc_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 mc cal tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 mc cal sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M09 mc cal fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M09 mc cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M09 mc cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_mc_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M09 mc cal tr" from_port="output" to_op="M09 mc cal tr_rl" to_port="example set input" />
+      <connect from_op="M09 mc cal sc" from_port="output" to_op="M09 mc cal sc_rl" to_port="example set input" />
+      <connect from_op="M09 mc cal tr_rl" from_port="example set output" to_op="M09 mc cal fit" to_port="training set" />
+      <connect from_op="M09 mc cal fit" from_port="model" to_op="M09 mc cal app" to_port="model" />
+      <connect from_op="M09 mc cal sc_rl" from_port="example set output" to_op="M09 mc cal app" to_port="unlabelled data" />
+      <connect from_op="M09 mc cal app" from_port="labelled data" to_op="M09 mc cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 mc score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M09 mc score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_mc_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 mc score tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M09 mc score sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M09 mc score fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M09 mc score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M09 mc score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m09_mc_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M09 mc score tr" from_port="output" to_op="M09 mc score tr_rl" to_port="example set input" />
+      <connect from_op="M09 mc score sc" from_port="output" to_op="M09 mc score sc_rl" to_port="example set input" />
+      <connect from_op="M09 mc score tr_rl" from_port="example set output" to_op="M09 mc score fit" to_port="training set" />
+      <connect from_op="M09 mc score fit" from_port="model" to_op="M09 mc score app" to_port="model" />
+      <connect from_op="M09 mc score sc_rl" from_port="example set output" to_op="M09 mc score app" to_port="unlabelled data" />
+      <connect from_op="M09 mc score app" from_port="labelled data" to_op="M09 mc score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 bin cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 bin cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_bin_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 bin cal tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 bin cal sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M10 bin cal fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M10 bin cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M10 bin cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_bin_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M10 bin cal tr" from_port="output" to_op="M10 bin cal tr_rl" to_port="example set input" />
+      <connect from_op="M10 bin cal sc" from_port="output" to_op="M10 bin cal sc_rl" to_port="example set input" />
+      <connect from_op="M10 bin cal tr_rl" from_port="example set output" to_op="M10 bin cal fit" to_port="training set" />
+      <connect from_op="M10 bin cal fit" from_port="model" to_op="M10 bin cal app" to_port="model" />
+      <connect from_op="M10 bin cal sc_rl" from_port="example set output" to_op="M10 bin cal app" to_port="unlabelled data" />
+      <connect from_op="M10 bin cal app" from_port="labelled data" to_op="M10 bin cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 bin score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_bin_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 bin score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_bin_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 bin score tr_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 bin score sc_rl">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M10 bin score fit">
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M10 bin score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M10 bin score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_bin_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M10 bin score tr" from_port="output" to_op="M10 bin score tr_rl" to_port="example set input" />
+      <connect from_op="M10 bin score sc" from_port="output" to_op="M10 bin score sc_rl" to_port="example set input" />
+      <connect from_op="M10 bin score tr_rl" from_port="example set output" to_op="M10 bin score fit" to_port="training set" />
+      <connect from_op="M10 bin score fit" from_port="model" to_op="M10 bin score app" to_port="model" />
+      <connect from_op="M10 bin score sc_rl" from_port="example set output" to_op="M10 bin score app" to_port="unlabelled data" />
+      <connect from_op="M10 bin score app" from_port="labelled data" to_op="M10 bin score out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 mc cal tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 mc cal sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_mc_cal.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 mc cal tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 mc cal sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M10 mc cal fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M10 mc cal app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M10 mc cal out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_mc_cal_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M10 mc cal tr" from_port="output" to_op="M10 mc cal tr_rl" to_port="example set input" />
+      <connect from_op="M10 mc cal sc" from_port="output" to_op="M10 mc cal sc_rl" to_port="example set input" />
+      <connect from_op="M10 mc cal tr_rl" from_port="example set output" to_op="M10 mc cal fit" to_port="training set" />
+      <connect from_op="M10 mc cal fit" from_port="model" to_op="M10 mc cal app" to_port="model" />
+      <connect from_op="M10 mc cal sc_rl" from_port="example set output" to_op="M10 mc cal app" to_port="unlabelled data" />
+      <connect from_op="M10 mc cal app" from_port="labelled data" to_op="M10 mc cal out" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 mc score tr">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_mc_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="M10 mc score sc">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_mc_score.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 mc score tr_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="M10 mc score sc_rl">
+        <list key="set_roles">
+          <parameter key="onset_at" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="M10 mc score fit">
+        <parameter key="distribution" value="multinomial" />
+        <parameter key="number_of_trees" value="130" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="45" />
+        <parameter key="learning_rate" value="0.045" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="M10 mc score app" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="M10 mc score out">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\walk_forward_64\m10_mc_score_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="M10 mc score tr" from_port="output" to_op="M10 mc score tr_rl" to_port="example set input" />
+      <connect from_op="M10 mc score sc" from_port="output" to_op="M10 mc score sc_rl" to_port="example set input" />
+      <connect from_op="M10 mc score tr_rl" from_port="example set output" to_op="M10 mc score fit" to_port="training set" />
+      <connect from_op="M10 mc score fit" from_port="model" to_op="M10 mc score app" to_port="model" />
+      <connect from_op="M10 mc score sc_rl" from_port="example set output" to_op="M10 mc score app" to_port="unlabelled data" />
+      <connect from_op="M10 mc score app" from_port="labelled data" to_op="M10 mc score out" to_port="input" />
+    </process>
+  </operator>
+</process>
