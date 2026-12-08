@@ -1,0 +1,20 @@
+{
+  "architecture": "ChronosSteelNet v2 (Dilated TCN + rFFT Spectral Block + 4-Head Self-Attention, 16ch Multi-Day)",
+  "device": "cuda",
+  "in_channels": 16,
+  "seq_len": 96,
+  "horizons_steps": 16,
+  "quantiles": [
+    0.1,
+    0.5,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "monotonic_non_crossing_verified": true,
+  "test_next15_q50_mae_kwh": 6.942,
+  "test_next15_q10_q90_coverage": 0.8949,
+  "val_surv_mean": 0.003252591472119093,
+  "test_surv_mean": 0.010022335685789585,
+  "test_q80_next15_mean_kwh": 30.987871170043945
+}
