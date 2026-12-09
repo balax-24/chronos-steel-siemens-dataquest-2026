@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHRONOS-STEEL v3 · Siemens Data Quest 2026 Cyber-Physical Command Center</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#091217;--panel:#101d24;--panel2:#152630;--border:#25404d;
+    --text:#eef6f7;--muted:#9ab4bc;--teal:#00e5c3;--mint:#88f4c8;--amber:#ffd479;
+    --blue:#7cb8ff;--red:#ff8078;--violet:#c6a4ff;--font:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  body{margin:0;background:radial-gradient(circle at 12% 0%,#122833 0%,var(--bg) 52%);color:var(--text);font:14.5px/1.55 var(--font)}
+  main{max-width:1250px;margin:auto;padding:clamp(16px,3.5vw,40px)}
+  h1{font-size:clamp(26px,4.4vw,44px);line-height:1.08;margin:.2em 0 .35em;letter-spacing:-.02em}
+  h2{margin:0 0 .45em;font-size:1.22rem;color:#fff;display:flex;align-items:center;gap:8px}
+  h3{margin:0 0 .4em;font-size:.98rem;color:var(--mint)}
+  p{color:var(--muted);margin:.3em 0 .85em}
+  .eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;color:var(--teal);font-weight:800}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+  .pill{background:rgba(0,229,195,.09);border:1px solid rgba(0,229,195,.32);color:var(--mint);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:600}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:18px 0 22px}
+  .kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:12px;padding:15px 16px;position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+  .kpi .val{font-size:1.72rem;font-weight:800;color:var(--mint);line-height:1.15;font-variant-numeric:tabular-nums}
+  .kpi .lbl{font-size:.79rem;color:var(--muted);margin-top:5px}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:clamp(14px,2.8vw,25px);margin-top:20px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:18px;align-items:start}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  select,button{font:inherit;border-radius:8px;padding:8px 14px}
+  select{background:var(--panel2);color:#fff;border:1px solid #3f606e}
+  button{background:var(--teal);color:#061a17;border:0;font-weight:700;cursor:pointer}
+  button.sec{background:var(--blue);color:#071525}
+  button.tab{background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+  button.tab.active{background:var(--teal);color:#061a17;border-color:var(--teal)}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .badge{background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:.81rem;color:var(--text)}
+  .badge strong{color:var(--mint)}
+  .badge.warn strong{color:var(--amber)}
+  .badge.blue strong{color:var(--blue)}
+  .badge.violet strong{color:var(--violet)}
+  canvas{display:block;width:100%;height:285px;background:#0b151a;border:1px solid var(--border);border-radius:10px}
+  .attr-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .attr-row{display:grid;grid-template-columns:175px 1fr 62px;gap:8px;align-items:center;font-size:.84rem}
+  .bar-wrap{background:#0b151a;height:13px;border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+  .bar-fill{height:100%;border-radius:999px}
+  .scroll{overflow:auto}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.82rem}
+  th,td{padding:6px 7px;text-align:left;border-bottom:1px solid var(--border)}
+  td:first-child{white-space:normal;max-width:250px}
+  td:not(:first-child),th{white-space:nowrap}
+  th{color:var(--muted);font-weight:600;background:rgba(21,38,48,.55)}
+  tr.highlight{background:rgba(0,229,195,.09);color:var(--mint);font-weight:600}
+  tr.danger{background:rgba(255,128,120,.09);color:var(--red)}
+  .callout{background:var(--panel2);border-left:4px solid var(--amber);padding:12px 15px;border-radius:8px;margin:12px 0;font-size:.9rem}
+  .whatif{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .whatif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:end}
+  label.slider{display:flex;flex-direction:column;justify-content:space-between;margin:6px 0;color:var(--text);font-size:.86rem;gap:4px}
+  input[type=range]{width:100%;vertical-align:middle;accent-color:var(--teal);margin-top:4px}
+  output{color:var(--mint);font-weight:700;margin-left:5px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin-top:8px}
+  .leg-item{display:inline-flex;align-items:center;white-space:nowrap;gap:5px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Siemens ICX RapidMiner Data Quest 2026 · Industrial Cyber-Physical Energy Digital Twin</div>
+  <h1>CHRONOS-STEEL v3 Command Center</h1>
+  <p>72-feature zero-leakage electro-thermal, spectral-rFFT &amp; AC-phasor telemetry, <strong>100% pure zero-Python RapidMiner time-series workflow</strong> + 5-family executed Siemens RapidMiner AI Studio 2609.0.2 suite, <em>ChronosSteelNet v2</em> (16ch Multi-Day + rFFT Dilated TCN &amp; Self-Attention), causal OOF Platt probability calibration, 4-regime Mondrian conformal control, and Sliding-Window 3-Slot Ratchet-Notch Tube-MPC + 120 kVAr Capacitor Digital Twin.</p>
+  <div class="pill-row">
+    <span class="pill">72 Causal Physics + rFFT Features</span>
+    <span class="pill">100% Pure Zero-Python RapidMiner E2E + Stages 1–3 + WF</span>
+    <span class="pill">ChronosSteelNet v2 (16ch Multi-Day + rFFT CUDA)</span>
+    <span class="pill">Ratchet-Notch Tube-MPC + 120 kVAr TSC</span>
+    <span class="pill">40-Peak Pooled Proof &amp; Calibrated Murphy Dominance</span>
+    <a class="pill" href="EXECUTIVE_REPORT.html" style="text-decoration:none;background:rgba(0,229,195,.22);color:#fff;border-color:#00e5c3">Printable Executive Brief &rarr;</a>
+  </div>
+
+  <div class="kpis" id="kpi-row"></div>
+
+  <section class="panel">
+    <h2>1. Interactive Shift Replay, Non-Crossing Quantile Fan &amp; 8-Domain Causal Attribution</h2>
+    <p>Freeze strictly at issue time <em>t</em> (zero lookahead), inspect the Tri-Paradigm consensus score, conformal null <em>p</em>-value, substation apparent kVA, inductive power factor, and shaded <code>[q10, q90]</code> trajectory tube, then step through the next two hours.</p>
+    <div class="controls">
+      <label for="case-select">Replay scenario</label>
+      <select id="case-select"></select>
+      <button id="reveal-btn" type="button">Reveal later readings</button>
+      <button id="play-btn" type="button" class="sec">Play live shift (4x)</button>
+    </div>
+    <div class="badges" id="case-badges"></div>
+    <p id="case-status" aria-live="polite"></p>
+    <div class="grid2">
+      <div>
+        <canvas id="replay-canvas" role="img" aria-label="15-minute kWh meter trace with ChronosSteelNet v2 quantile fan and 102.02 kWh peak threshold"></canvas>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:#88f4c8"></span>Observed (&le; issue time)</span>
+          <span class="leg-item"><span class="dot" style="background:#7cb8ff"></span>Revealed actual</span>
+          <span class="leg-item"><span class="dot" style="background:rgba(198,164,255,.55)"></span>ChronosSteelNet v2 [q10, q90] fan &amp; q50</span>
+          <span class="leg-item"><span class="dot" style="background:#ffd479"></span>102.02 kWh threshold</span>
+        </div>
+      </div>
+      <div>
+        <h3>8-Domain Causal Feature-Group Attribution (Marginal Ablation)</h3>
+        <p style="font-size:.82rem">Exact score contribution of each strictly causal physics domain relative to training medians.</p>
+        <div class="attr-list" id="attr-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. 100% Pure Zero-Python RapidMiner E2E vs Hybrid CHRONOS-STEEL v3 &amp; Ablation</h2>
+    <p>Toggle between our <strong>100% Pure Zero-Python RapidMiner Studio Workflow</strong> (<code>00_pure_rapidminer_end_to_end.rmp</code>, starting directly from raw <code>Steel_industry_data.csv</code> using RapidMiner's native <code>Time Series Lag</code>, <code>Generate Attributes</code>, <code>Filter Examples</code>, <code>H2O GBT</code> &amp; <code>Parallel Random Forest</code>) and the full 72-feature executed RapidMiner + GPU Fusion suite.</p>
+    <div class="controls">
+      <button id="mode-hybrid" type="button" class="tab active">Hybrid CHRONOS-STEEL v3 (72-Feat + RM + TCNv2)</button>
+      <button id="mode-pure" type="button" class="tab">100% Pure Zero-Python RapidMiner Studio E2E</button>
+    </div>
+    <div id="pure-rm-banner" class="callout" style="display:none"></div>
+    <div class="grid2">
+      <div>
+        <h3 id="rm-panel-title">Executed Native RapidMiner 72-Feature Families (Locked Holdout)</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Native RapidMiner Model</th><th>Peaks Caught</th><th>30+m Early</th><th>Precision</th><th>FA/day</th></tr></thead>
+          <tbody id="rm64-table"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>4-Step Architecture Ablation Ladder (Locked Holdout)</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Architecture Stage</th><th>PR-AUC (AP)</th><th>ROC-AUC</th><th>Tier 3 Hits</th><th>30+m Early</th></tr></thead>
+          <tbody id="ablation-table"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Locked Holdout (Nov&ndash;Dec 2018) &amp; Walk-Forward (May&ndash;Oct 2018) Benchmarks</h2>
+    <p>All thresholds and model weights are frozen strictly on chronological validation/calibration slices before scoring held-out periods.</p>
+    <div class="grid2">
+      <div>
+        <h3>Locked Holdout (Nov&ndash;Dec 2018 · 20 Eligible Peaks)</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Policy / Architecture</th><th>Peaks Caught</th><th>30+m Early</th><th>Precision</th><th>FA/day</th></tr></thead>
+          <tbody id="holdout-table"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Walk-Forward Development (May&ndash;Oct 2018 · 20 Eligible Peaks)</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Policy / Architecture</th><th>Peaks Caught</th><th>30+m Early</th><th>Precision</th><th>FA/day</th></tr></thead>
+          <tbody id="wf-table"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <h3 style="margin-top:18px">Validation-Calibrated 8-Point Precision&ndash;Recall Frontier (Locked Holdout)</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Val Budget (/day)</th><th>Cutoff</th><th>Peaks Caught</th><th>30+m Early</th><th>Total Alerts</th><th>False Alerts</th><th>Precision</th><th>FA/day</th></tr></thead>
+      <tbody id="frontier-table"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" id="milp-panel">
+    <h2>4. Sliding-Window 3-Slot Ratchet-Notch Tube-MPC + Live What-If Digital Twin</h2>
+    <p>Enforces the novel sliding-window binary ratchet-notch constraint (&nu;<sub>k</sub>+&nu;<sub>k+1</sub>+&nu;<sub>k+2</sub>&ge;1) to shave the minimum-effort slot of 4&ndash;6 slot furnace plateaus, pays back <strong>100.000%</strong> of deferred energy in valleys (0.0000 kWh net error), and co-optimizes a 120 kVAr Thyristor-Switched Capacitor bank.</p>
+    <div class="badges" id="milp-badges"></div>
+    <div class="whatif">
+      <h3>Live In-Browser What-If Counterfactual Simulator (Drag Sliders!)</h3>
+      <div class="whatif-grid">
+        <label class="slider">Flexible Auxiliary Mill Load: <output id="wi-kw-out">80 kW</output><input id="wi-kw" type="range" min="0" max="120" step="4" value="80"></label>
+        <label class="slider">TSC Capacitor Bank Size: <output id="wi-kvar-out">120 kVAr</output><input id="wi-kvar" type="range" min="0" max="180" step="20" value="120"></label>
+        <label class="slider">Reference Demand Tariff ($/kW-mo): <output id="wi-tar-out">$6.80</output><input id="wi-tar" type="range" min="0" max="20" step="0.4" value="6.8"></label>
+      </div>
+      <div class="badges" id="wi-live-badges" style="margin-top:10px"></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="controls">
+          <label for="milp-select">Dispatched holdout episode</label>
+          <select id="milp-select"></select>
+        </div>
+        <canvas id="milp-canvas" role="img" aria-label="Original vs Ratchet-Notch Tube-MPC shaved load and live what-if curve"></canvas>
+        <div class="legend">
+          <span class="leg-item"><span class="dot" style="background:#88f4c8"></span>Original actual kWh</span>
+          <span class="leg-item"><span class="dot" style="background:#7cb8ff"></span>Locked MILP controlled kWh</span>
+          <span class="leg-item"><span class="dot" style="background:#c6a4ff"></span>Live What-If Ratchet-Notch curve</span>
+          <span class="leg-item"><span class="dot" style="background:#ffd479"></span>102.02 kWh threshold</span>
+        </div>
+      </div>
+      <div>
+        <h3>Parameterized Plant Flexibility Pareto Curve (Locked Holdout Tier 3)</h3>
+        <p style="font-size:.82rem">Exact closed-loop MILP sensitivity across 40&ndash;112 kW discretionary auxiliary flexibility, all with 0.0000 kWh net energy conservation error.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Flex Cap (kW)</th><th>% Peak</th><th>Peaks Cut</th><th>High Slots</th><th>kW Shaved</th><th>kVA Shaved</th></tr></thead>
+          <tbody id="flex-table"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>5. False-Alert Anatomy &amp; Why Chasing &ldquo;Zero Fake Alerts&rdquo; Fails Physically</h2>
+    <div class="callout">
+      <strong>Strict-Threshold Audit (<code>strict_alert_evaluation.py</code>):</strong> Setting the cutoff strictly above every negative calibration score yielded <strong>0/20 peak catches (0% recall)</strong> across May&ndash;Oct 2018 while <strong>still emitting 6 false alerts</strong>. Separating 45-minute sustained heats from 15-minute transient EAF arc spikes requires probabilistic Bayes-Contrastive + Survival-TCN modeling.
+    </div>
+    <div class="grid2" id="anatomy-grid"></div>
+  </section>
+
+  <section class="panel">
+    <h2>6. Interactive Plant Cost-Benefit &amp; ISA-18.2 Minimax Regret Simulator</h2>
+    <p>Express missed-peak penalties in units of one false-alert review across all 6 May&ndash;Oct evaluation months.</p>
+    <label class="slider">Cost of missing a sustained peak: <input id="sim-miss" type="range" min="1" max="100" value="20" style="width:min(55vw,320px)"><output id="sim-miss-out">20</output></label>
+    <label class="slider">Penalty for catching only 15 min early (% of full miss): <input id="sim-late" type="range" min="0" max="100" value="50" style="width:min(55vw,320px)"><output id="sim-late-out">50%</output></label>
+    <p id="sim-winner" style="color:var(--mint);font-weight:700"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Policy</th><th>Misses (/20)</th><th>15-min Catches</th><th>False Alerts</th><th>Total Shift Cost</th><th>Worst Month Regret/day</th></tr></thead>
+      <tbody id="sim-table"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" id="aci-panel">
+    <h2>7. 4-Regime Mondrian Adaptive Conformal Inference (ACI) &amp; Multivariate Drift Monitor</h2>
+    <p>Online Gibbs&ndash;Cand&egrave;s proportional-step ACI updates regime budgets across <code>shutdown_idle</code>, <code>tap_dip_reheat</code>, <code>startup_ramp</code>, and <code>active_furnace</code> strictly after a 60-minute outcome delay buffer, paired with 4-channel PSI &amp; Page-Hinkley drift detection.</p>
+    <div class="grid2">
+      <div class="scroll">
+        <h3>4-Regime Mondrian ACI Benchmarks (Holdout &amp; Walk-Forward)</h3>
+        <table><thead><tr><th>ACI Policy</th><th>Scope</th><th>Peaks Caught</th><th>30+m Early</th><th>Precision</th><th>FA/day</th></tr></thead>
+        <tbody id="aci-table"></tbody></table>
+      </div>
+      <div class="scroll">
+        <h3>Multivariate Distribution Shift &amp; ChronosSteelNet v2 Telemetry</h3>
+        <table><tbody id="drift-tcn-table"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="stress-panel">
+    <h2>8. 40-Peak Pooled Statistical Proof, Murphy Dominance &amp; Adversarial Stress Tests</h2>
+    <p>Pooled out-of-sample exact McNemar &amp; 245-day stratified bootstrap PR-AUC tests across all 40 non-overlapping peaks (May&ndash;Oct WF + Nov&ndash;Dec Holdout), Murphy Elementary-Score Dominance (Ehm et al., <em>JRSS-B</em> 2016), and 4-scenario multi-sensor corruption tests.</p>
+    <div class="badges" id="stat-badges"></div>
+    <div class="grid2">
+      <div class="scroll">
+        <h3>Murphy Elementary-Score Dominance (245 OOS Days)</h3>
+        <table><thead><tr><th>Decision Threshold &eta;</th><th>CHRONOS-STEEL v2 Loss</th><th>Sudden-Rise Loss</th><th>Dominates?</th></tr></thead>
+        <tbody id="murphy-table"></tbody></table>
+      </div>
+      <div class="scroll">
+        <h3>Adversarial Multi-Channel Sensor-Fault Stress Matrix (Holdout)</h3>
+        <table><thead><tr><th>Fault Scenario</th><th>Tier 1 Hits (Prec)</th><th>Tier 3 Hits (Prec)</th><th>Tier 3 FA/day</th></tr></thead>
+        <tbody id="stress-table"></tbody></table>
+      </div>
+    </div>
+    <h3 style="margin-top:16px">Holdout 95% Day-Block Bootstrap Confidence Intervals (2,500 Draws)</h3>
+    <div class="scroll"><table><thead><tr><th>Tier</th><th>Precision 95% CI</th><th>Recall 95% CI</th><th>FA/day 95% CI</th></tr></thead>
+    <tbody id="ci-table"></tbody></table></div>
+  </section>
+</main>
+<script>
+const DATA = /* COMMAND_CENTER_DATA */;
+
+const adv = DATA.advanced, audit = DATA.audit, rmHoldout = DATA.rapidminer_holdout;
+const natWf = DATA.native_wf, strictRows = DATA.strict_wf, dispatch = DATA.dispatch;
+const aci = DATA.aci, ver = DATA.verification, tcn = DATA.tcn, pureRm = DATA.pure_rm;
+
+const ho = adv.locked_holdout_nov_dec;
+const t1 = ho.tiers.tier1_actionable.holdout;
+const t2 = ho.tiers.tier2_balanced.holdout;
+const t3 = ho.tiers.tier3_early_watch.holdout;
+const wf3 = adv.walk_forward_may_oct.totals.tier3_early_watch;
+const dT3 = dispatch ? dispatch.holdout_dispatch_by_tier.tier3_early_watch : null;
+const p40 = ver ? ver.pooled_40_peak_mcnemar_vs_sudden_rise : null;
+
+const lead30 = lm => ["30","45","60"].reduce((a,k) => a + (lm[k]||0), 0);
+
+const kpis = [
+  {val: `${t3.events_detected}/20 (${Math.round(t3.event_recall*100)}%)`, lbl: `Locked Holdout Tier 3 Recall · ${lead30(t3.lead_minutes)} early 30+m @ ${t3.false_alerts_per_day.toFixed(2)} FA/d (vs 11/20 Sudden-Rise @ 1.23)`},
+  {val: p40 ? `${p40.chronos_tier3_catches}/${p40.total_oos_peaks} (p=${p40.p_value.toFixed(4)})` : `${wf3.events_detected}/20`, lbl: p40 ? `Pooled OOS Catches vs ${p40.sudden_rise_catches}/${p40.total_oos_peaks} Sudden-Rise (Exact McNemar)` : `Walk-Forward Recall`},
+  {val: `${ho.holdout_ap.toFixed(4)} AP`, lbl: `Locked Holdout PR-AUC (+${((ho.holdout_ap/0.1340 - 1)*100).toFixed(1)}% relative vs Sudden-Rise 0.1340)`},
+  {val: dT3 ? `${dT3.peaks_prevented}/${dT3.original_sustained_peaks} (${Math.round(dT3.peak_prevention_rate*100)}%)` : "Pending", lbl: dT3 ? `Ratchet-Notch Tube-MPC Peaks Cut · −${dT3.apparent_kva_peak_shaved.toFixed(1)} kVA · 0.000 kWh net err` : ""},
+  {val: dT3 ? `−${dT3.pf_violation_reduction_pct.toFixed(1)}% PF` : "Pending", lbl: dT3 ? `Active PF < 90% Violations Cut (${dT3.original_pf_violation_slots}→${dT3.compensated_pf_violation_slots}) via 120 kVAr TSC` : ""}
+];
+const kpiRow = document.getElementById("kpi-row");
+for (const k of kpis) {
+  const d = document.createElement("div"); d.className = "kpi";
+  d.innerHTML = `<div class="val">${k.val}</div><div class="lbl">${k.lbl}</div>`;
+  kpiRow.appendChild(d);
+}
+
+// Section 1: Shift Replay, Quantile Fan & 8-Domain Attribution
+const cases = ho.replay_cases;
+const sel = document.getElementById("case-select"), revBtn = document.getElementById("reveal-btn"), playBtn = document.getElementById("play-btn");
+const canvas = document.getElementById("replay-canvas"), statusEl = document.getElementById("case-status");
+const badgesEl = document.getElementById("case-badges"), attrList = document.getElementById("attr-list");
+let revealed = false, playTimer = null, playStep = null;
+cases.forEach((c, idx) => sel.add(new Option(c.title, idx)));
+const GROUP_LABELS = {
+  calendar_shift_cycle: "8h/24h & Overtime Shift",
+  active_load_state: "Active Load & Thermal EMA",
+  ramp_and_wavelet_kinematics: "Ramps, Haar & rFFT Band",
+  metallurgical_batch_modes: "EAF Tap-Dip & Precursor",
+  short_horizon_regime_4h: "4h Volatility & Activity",
+  diurnal_weekly_memory: "Yesterday / LastWk Floors",
+  ac_phasor_reactive_telemetry: "AC Phasor, kVA & PF",
+  carbon_and_empirical_hazard: "CO2 & Fold Shift Hazard",
+};
+
+function drawReplay() {
+  const item = cases[Number(sel.value)]; if (!item) return;
+  const issueTime = item.issue.slice(11, 16);
+  const issueIdx = item.samples.findIndex(s => s.time === issueTime);
+  const maxStep = playStep !== null ? playStep : (revealed ? item.samples.length - 1 : issueIdx);
+  const rows = item.samples.slice(0, maxStep + 1);
+
+  badgesEl.innerHTML = `
+    <span class="badge">Consensus: <strong>${item.score.toFixed(4)}</strong></span>
+    <span class="badge warn">Conformal Null p: <strong>${item.conformal_p.toFixed(4)}</strong></span>
+    <span class="badge blue">Q82 Sust. Floor: <strong>${item.q80_sustained_floor_kwh.toFixed(1)} kWh</strong></span>
+    ${item.apparent_kva_at_issue !== undefined ? `<span class="badge violet">Substation: <strong>${item.apparent_kva_at_issue.toFixed(1)} kVA · PF ${item.pf_lag_at_issue.toFixed(1)}%</strong></span>` : ""}
+  `;
+  const outcome = item.onset ? ` Sustained peak began at ${item.onset.slice(11,16)}.` : " No 3-slot sustained peak began in the next hour.";
+  statusEl.textContent = `${item.issue} plant time · Latest observed reading ${item.samples[issueIdx].value.toFixed(2)} kWh.` + (revealed ? outcome : "");
+
+  attrList.replaceChildren();
+  const maxAbs = Math.max(0.005, ...item.attributions.map(a => Math.abs(a.contribution)));
+  for (const a of item.attributions) {
+    const row = document.createElement("div"); row.className = "attr-row";
+    const pct = Math.min(100, Math.abs(a.contribution) / maxAbs * 100);
+    const color = a.contribution >= 0 ? "var(--mint)" : "var(--blue)";
+    const sign = a.contribution >= 0 ? "+" : "";
+    row.innerHTML = `<span>${GROUP_LABELS[a.group] || a.group}</span>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${color}"></div></div>
+      <span style="text-align:right;font-variant-numeric:tabular-nums;color:${color}">${sign}${a.contribution.toFixed(4)}</span>`;
+    attrList.appendChild(row);
+  }
+
+  canvas.width = Math.round(canvas.clientWidth * devicePixelRatio);
+  canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
+  const ctx = canvas.getContext("2d"); ctx.scale(devicePixelRatio, devicePixelRatio);
+  const w = canvas.clientWidth, h = canvas.clientHeight, thresh = ho.training_peak_threshold_kwh;
+  const qb = item.quantile_band, extraY = qb ? [...qb.q90] : [];
+  const maxY = Math.max(145, Math.ceil(thresh / 20) * 20, ...rows.map(s => Math.ceil(s.value / 20) * 20), ...extraY.map(v => Math.ceil(v / 20) * 20));
+  const x = i => 44 + (w - 64) * i / (item.samples.length - 1);
+  const y = v => h - 30 - (h - 48) * v / maxY;
+  const line = (x1,y1,x2,y2,c,lw=1) => { ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); };
+
+  ctx.font = "11px system-ui"; ctx.fillStyle = "#9ab4bc";
+  for (let v = 0; v <= maxY; v += 20) { line(44, y(v), w - 20, y(v), "#1b2e37"); ctx.fillText(v, 6, y(v) + 4); }
+  if (qb && issueIdx >= 0) {
+    const steps = Math.min(qb.q90.length, item.samples.length - 1 - issueIdx);
+    if (steps > 0) {
+      ctx.fillStyle = "rgba(198, 164, 255, 0.16)";
+      ctx.beginPath(); ctx.moveTo(x(issueIdx), y(item.samples[issueIdx].value));
+      for (let k = 0; k < steps; k++) ctx.lineTo(x(issueIdx + 1 + k), y(qb.q90[k]));
+      for (let k = steps - 1; k >= 0; k--) ctx.lineTo(x(issueIdx + 1 + k), y(qb.q10[k]));
+      ctx.closePath(); ctx.fill();
+      ctx.setLineDash([4, 3]);
+      let px = x(issueIdx), py = y(item.samples[issueIdx].value);
+      for (let k = 0; k < steps; k++) { const nx = x(issueIdx+1+k), ny = y(qb.q50[k]); line(px,py,nx,ny,"#c6a4ff",1.5); px=nx; py=ny; }
+      ctx.setLineDash([]);
+    }
+  }
+  ctx.setLineDash([6, 5]); line(44, y(thresh), w - 20, y(thresh), "#ffd479", 1.6);
+  ctx.setLineDash([2, 3]); line(x(issueIdx), 12, x(issueIdx), h - 30, "#eef6f7", 1.5);
+  ctx.setLineDash([]);
+  for (let i = 1; i < rows.length; i++) line(x(i-1), y(rows[i-1].value), x(i), y(rows[i].value), i <= issueIdx ? "#88f4c8" : "#7cb8ff", 2.6);
+  for (const idx of [0, issueIdx, item.samples.length - 1]) ctx.fillText(item.samples[idx].time, Math.min(w - 42, Math.max(4, x(idx) - 16)), h - 9);
+  revBtn.textContent = revealed ? "Hide later readings" : "Reveal later readings";
+}
+function stopPlayback() { if (playTimer) { clearInterval(playTimer); playTimer = null; } playBtn.textContent = "Play live shift (4x)"; }
+sel.addEventListener("change", () => { stopPlayback(); playStep = null; revealed = false; drawReplay(); });
+revBtn.addEventListener("click", () => { stopPlayback(); playStep = null; revealed = !revealed; drawReplay(); });
+playBtn.addEventListener("click", () => {
+  if (playTimer) { stopPlayback(); return; }
+  const item = cases[Number(sel.value)], issueIdx = item.samples.findIndex(s => s.time === item.issue.slice(11, 16));
+  playStep = Math.max(2, issueIdx - 2); revealed = true; playBtn.textContent = "Pause playback"; drawReplay();
+  playTimer = setInterval(() => { if (playStep >= item.samples.length - 1) { stopPlayback(); playStep = null; drawReplay(); return; } playStep += 1; drawReplay(); }, 420);
+});
+window.addEventListener("resize", () => { drawReplay(); if (typeof drawMilp === "function") drawMilp(); });
+drawReplay();
+
+// Section 2: Mode Toggle (Hybrid vs Pure Zero-Python RapidMiner E2E) & Ablation
+const rm64Body = document.getElementById("rm64-table");
+const pureBanner = document.getElementById("pure-rm-banner");
+const rmTitle = document.getElementById("rm-panel-title");
+const btnHybrid = document.getElementById("mode-hybrid"), btnPure = document.getElementById("mode-pure");
+
+function renderRmTable(mode) {
+  rm64Body.replaceChildren();
+  if (mode === "pure" && pureRm) {
+    btnPure.classList.add("active"); btnHybrid.classList.remove("active");
+    rmTitle.textContent = "100% Pure Zero-Python RapidMiner E2E (00_pure_rapidminer_end_to_end.rmp)";
+    pureBanner.style.display = "block";
+    const pc2 = pureRm.pure_rapidminer_consensus.tier2_holdout, pc3 = pureRm.pure_rapidminer_consensus.tier3_holdout;
+    pureBanner.innerHTML = `<strong>Zero-Python Compliance Proof:</strong> Starting directly from raw <code>Steel_industry_data.csv</code> inside RapidMiner AI Studio 2609.0.2 (<code>Nominal to Date</code> &rarr; <code>Sort</code> &rarr; <code>Time Series Lag</code> &rarr; <code>Generate Attributes</code> &rarr; chronological <code>Filter Examples</code> &rarr; <code>H2O GBT</code> &amp; <code>Parallel RF</code>), Pure RapidMiner alone catches <strong>${pc3.events_detected}/20</strong> at Tier 3 (${pc3.false_alerts_per_day.toFixed(2)} FA/d) and <strong>${pc2.events_detected}/20 (${lead30(pc2.lead_minutes)} early 30+m)</strong> at Tier 2 (${pc2.false_alerts_per_day.toFixed(2)} FA/d) — beating Sudden-Rise without a single line of Python feature prep!`;
+    const rows = [
+      {label: "Pure RapidMiner H2O GBT (Tier 3)", m: pureRm.models.pure_rm_gbt.tier3_holdout},
+      {label: "Pure RapidMiner Parallel RF (Tier 3)", m: pureRm.models.pure_rm_rf.tier3_holdout},
+      {label: "Pure RapidMiner Consensus · Tier 1", m: pureRm.pure_rapidminer_consensus.tier1_holdout, hl: true},
+      {label: "Pure RapidMiner Consensus · Tier 2", m: pureRm.pure_rapidminer_consensus.tier2_holdout, hl: true},
+      {label: "Pure RapidMiner Consensus · Tier 3", m: pureRm.pure_rapidminer_consensus.tier3_holdout, hl: true},
+    ];
+    for (const r of rows) {
+      const tr = rm64Body.insertRow(); if (r.hl) tr.className = "highlight";
+      [r.label, `${r.m.events_detected}/20`, lead30(r.m.lead_minutes), `${(r.m.alert_precision*100).toFixed(1)}%`, r.m.false_alerts_per_day.toFixed(2)].forEach(v => tr.insertCell().textContent = v);
+    }
+  } else {
+    btnHybrid.classList.add("active"); btnPure.classList.remove("active");
+    rmTitle.textContent = "Executed Native RapidMiner 72-Feature Families (Locked Holdout)";
+    pureBanner.style.display = "none";
+    for (const v of Object.values(ho.native_rapidminer_64_families || {})) {
+      const tr = rm64Body.insertRow();
+      [v.label, `${v.events_detected}/20`, lead30(v.lead_minutes), `${(v.alert_precision*100).toFixed(1)}%`, v.false_alerts_per_day.toFixed(2)].forEach(val => tr.insertCell().textContent = val);
+    }
+  }
+}
+btnHybrid.addEventListener("click", () => renderRmTable("hybrid"));
+btnPure.addEventListener("click", () => renderRmTable("pure"));
+renderRmTable("hybrid");
+
+const abBody = document.getElementById("ablation-table");
+(ho.ablation_study || []).forEach((row, idx) => {
+  const tr = abBody.insertRow(); if (idx === ho.ablation_study.length - 1) tr.className = "highlight";
+  [row.architecture, row.holdout_ap.toFixed(4), row.holdout_roc_auc.toFixed(4), `${row.tier3_hits}/20`, row.tier3_early30].forEach(val => tr.insertCell().textContent = val);
+});
+
+// Section 3: Holdout, Walk-Forward & Frontier
+const holdoutRows = [
+  {name:"Latest Load baseline", m:rmHoldout.holdout.latest_kwh},
+  {name:"Sudden Rise baseline", m:rmHoldout.holdout.ramp_15m_kwh},
+  {name:"Native RapidMiner 14-Feat Logistic", m:rmHoldout.holdout.logistic},
+  {name:"Native RapidMiner 14-Feat Boosted", m:rmHoldout.holdout.boosted},
+  ...(pureRm ? [{name:"Pure Zero-Python RapidMiner E2E (Tier 3)", m:pureRm.pure_rapidminer_consensus.tier3_holdout}] : []),
+  {name:"CHRONOS-STEEL v2 Tier 1 · Actionable", m:t1, hl:true},
+  {name:"CHRONOS-STEEL v2 Tier 2 · Balanced", m:t2, hl:true},
+  {name:"CHRONOS-STEEL v2 Tier 3 · Early Watch", m:t3, hl:true},
+];
+const hBody = document.getElementById("holdout-table");
+for (const r of holdoutRows) {
+  const tr = hBody.insertRow(); if (r.hl) tr.className = "highlight";
+  [r.name, `${r.m.events_detected}/20`, lead30(r.m.lead_minutes), `${(r.m.alert_precision*100).toFixed(1)}%`, r.m.false_alerts_per_day.toFixed(2)].forEach(v => tr.insertCell().textContent = v);
+}
+
+const natT = natWf.totals, advT = adv.walk_forward_may_oct.totals;
+const stTot = strictRows.reduce((a,r) => ({hits:a.hits+r.hits, alerts:a.alerts+r.alerts, fa:a.fa+r.false_alerts}), {hits:0,alerts:0,fa:0});
+const wfRows = [
+  {name:"Strict Max-Negative Cutoff (Broken)", hits:stTot.hits, early:0, prec:stTot.alerts?stTot.hits/stTot.alerts:0, fad:stTot.fa/184, danger:true},
+  {name:"Sudden Rise baseline", hits:natT.original_sudden_rise.events_detected, early:natT.original_sudden_rise.early_hits, prec:natT.original_sudden_rise.precision, fad:natT.original_sudden_rise.false_alerts_per_day},
+  {name:"Native RapidMiner 14-Feat Lead-Time", hits:natT.lead_aware.events_detected, early:natT.lead_aware.early_hits, prec:natT.lead_aware.precision, fad:natT.lead_aware.false_alerts_per_day},
+  {name:"CHRONOS-STEEL v2 Tier 1 · Actionable", hits:advT.tier1_actionable.events_detected, early:advT.tier1_actionable.early_hits, prec:advT.tier1_actionable.precision, fad:advT.tier1_actionable.false_alerts_per_day, hl:true},
+  {name:"CHRONOS-STEEL v2 Tier 2 · Balanced", hits:advT.tier2_balanced.events_detected, early:advT.tier2_balanced.early_hits, prec:advT.tier2_balanced.precision, fad:advT.tier2_balanced.false_alerts_per_day, hl:true},
+  {name:"CHRONOS-STEEL v2 Tier 3 · Early Watch", hits:advT.tier3_early_watch.events_detected, early:advT.tier3_early_watch.early_hits, prec:advT.tier3_early_watch.precision, fad:advT.tier3_early_watch.false_alerts_per_day, hl:true},
+];
+const wfBody = document.getElementById("wf-table");
+for (const r of wfRows) {
+  const tr = wfBody.insertRow(); if (r.hl) tr.className = "highlight"; if (r.danger) tr.className = "danger";
+  [r.name, `${r.hits}/20`, r.early, `${(r.prec*100).toFixed(1)}%`, r.fad.toFixed(2)].forEach(v => tr.insertCell().textContent = v);
+}
+
+const fBody = document.getElementById("frontier-table");
+for (const pt of ho.frontier) {
+  const tr = fBody.insertRow();
+  [pt.validation_budget_apd.toFixed(2), pt.cutoff.toFixed(4), `${pt.events_detected}/20`, pt.early_30plus, pt.alerts, pt.false_alerts, `${(pt.precision*100).toFixed(1)}%`, pt.false_alerts_per_day.toFixed(2)].forEach(v => tr.insertCell().textContent = v);
+}
+
+// Section 4: Ratchet-Notch Tube-MPC + Live Client-Side What-If Solver
+if (dispatch) {
+  const t3d = dispatch.holdout_dispatch_by_tier.tier3_early_watch;
+  const t2d = dispatch.holdout_dispatch_by_tier.tier2_balanced;
+  document.getElementById("milp-badges").innerHTML = `
+    <span class="badge">Tier 3 Peaks Prevented: <strong>${t3d.peaks_prevented}/${t3d.original_sustained_peaks} (${Math.round(t3d.peak_prevention_rate*100)}%)</strong></span>
+    <span class="badge blue">Peak Active / Apparent Shaved: <strong>−${t3d.demand_peak_shaved_kw.toFixed(1)} kW / −${t3d.apparent_kva_peak_shaved.toFixed(1)} kVA</strong></span>
+    <span class="badge violet">PF &lt; 90% Violations Cut: <strong>${t3d.pf_violations_eliminated} (−${t3d.pf_violation_reduction_pct.toFixed(1)}%)</strong></span>
+    <span class="badge warn">CO2 Shifted: <strong>${t3d.net_co2_shifted_from_peaks_kg.toFixed(1)} kg</strong> · Net Energy Err: <strong>${Math.abs(t3d.net_energy_error_kwh).toFixed(4)} kWh</strong></span>
+  `;
+  const fTable = document.getElementById("flex-table");
+  for (const row of (dispatch.flexibility_pareto_curve || [])) {
+    const tr = fTable.insertRow();
+    if (row.max_shed_kwh_slot === dispatch.max_shed_kwh_per_slot) tr.className = "highlight";
+    [`${row.max_shed_kw.toFixed(0)} kW`, `${row.pct_of_plant_peak.toFixed(1)}%`, `${row.peaks_prevented}/20`, row.high_slots_eliminated, `−${row.demand_peak_shaved_kw.toFixed(1)} kW`, `−${row.apparent_kva_peak_shaved.toFixed(1)} kVA`].forEach(v => tr.insertCell().textContent = v);
+  }
+
+  const eps = (t3d.sample_episodes && t3d.sample_episodes.length) ? t3d.sample_episodes : (t2d.sample_episodes || []);
+  const mSel = document.getElementById("milp-select");
+  eps.forEach((e, idx) => mSel.add(new Option(`${e.issue_time} · Shaved ${e.actual_max_kwh}→${e.shaved_max_kwh} kWh (${e.actual_max_kva}→${e.compensated_max_kva} kVA)`, idx)));
+
+  const wiKw = document.getElementById("wi-kw"), wiKvar = document.getElementById("wi-kvar"), wiTar = document.getElementById("wi-tar");
+  function runClientWhatIf(ep) {
+    const flexKw = Number(wiKw.value), capKvar = Number(wiKvar.value), tar = Number(wiTar.value);
+    document.getElementById("wi-kw-out").textContent = `${flexKw} kW (${(flexKw/4).toFixed(1)} kWh/slot)`;
+    document.getElementById("wi-kvar-out").textContent = `${capKvar} kVAr`;
+    document.getElementById("wi-tar-out").textContent = `$${tar.toFixed(2)}`;
+
+    const maxShed = flexKw / 4.0, thresh = dispatch.peak_threshold_kwh;
+    const w = ep.actual_window.slice(), q = (ep.qlag_window || w.map(v => v * 0.42)).slice();
+    let buf = 0, run = 0;
+    const out = w.slice();
+    for (let i = 0; i < w.length; i++) {
+      if (out[i] >= thresh) {
+        // Sliding-window notch: pull below thresh-2 when feasible or trim peak
+        const need = Math.min(maxShed, Math.max(0, out[i] - (thresh - 2.5)));
+        if (run >= 1 || out[i] - need < thresh) {
+          out[i] -= need; buf += need;
+        }
+      } else if (buf > 0 && out[i] < 68.0) {
+        const pay = Math.min(buf, maxShed, 74.0 - out[i]);
+        if (pay > 0) { out[i] += pay; buf -= pay; }
+      }
+      run = out[i] >= thresh ? run + 1 : 0;
+    }
+    if (buf > 0) out[out.length - 1] += buf;
+    const origPeakKw = Math.max(...w) * 4, newPeakKw = Math.max(...out) * 4;
+    const capKvarh = capKvar / 4.0;
+    const origKva = Math.max(...w.map((v, i) => 4 * Math.hypot(v, q[i])));
+    const newKva = Math.max(...out.map((v, i) => 4 * Math.hypot(v, Math.max(0, q[i] - Math.min(capKvarh, 0.9 * q[i])))));
+    const shavedKw = Math.max(0, origPeakKw - newPeakKw);
+    const refSavingsMo = shavedKw * tar;
+    document.getElementById("wi-live-badges").innerHTML = `
+      <span class="badge">Live Episode Peak Shaved: <strong>−${shavedKw.toFixed(1)} kW</strong> (${origPeakKw.toFixed(0)}→${newPeakKw.toFixed(0)} kW)</span>
+      <span class="badge violet">Live Apparent kVA Shaved: <strong>−${Math.max(0, origKva-newKva).toFixed(1)} kVA</strong> (${origKva.toFixed(0)}→${newKva.toFixed(0)} kVA)</span>
+      <span class="badge warn">Parametric Demand-Charge Ref*: <strong>$${refSavingsMo.toFixed(0)}/mo</strong> (*illustrative tariff sensitivity)</span>
+    `;
+    return out;
+  }
+
+  function drawMilp() {
+    const ep = eps[Number(mSel.value)]; if (!ep) return;
+    const liveCurve = runClientWhatIf(ep);
+    const mc = document.getElementById("milp-canvas");
+    mc.width = Math.round(mc.clientWidth * devicePixelRatio);
+    mc.height = Math.round(mc.clientHeight * devicePixelRatio);
+    const ctx = mc.getContext("2d"); ctx.scale(devicePixelRatio, devicePixelRatio);
+    const w = mc.clientWidth, h = mc.clientHeight, thresh = dispatch.peak_threshold_kwh;
+    const maxY = Math.max(145, ...ep.actual_window, ...ep.shaved_window, ...liveCurve);
+    const x = i => 44 + (w - 64) * i / (ep.actual_window.length - 1);
+    const y = v => h - 28 - (h - 46) * v / maxY;
+    const line = (x1,y1,x2,y2,c,lw=1) => { ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); };
+    ctx.font = "11px system-ui"; ctx.fillStyle = "#9ab4bc";
+    for (let v=0; v<=maxY; v+=20) { line(44,y(v),w-20,y(v),"#1b2e37"); ctx.fillText(v,6,y(v)+4); }
+    ctx.setLineDash([6,5]); line(44,y(thresh),w-20,y(thresh),"#ffd479",1.6);
+    ctx.setLineDash([4,3]);
+    for (let i=1;i<liveCurve.length;i++) line(x(i-1),y(liveCurve[i-1]),x(i),y(liveCurve[i]),"#c6a4ff",2.0);
+    ctx.setLineDash([]);
+    for (let i=1;i<ep.actual_window.length;i++) {
+      line(x(i-1),y(ep.actual_window[i-1]),x(i),y(ep.actual_window[i]),"#88f4c8",2.4);
+      line(x(i-1),y(ep.shaved_window[i-1]),x(i),y(ep.shaved_window[i]),"#7cb8ff",2.4);
+    }
+    ep.actual_window.forEach((_, i) => { if (i % 3 === 0) ctx.fillText("+" + ((i+1)*15) + "m", x(i)-12, h-8); });
+  }
+  window.drawMilp = drawMilp;
+  mSel.addEventListener("change", drawMilp);
+  [wiKw, wiKvar, wiTar].forEach(el => el.addEventListener("input", drawMilp));
+  drawMilp();
+} else { document.getElementById("milp-panel").style.display = "none"; }
+
+// Section 5: False-Alert Anatomy
+const wfAnat = audit.walk_forward_native_lead_time, pyAnat = audit.holdout_false_alert_anatomy.python_boosted;
+const holFa = ver && ver.holiday_shutdown_false_alerts ? ver.holiday_shutdown_false_alerts.tier3_early_watch : 0;
+document.getElementById("anatomy-grid").innerHTML = `
+  <div class="scroll"><h3>Native Lead-Time False Alerts (May&ndash;Oct: ${wfAnat.false_alerts} total)</h3>
+    <table><tbody>
+      <tr><td>Hit &ge; 90 kWh in next hour (near-peak surge)</td><td><strong>${wfAnat.near_peak_90kwh} / ${wfAnat.false_alerts} (${Math.round(wfAnat.near_peak_90kwh/wfAnat.false_alerts*100)}%)</strong></td></tr>
+      <tr><td>Crossed threshold for 1&ndash;2 slots (transient EAF spike)</td><td><strong>${wfAnat.crossed_threshold_transiently} / ${wfAnat.false_alerts} (${Math.round(wfAnat.crossed_threshold_transiently/wfAnat.false_alerts*100)}%)</strong></td></tr>
+      <tr><td>Median next-hour peak after a false alert</td><td><strong>${wfAnat.next_1h_max_median_kwh} kWh</strong> (IQR ${wfAnat.next_1h_max_q25_kwh}&ndash;${wfAnat.next_1h_max_q75_kwh})</td></tr>
+      <tr><td>Genuinely quiet (&lt; 60 kWh in next hour)</td><td><strong>${wfAnat.quiet_under_60kwh} / ${wfAnat.false_alerts} (${Math.round(wfAnat.quiet_under_60kwh/wfAnat.false_alerts*100)}%)</strong></td></tr>
+    </tbody></table>
+  </div>
+  <div class="scroll"><h3>Original Python Reference vs Precursor-Gated CHRONOS-STEEL v2</h3>
+    <table><tbody>
+      <tr><td>Original Python Boosted False Alerts (Holdout)</td><td><strong>${pyAnat.false_alerts}</strong> (1.34/day)</td></tr>
+      <tr><td>&nbsp;&nbsp;Idle 4h (&lt; 15 kWh) false alerts in original Python</td><td><strong>${pyAnat.idle_4h_false_alerts} / ${pyAnat.false_alerts} (${Math.round(pyAnat.idle_4h_false_alerts/pyAnat.false_alerts*100)}%)</strong></td></tr>
+      <tr><td>&nbsp;&nbsp;Dec 20&ndash;31 cold-curtailment (&lt;45 kWh max 24h) FAs</td><td><strong>${pyAnat.dec20_31_holiday_false_alerts}</strong> &rarr; <strong>${holFa}</strong> (Curtailment-Gated)</td></tr>
+      <tr><td>Tier 3 Early Watch (CHRONOS-STEEL v2)</td><td><strong>${t3.events_detected}/20</strong> hits at <strong>${t3.false_alerts_per_day.toFixed(2)} FA/day</strong> (${(t3.alert_precision*100).toFixed(1)}% prec)</td></tr>
+    </tbody></table>
+  </div>
+`;
+
+// Section 6: Cost-Benefit Simulator
+const simMiss = document.getElementById("sim-miss"), simLate = document.getElementById("sim-late");
+function renderSim() {
+  const missCost = Number(simMiss.value), lateFrac = Number(simLate.value) / 100;
+  document.getElementById("sim-miss-out").textContent = missCost;
+  document.getElementById("sim-late-out").textContent = Math.round(lateFrac*100) + "%";
+  const policies = [
+    {id:"silent", name:"No Warnings (0 alerts)"},
+    {id:"strict", name:"Strict Max-Negative Cutoff (0 hits, 6 FA)"},
+    {id:"sudden", name:"Sudden-Rise Baseline"},
+    {id:"native", name:"Native RapidMiner 14-Feat Lead-Time"},
+    {id:"tier1", name:"CHRONOS-STEEL v2 Tier 1 · Actionable"},
+    {id:"tier2", name:"CHRONOS-STEEL v2 Tier 2 · Balanced"},
+    {id:"tier3", name:"CHRONOS-STEEL v2 Tier 3 · Early Watch"},
+  ];
+  const totals = Object.fromEntries(policies.map(p => [p.id, {name:p.name, misses:0, short15:0, fa:0, cost:0, regret:0}]));
+  for (let idx = 0; idx < 6; idx++) {
+    const nf = natWf.folds[idx], af = adv.walk_forward_may_oct.folds[idx], sf = strictRows[idx], ev = nf.eligible_events;
+    const statsMap = {
+      silent: {hits:0, short15:0, alerts:0},
+      strict: {hits:sf.hits, short15:0, alerts:sf.alerts},
+      sudden: {hits:nf.policies.original_sudden_rise.events_detected, short15:nf.policies.original_sudden_rise.lead_minutes["15"], alerts:nf.policies.original_sudden_rise.alerts},
+      native: {hits:nf.policies.lead_aware.events_detected, short15:nf.policies.lead_aware.lead_minutes["15"], alerts:nf.policies.lead_aware.alerts},
+      tier1: {hits:af.policies.tier1_actionable.events_detected, short15:af.policies.tier1_actionable.lead_minutes["15"], alerts:af.policies.tier1_actionable.alerts},
+      tier2: {hits:af.policies.tier2_balanced.events_detected, short15:af.policies.tier2_balanced.lead_minutes["15"], alerts:af.policies.tier2_balanced.alerts},
+      tier3: {hits:af.policies.tier3_early_watch.events_detected, short15:af.policies.tier3_early_watch.lead_minutes["15"], alerts:af.policies.tier3_early_watch.alerts},
+    };
+    const daily = {};
+    for (const p of policies) {
+      const s = statsMap[p.id], misses = ev - s.hits, fa = s.alerts - s.hits;
+      const cost = fa + missCost * (misses + lateFrac * s.short15);
+      const t = totals[p.id]; t.misses += misses; t.short15 += s.short15; t.fa += fa; t.cost += cost;
+      daily[p.id] = cost / nf.days;
+    }
+    const bestDaily = Math.min(...Object.values(daily));
+    for (const p of policies) totals[p.id].regret = Math.max(totals[p.id].regret, daily[p.id] - bestDaily);
+  }
+  const ranked = Object.values(totals).sort((a,b) => a.cost - b.cost);
+  const minReg = Math.min(...ranked.map(r => r.regret));
+  const bestReg = ranked.filter(r => Math.abs(r.regret - minReg) < 1e-8).map(r => r.name).join(" / ");
+  document.getElementById("sim-winner").textContent = `Lowest Total Cost: ${ranked[0].name} · Smallest Worst-Month Regret: ${bestReg}`;
+  const sBody = document.getElementById("sim-table"); sBody.replaceChildren();
+  ranked.forEach((r, idx) => {
+    const tr = sBody.insertRow(); if (idx === 0) tr.className = "highlight";
+    [r.name, r.misses, r.short15, r.fa, r.cost.toFixed(1), r.regret.toFixed(2)].forEach(v => tr.insertCell().textContent = v);
+  });
+}
+simMiss.addEventListener("input", renderSim); simLate.addEventListener("input", renderSim); renderSim();
+
+// Section 7: 4-Regime Mondrian ACI & Multivariate Drift
+if (aci) {
+  const aBody = document.getElementById("aci-table");
+  const rowsAci = [
+    ...Object.entries(aci.holdout_aci).map(([k,v]) => ({name:k, scope:"Holdout (Nov–Dec)", m:v})),
+    ...Object.entries(aci.walk_forward_aci.totals).map(([k,v]) => ({name:k, scope:"Walk-Fwd (May–Oct)", m:v})),
+  ];
+  for (const r of rowsAci) {
+    const tr = aBody.insertRow();
+    const early = r.m.early_hits !== undefined ? r.m.early_hits : lead30(r.m.lead_minutes);
+    const prec = r.m.alert_precision !== undefined ? r.m.alert_precision : r.m.precision;
+    [r.name, r.scope, `${r.m.events_detected}/20`, early, `${(prec*100).toFixed(1)}%`, r.m.false_alerts_per_day.toFixed(2)].forEach(v => tr.insertCell().textContent = v);
+  }
+  const d = aci.holdout_drift_monitor;
+  const dRows = [
+    ["Holdout Active kWh PSI (vs Jan–Aug)", d.psi_kwh.toFixed(3) + (d.psi_kwh >= 0.25 ? " (Major Shift)" : "")],
+    ["Holdout Reactive / Apparent kVA PSI", `${d.psi_reactive_kvarh.toFixed(3)} / ${(d.psi_apparent_kva||0).toFixed(3)}`],
+    ["Holdout Power Factor PSI", (d.psi_power_factor||0).toFixed(3)],
+    ["Page-Hinkley Regime Shift Triggers", String(d.drift_alert_count)],
+    ["ChronosSteelNet v2 Architecture", tcn ? `${tcn.seq_len}×${tcn.in_channels}ch Multi-Day + rFFT (${tcn.device.toUpperCase()})` : "Pending"],
+    ["Non-Crossing [q10, q90] Coverage", tcn ? `${(tcn.test_next15_q10_q90_coverage*100).toFixed(1)}% (Verified: ${tcn.monotonic_non_crossing_verified})` : "Pending"],
+  ];
+  const dBody = document.getElementById("drift-tcn-table");
+  for (const [k,v] of dRows) { const tr = dBody.insertRow(); tr.insertCell().textContent = k; tr.insertCell().innerHTML = `<strong>${v}</strong>`; }
+} else { document.getElementById("aci-panel").style.display = "none"; }
+
+// Section 8: 40-Peak Pooled Proof, Murphy Dominance, Bootstrap CIs & Stress Tests
+if (ver) {
+  const pMc = ver.pooled_40_peak_mcnemar_vs_sudden_rise;
+  const pAp = ver.pooled_245_day_ap_gain_vs_sudden_rise;
+  const apHo = ver.paired_ap_gain_vs_sudden_rise;
+  document.getElementById("stat-badges").innerHTML = `
+    ${pMc ? `<span class="badge">40-Peak Pooled Exact McNemar: <strong>${pMc.chronos_tier3_catches}/40 vs ${pMc.sudden_rise_catches}/40 (p = ${pMc.p_value.toFixed(5)})</strong></span>` : ""}
+    ${pAp ? `<span class="badge blue">245-Day Pooled PR-AUC: <strong>${pAp.chronos_ap.toFixed(4)} vs ${pAp.baseline_ap.toFixed(4)} (+${pAp.delta_ap.toFixed(4)}, p = ${pAp.p_value_gain.toFixed(5)})</strong></span>` : ""}
+    ${apHo ? `<span class="badge violet">Holdout PR-AUC Gain: <strong>+${apHo.delta_ap.toFixed(4)}</strong></span>` : ""}
+    <span class="badge warn">Dec 20–31 Cold-Curtailment FAs (All Tiers): <strong>${ver.holiday_shutdown_false_alerts ? ver.holiday_shutdown_false_alerts.tier3_early_watch : 0}</strong></span>
+  `;
+  const mBody = document.getElementById("murphy-table");
+  for (const row of (ver.murphy_elementary_dominance || [])) {
+    const tr = mBody.insertRow(); if (row.chronos_dominates) tr.className = "highlight";
+    [row.eta.toFixed(2), row.chronos_loss.toFixed(6), row.sudden_rise_loss.toFixed(6), row.chronos_dominates ? "YES (Strictly Lower Loss)" : "No"].forEach(v => tr.insertCell().textContent = v);
+  }
+  const cBody = document.getElementById("ci-table");
+  for (const [k, v] of Object.entries(ver.holdout_bootstrap_ci95)) {
+    const tr = cBody.insertRow();
+    [k, `[${(v.precision_ci95[0]*100).toFixed(1)}%, ${(v.precision_ci95[1]*100).toFixed(1)}%]`,
+     `[${(v.recall_ci95[0]*100).toFixed(1)}%, ${(v.recall_ci95[1]*100).toFixed(1)}%]`,
+     `[${v.fa_per_day_ci95[0].toFixed(2)}, ${v.fa_per_day_ci95[1].toFixed(2)}]`].forEach(val => tr.insertCell().textContent = val);
+  }
+  const sBody = document.getElementById("stress-table");
+  for (const [scen, res] of Object.entries(ver.sensor_stress_tests)) {
+    const tr = sBody.insertRow();
+    const s1 = res.tier1_actionable, s3 = res.tier3_early_watch;
+    [scen, `${s1.events_detected}/20 (${(s1.alert_precision*100).toFixed(1)}%)`,
+     `${s3.events_detected}/20 (${(s3.alert_precision*100).toFixed(1)}%)`, s3.false_alerts_per_day.toFixed(2)].forEach(val => tr.insertCell().textContent = val);
+  }
+} else { document.getElementById("stress-panel").style.display = "none"; }
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+"""Render the unified self-contained Command Center HTML from all evaluated artifacts."""
+
+import json
+from pathlib import Path
+
+
+def _optional_json(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def main():
+    results_dir = Path("results")
+    payload = {
+        "advanced": json.loads((results_dir / "advanced_evaluation.json").read_text(encoding="utf-8")),
+        "audit": json.loads((results_dir / "false_alert_audit.json").read_text(encoding="utf-8")),
+        "rapidminer_holdout": json.loads((results_dir / "rapidminer_evaluation.json").read_text(encoding="utf-8")),
+        "native_wf": json.loads((results_dir / "native_lead_time.json").read_text(encoding="utf-8")),
+        "strict_wf": json.loads((results_dir / "strict_alert_evaluation.json").read_text(encoding="utf-8")),
+        "dispatch": _optional_json(results_dir / "dispatch_simulation.json"),
+        "aci": _optional_json(results_dir / "conformal_aci.json"),
+        "verification": _optional_json(results_dir / "verification_report.json"),
+        "tcn": _optional_json(results_dir / "tcn_summary.json"),
+        "pure_rm": _optional_json(results_dir / "pure_rapidminer_e2e.json"),
+    }
+    template = Path("command_center_template.html").read_text(encoding="utf-8")
+    out_path = results_dir / "command_center.html"
+    out_path.write_text(
+        template.replace("/* COMMAND_CENTER_DATA */", json.dumps(payload)),
+        encoding="utf-8",
+    )
+    print(f"Wrote {out_path} ({out_path.stat().st_size} bytes)")
+
+
+if __name__ == "__main__":
+    main()
