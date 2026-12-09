@@ -17,3 +17,5 @@ rapidminer/**/*.csv
 rapidminer/**/*.log
 rapidminer/*.csv
 rapidminer/*.log
+rapidminer/native_suite/.jvm_opts.txt
+data/peak_warning_features.csv
