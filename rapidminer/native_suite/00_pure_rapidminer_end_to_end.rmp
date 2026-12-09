@@ -1,0 +1,303 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Stage 0 - 100% Pure Native RapidMiner End-to-End Pipeline">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Raw Steel CSV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\data\Steel_industry_data.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+        <parameter key="encoding" value="UTF-8" />
+      </operator>
+      <operator activated="true" class="nominal_to_date" compatibility="12.2.2" expanded="true" name="Parse Timestamp">
+        <parameter key="attribute_name" value="date" />
+        <parameter key="date_type" value="date_time" />
+        <parameter key="date_format" value="dd/MM/yyyy HH:mm" />
+        <parameter key="keep_old_attribute" value="false" />
+      </operator>
+      <operator activated="true" class="sort" compatibility="12.2.2" expanded="true" name="Sort Chronologically">
+        <parameter key="attribute_name" value="date" />
+        <parameter key="sorting_direction" value="increasing" />
+      </operator>
+      <connect from_op="Read Raw Steel CSV" from_port="output" to_op="Parse Timestamp" to_port="example set input" />
+      <connect from_op="Parse Timestamp" from_port="example set output" to_op="Sort Chronologically" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag U1">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="1" />
+      </operator>
+      <connect from_op="Sort Chronologically" from_port="example set output" to_op="Lag U1" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag U2">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="2" />
+      </operator>
+      <connect from_op="Lag U1" from_port="example set output" to_op="Lag U2" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag U3">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="3" />
+      </operator>
+      <connect from_op="Lag U2" from_port="example set output" to_op="Lag U3" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag U4">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="4" />
+      </operator>
+      <connect from_op="Lag U3" from_port="example set output" to_op="Lag U4" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag U8">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="8" />
+      </operator>
+      <connect from_op="Lag U4" from_port="example set output" to_op="Lag U8" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag U96">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="96" />
+      </operator>
+      <connect from_op="Lag U8" from_port="example set output" to_op="Lag U96" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag Q1">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Lagging_Current_Reactive.Power_kVarh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="1" />
+      </operator>
+      <connect from_op="Lag U96" from_port="example set output" to_op="Lag Q1" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lag PF1">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Lagging_Current_Power_Factor" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="1" />
+      </operator>
+      <connect from_op="Lag Q1" from_port="example set output" to_op="Lag PF1" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lead U1">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="-1" />
+      </operator>
+      <connect from_op="Lag PF1" from_port="example set output" to_op="Lead U1" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lead U2">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="-2" />
+      </operator>
+      <connect from_op="Lead U1" from_port="example set output" to_op="Lead U2" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lead U3">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="-3" />
+      </operator>
+      <connect from_op="Lead U2" from_port="example set output" to_op="Lead U3" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lead U4">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="-4" />
+      </operator>
+      <connect from_op="Lead U3" from_port="example set output" to_op="Lead U4" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lead U5">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="-5" />
+      </operator>
+      <connect from_op="Lead U4" from_port="example set output" to_op="Lead U5" to_port="example set input" />
+      <operator activated="true" class="time_series:lag_series_with_default_lag" compatibility="12.2.2" expanded="true" name="Lead U6">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="Usage_kWh" />
+        <parameter key="overwrite_attributes" value="false" />
+        <parameter key="extend_exampleset" value="false" />
+        <parameter key="add_default_lag" value="true" />
+        <parameter key="default_lag" value="-6" />
+      </operator>
+      <connect from_op="Lead U5" from_port="example set output" to_op="Lead U6" to_port="example set input" />
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.2" expanded="true" name="Derive Physics Features &amp; Label">
+        <list key="function_descriptions">
+          <parameter key="time_sin" value="sin(2 * pi * NSM / 86400)" />
+          <parameter key="time_cos" value="cos(2 * pi * NSM / 86400)" />
+          <parameter key="time_sin_2" value="sin(4 * pi * NSM / 86400)" />
+          <parameter key="time_cos_2" value="cos(4 * pi * NSM / 86400)" />
+          <parameter key="is_weekend_num" value="if(WeekStatus == &quot;Weekend&quot;, 1.0, 0.0)" />
+          <parameter key="overtime_weekend_active" value="if(WeekStatus == &quot;Weekend&quot; &amp;&amp; Usage_kWh &gt;= 30, 1.0, 0.0)" />
+          <parameter key="ramp_15m" value="Usage_kWh - [Usage_kWh-1]" />
+          <parameter key="prev_ramp_15m" value="[Usage_kWh-1] - [Usage_kWh-2]" />
+          <parameter key="accel_15m" value="(Usage_kWh - [Usage_kWh-1]) - ([Usage_kWh-1] - [Usage_kWh-2])" />
+          <parameter key="ramp_1h" value="Usage_kWh - [Usage_kWh-4]" />
+          <parameter key="ramp_2h" value="Usage_kWh - [Usage_kWh-8]" />
+          <parameter key="mean_1h" value="(Usage_kWh + [Usage_kWh-1] + [Usage_kWh-2] + [Usage_kWh-3]) / 4.0" />
+          <parameter key="recent_max_45m" value="max([Usage_kWh-1], max([Usage_kWh-2], [Usage_kWh-3]))" />
+          <parameter key="tap_dip_score" value="if(Usage_kWh &gt;= 55 &amp;&amp; max([Usage_kWh-1], max([Usage_kWh-2], [Usage_kWh-3])) &gt;= 90, max(0, max([Usage_kWh-1], max([Usage_kWh-2], [Usage_kWh-3])) - Usage_kWh), 0)" />
+          <parameter key="apparent_power_kva" value="4.0 * sqrt(pow(Usage_kWh, 2) + pow([Lagging_Current_Reactive.Power_kVarh] - Leading_Current_Reactive_Power_kVarh, 2))" />
+          <parameter key="reactive_ramp_15m" value="[Lagging_Current_Reactive.Power_kVarh] - [Lagging_Current_Reactive.Power_kVarh-1]" />
+          <parameter key="pf_ramp_15m" value="Lagging_Current_Power_Factor - [Lagging_Current_Power_Factor-1]" />
+          <parameter key="pf_penalty_deficit" value="if(Usage_kWh &gt; 20 &amp;&amp; Lagging_Current_Power_Factor &lt; 90, 90 - Lagging_Current_Power_Factor, 0)" />
+          <parameter key="tan_phi_inductive" value="[Lagging_Current_Reactive.Power_kVarh] / (Usage_kWh + 1.0)" />
+          <parameter key="co2_intensity" value="1000.0 * [CO2(tCO2)] / (Usage_kWh + 0.5)" />
+          <parameter key="ym_code" value="date_get(date, DATE_UNIT_YEAR) * 100 + date_get(date, DATE_UNIT_MONTH)" />
+          <parameter key="s1" value="if(Usage_kWh &lt; 102.02 &amp;&amp; [Usage_kWh+1] &gt;= 102.02 &amp;&amp; [Usage_kWh+2] &gt;= 102.02 &amp;&amp; [Usage_kWh+3] &gt;= 102.02, 1, 0)" />
+          <parameter key="s2" value="if([Usage_kWh+1] &lt; 102.02 &amp;&amp; [Usage_kWh+2] &gt;= 102.02 &amp;&amp; [Usage_kWh+3] &gt;= 102.02 &amp;&amp; [Usage_kWh+4] &gt;= 102.02, 1, 0)" />
+          <parameter key="s3" value="if([Usage_kWh+2] &lt; 102.02 &amp;&amp; [Usage_kWh+3] &gt;= 102.02 &amp;&amp; [Usage_kWh+4] &gt;= 102.02 &amp;&amp; [Usage_kWh+5] &gt;= 102.02, 1, 0)" />
+          <parameter key="s4" value="if([Usage_kWh+3] &lt; 102.02 &amp;&amp; [Usage_kWh+4] &gt;= 102.02 &amp;&amp; [Usage_kWh+5] &gt;= 102.02 &amp;&amp; [Usage_kWh+6] &gt;= 102.02, 1, 0)" />
+          <parameter key="peak_within_hour" value="if(s1 + s2 + s3 + s4 &gt; 0, &quot;yes&quot;, &quot;no&quot;)" />
+        </list>
+      </operator>
+      <connect from_op="Lead U6" from_port="example set output" to_op="Derive Physics Features &amp; Label" to_port="table input" />
+      <operator activated="true" class="filter_examples" compatibility="12.2.2" expanded="true" name="Filter Eligible Rows">
+        <parameter key="condition_class" value="expression" />
+        <parameter key="parameter_expression" value="Usage_kWh &lt; 102.02 &amp;&amp; !missing([Usage_kWh-96]) &amp;&amp; !missing([Usage_kWh+6])" />
+      </operator>
+      <connect from_op="Derive Physics Features &amp; Label" from_port="table output" to_op="Filter Eligible Rows" to_port="example set input" />
+      <operator activated="true" class="select_attributes" compatibility="12.2.2" expanded="true" name="Select Strictly Causal Columns">
+        <parameter key="attribute_filter_type" value="regular_expression" />
+        <parameter key="regular_expression" value="^(Load_Type|WeekStatus|Day_of_week|NSM|Usage_kWh\+[1-6]|s[1-4]|Lagging_Current_Reactive\.Power_kVarh-1|Lagging_Current_Power_Factor-1)$" />
+        <parameter key="invert_selection" value="true" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <connect from_op="Filter Eligible Rows" from_port="example set output" to_op="Select Strictly Causal Columns" to_port="example set input" />
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Set Roles">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="date" value="id" />
+        </list>
+      </operator>
+      <connect from_op="Select Strictly Causal Columns" from_port="example set output" to_op="Set Roles" to_port="example set input" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Multiply Clean Data" />
+      <connect from_op="Set Roles" from_port="example set output" to_op="Multiply Clean Data" to_port="input" />
+      <operator activated="true" class="filter_examples" compatibility="12.2.2" expanded="true" name="Split Train Jan-Aug">
+        <parameter key="condition_class" value="expression" />
+        <parameter key="parameter_expression" value="ym_code &lt;= 201807" />
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="12.2.2" expanded="true" name="Split Val Sep-Oct">
+        <parameter key="condition_class" value="expression" />
+        <parameter key="parameter_expression" value="ym_code &gt;= 201808 &amp;&amp; ym_code &lt;= 201809" />
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="12.2.2" expanded="true" name="Split Test Nov-Dec">
+        <parameter key="condition_class" value="expression" />
+        <parameter key="parameter_expression" value="ym_code &gt;= 201810" />
+      </operator>
+      <connect from_op="Multiply Clean Data" from_port="output 1" to_op="Split Train Jan-Aug" to_port="example set input" />
+      <connect from_op="Multiply Clean Data" from_port="output 2" to_op="Split Val Sep-Oct" to_port="example set input" />
+      <connect from_op="Multiply Clean Data" from_port="output 3" to_op="Split Test Nov-Dec" to_port="example set input" />
+      <operator activated="true" class="select_attributes" compatibility="12.2.2" expanded="true" name="Clean Train">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="ym_code" />
+        <parameter key="invert_selection" value="true" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <connect from_op="Split Train Jan-Aug" from_port="example set output" to_op="Clean Train" to_port="example set input" />
+      <operator activated="true" class="select_attributes" compatibility="12.2.2" expanded="true" name="Clean Val">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="ym_code" />
+        <parameter key="invert_selection" value="true" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <connect from_op="Split Val Sep-Oct" from_port="example set output" to_op="Clean Val" to_port="example set input" />
+      <operator activated="true" class="select_attributes" compatibility="12.2.2" expanded="true" name="Clean Test">
+        <parameter key="attribute_filter_type" value="single" />
+        <parameter key="attribute" value="ym_code" />
+        <parameter key="invert_selection" value="true" />
+        <parameter key="include_special_attributes" value="false" />
+      </operator>
+      <connect from_op="Split Test Nov-Dec" from_port="example set output" to_op="Clean Test" to_port="example set input" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul Train" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul Val" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul Test" />
+      <connect from_op="Clean Train" from_port="example set output" to_op="Mul Train" to_port="input" />
+      <connect from_op="Clean Val" from_port="example set output" to_op="Mul Val" to_port="input" />
+      <connect from_op="Clean Test" from_port="example set output" to_op="Mul Test" to_port="input" />
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="Pure GBT Fit">
+        <parameter key="number_of_trees" value="150" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="35" />
+        <parameter key="learning_rate" value="0.06" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Pure GBT MulMod" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Pure GBT Apply Val" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Pure GBT Apply Test" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Pure GBT Write Val">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\pure_rm_gbt_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Pure GBT Write Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\pure_rm_gbt_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul Train" from_port="output 1" to_op="Pure GBT Fit" to_port="training set" />
+      <connect from_op="Pure GBT Fit" from_port="model" to_op="Pure GBT MulMod" to_port="input" />
+      <connect from_op="Pure GBT MulMod" from_port="output 1" to_op="Pure GBT Apply Val" to_port="model" />
+      <connect from_op="Pure GBT MulMod" from_port="output 2" to_op="Pure GBT Apply Test" to_port="model" />
+      <connect from_op="Mul Val" from_port="output 1" to_op="Pure GBT Apply Val" to_port="unlabelled data" />
+      <connect from_op="Mul Test" from_port="output 1" to_op="Pure GBT Apply Test" to_port="unlabelled data" />
+      <connect from_op="Pure GBT Apply Val" from_port="labelled data" to_op="Pure GBT Write Val" to_port="input" />
+      <connect from_op="Pure GBT Apply Test" from_port="labelled data" to_op="Pure GBT Write Test" to_port="input" />
+      <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.2" expanded="true" name="Pure RF Fit">
+        <parameter key="number_of_trees" value="120" />
+        <parameter key="maximal_depth" value="10" />
+        <parameter key="minimal_leaf_size" value="20" />
+        <parameter key="apply_pruning" value="false" />
+        <parameter key="apply_prepruning" value="true" />
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Pure RF MulMod" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Pure RF Apply Val" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Pure RF Apply Test" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Pure RF Write Val">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\pure_rm_rf_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Pure RF Write Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\pure_rm_rf_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul Train" from_port="output 2" to_op="Pure RF Fit" to_port="training set" />
+      <connect from_op="Pure RF Fit" from_port="model" to_op="Pure RF MulMod" to_port="input" />
+      <connect from_op="Pure RF MulMod" from_port="output 1" to_op="Pure RF Apply Val" to_port="model" />
+      <connect from_op="Pure RF MulMod" from_port="output 2" to_op="Pure RF Apply Test" to_port="model" />
+      <connect from_op="Mul Val" from_port="output 2" to_op="Pure RF Apply Val" to_port="unlabelled data" />
+      <connect from_op="Mul Test" from_port="output 2" to_op="Pure RF Apply Test" to_port="unlabelled data" />
+      <connect from_op="Pure RF Apply Val" from_port="labelled data" to_op="Pure RF Write Val" to_port="input" />
+      <connect from_op="Pure RF Apply Test" from_port="labelled data" to_op="Pure RF Write Test" to_port="input" />
+    </process>
+  </operator>
+</process>
