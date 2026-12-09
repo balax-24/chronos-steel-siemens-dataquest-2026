@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 INCLUDE_DIRS = ("data", "rapidminer", "results", "tests")
 INCLUDE_SUFFIXES = (".py", ".md", ".html", ".txt")
 INCLUDE_EXTRA_FILES = ("LICENSE",)
-EXCLUDE_NAMES = {".jvm_opts.txt", "peak_warning_features.csv"}
+EXCLUDE_NAMES = {".jvm_opts.txt", "peak_warning_features.csv", "CONVERSATION_LOG.md", "conversation_transcript.jsonl"}
 EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", "_video_build", ".git"}
 
 
@@ -15,7 +15,7 @@ def main():
     archive = root / "Data_Quest_2026_Complete_Package.zip"
     files = []
     for item in sorted(root.iterdir()):
-        if item.is_file() and (item.suffix in INCLUDE_SUFFIXES or item.name in INCLUDE_EXTRA_FILES):
+        if item.is_file() and item.name not in EXCLUDE_NAMES and (item.suffix in INCLUDE_SUFFIXES or item.name in INCLUDE_EXTRA_FILES):
             files.append(item)
         elif item.is_dir() and item.name in INCLUDE_DIRS:
             for sub in sorted(item.rglob("*")):
