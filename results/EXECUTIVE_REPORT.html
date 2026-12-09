@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHRONOS-STEEL · Executive Technical Brief | Siemens Data Quest 2026</title>
+<style>
+  :root {
+    --ink: #0f1c24;
+    --muted: #4b606d;
+    --teal: #007f73;
+    --teal-soft: #e6f6f4;
+    --border: #d4e1e6;
+    --bg: #f6f9fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 13.5px/1.52 "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    background: #0b1820; color: #eef6f7;
+    padding: 10px 24px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .toolbar a { color: #4ff0d8; text-decoration: none; font-weight: 600; margin-right: 16px; }
+  .toolbar button {
+    background: #00c4a7; color: #06211e; border: 0; border-radius: 6px;
+    padding: 7px 14px; font-weight: 700; cursor: pointer;
+  }
+  .page {
+    width: 210mm; max-width: 96vw; margin: 18px auto; background: #fff;
+    padding: 18mm 17mm; border: 1px solid var(--border); box-shadow: 0 8px 26px rgba(10,30,40,.06);
+  }
+  .header {
+    border-bottom: 3px solid var(--teal); padding-bottom: 10px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; color: #071922; }
+  .subtitle { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .meta-tag {
+    background: var(--teal-soft); color: var(--teal); border: 1px solid #a8dfd8;
+    border-radius: 999px; padding: 4px 11px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  h2 {
+    font-size: 14.5px; color: var(--teal); text-transform: uppercase; letter-spacing: .04em;
+    border-bottom: 1px solid var(--border); padding-bottom: 4px; margin: 16px 0 9px;
+  }
+  p { margin: 0 0 8px; }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 12px 0 14px;
+  }
+  .kpi {
+    background: #f8fcfc; border: 1px solid var(--border); border-top: 3px solid var(--teal);
+    border-radius: 6px; padding: 9px 10px;
+  }
+  .kpi .val { font-size: 18px; font-weight: 800; color: #071922; line-height: 1.15; }
+  .kpi .lbl { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 11.8px; }
+  th, td { border: 1px solid var(--border); padding: 5.5px 7px; text-align: left; }
+  th { background: #eef5f7; font-weight: 700; color: #0b2430; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .callout {
+    background: var(--teal-soft); border-left: 4px solid var(--teal);
+    padding: 9px 12px; border-radius: 4px; margin: 9px 0 11px; font-size: 12.4px;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+  .badge.pass { background: #d6f5e8; color: #0b6642; }
+  .badge.warn { background: #fef0d5; color: #8a5300; }
+  code { background: #eef4f6; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+  ul { margin: 4px 0 10px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .footer {
+    margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border);
+    font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between;
+  }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .page {
+      width: auto; max-width: none; margin: 0; border: 0; box-shadow: none;
+      padding: 12mm 13mm; page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div>
+    <strong>CHRONOS-STEEL · Executive Technical Brief</strong>
+    &nbsp;&middot;&nbsp;
+    <a href="command_center.html">&larr; Back to Interactive Command Center</a>
+    <a href="../START_HERE.html">Project Guide</a>
+  </div>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="header">
+    <div>
+      <h1>CHRONOS-STEEL · Steel Plant Peak, Power-Factor &amp; Carbon Digital Twin</h1>
+      <div class="subtitle">Siemens ICX RapidMiner Data Quest 2026 &middot; Energy Theme &middot; Gwangyang Steel Facility (35,040 Quarter-Hour Intervals)</div>
+    </div>
+    <span class="meta-tag">STRICT ZERO-LEAKAGE &middot; 15/15 PYTEST</span>
+  </div>
+
+  <p><strong>Industrial Problem Statement.</strong> Electric Arc Furnace (EAF) steelmaking faces three coupled grid emergencies simultaneously: (1) sustained 45-minute active demand-ratchet peaks (&ge; 3 consecutive 15-min intervals &ge; P<sub>95</sub> = 102.02 kWh / 408.1 kW) that lock monthly utility capacity charges, (2) inductive power-factor collapse (PF<sub>lag</sub> &lt; 90% in 44.9% of active intervals) inflating substation apparent load to 701.38 kVA (+72.7 kVA above active peak), and (3) 2.24&times; variable Scope-2 carbon intensity (0.308–0.690 kg CO<sub>2</sub>/kWh). Standard 15-minute load regression yields zero actionable lead time because naive persistence already achieves 5.88 kWh MAE.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">15/20 (75.0%)</div><div class="lbl">Locked Holdout Tier 3 (8 early 30+m · 17.6% prec · 1.15 FA/d)</div></div>
+    <div class="kpi"><div class="val">31/40 vs 20/40</div><div class="lbl">Pooled OOS Peaks (Exact McNemar p = 0.0266 · 245-d AP 0.1214 vs 0.0322)</div></div>
+    <div class="kpi"><div class="val">15/20 (75.0%)</div><div class="lbl">Sustained Peaks Prevented @ 80 kW Flex (&minus;32 kW / &minus;43.0 kVA)</div></div>
+    <div class="kpi"><div class="val">0.000000 kWh</div><div class="lbl">Net Energy Conservation Error (62.2% PF&lt;90% Cut · 757 kg CO<sub>2</sub>)</div></div>
+  </div>
+
+  <h2>1. Architecture &amp; Strict Zero-Leakage Protocol</h2>
+  <ul>
+    <li><strong>Strictly Causal 72-Feature Electro-Thermal Physics Engine (<code>physics_engine.py</code>):</strong> 8 physical domains including EAF tap-to-tap charging dips (42.4% of peaks follow negative 15m slopes), post-break cold-furnace arc strikes, 4-hour <code>rFFT</code> harmonic energy, AC phasor kVA/tan(&phi;) telemetry, same-day campaign counters, causal overtime-weekend regime blending, and auxiliary-only curtailment damping. <code>Load_Type</code> is strictly excluded (proven non-deterministic across 307/576 shift buckets). Adversarial future-randomization verifies <code>max|&Delta;X(t)| = 0.0000000000</code>.</li>
+    <li><strong>8 Executed Native Siemens RapidMiner AI Studio 2609.0.2 Workflows:</strong> Includes a <strong>100% Zero-Python Raw-CSV End-to-End Workflow</strong> (<code>00_pure_rapidminer_end_to_end.rmp</code>) catching <strong>13/20 (7 early, 15.7% prec, 1.15 FA/d)</strong> with zero Python preprocessing, plus Stages 1–3 (<code>01</code>–<code>03</code>) training 5 native model families and joining them via <code>concurrency:join</code>, plus 24-branch walk-forward <code>walk_forward_64.rmp</code>.</li>
+    <li><strong>GPU <code>ChronosSteelNet v2</code> + Dual-Horizon Tri-Paradigm Fusion:</strong> 16-channel multi-day aligned memory (<code>t-24h, t-48h, t-7d</code>) + 4h <code>rFFT</code> spectral block + Dilated Causal TCN + 4-Head Self-Attention delivering verified monotonic non-crossing 16-step quantile fans (<code>[q10, q90]</code> holdout coverage <strong>89.5%</strong>) fused with RapidMiner and Bayes-Contrastive persistence models, followed by strictly causal OOF Platt probability calibration.</li>
+  </ul>
+
+  <h2>2. Locked Holdout Benchmark &amp; Architecture Ablation (Nov–Dec 2018 · 20 Peaks)</h2>
+  <table>
+    <thead><tr><th>Architecture Stage / Benchmark (Validation-Locked Cutoffs)</th><th class="num">Holdout AP</th><th class="num">ROC-AUC</th><th class="num">Tier 2 (Balanced)</th><th class="num">Tier 3 Catches</th><th class="num">Tier 3 Prec · FA/d</th></tr></thead>
+    <tbody>
+      <tr><td>Sudden-Rise 15m Ramp Baseline</td><td class="num">0.1340</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">11/20 (8 early)</td><td class="num">12.8% · 1.23/d</td></tr>
+      <tr><td><strong>Pure Zero-Python Native RapidMiner E2E Consensus</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">11/20 (17.2%)</td><td class="num"><strong>13/20</strong> (7 early)</td><td class="num">15.7% · 1.15/d</td></tr>
+      <tr><td><strong>Tabular Physics + Dual-Horizon Bayes (72-Feat Python)</strong></td><td class='num'>0.1807</td><td class='num'>0.9580</td><td class='num'>11/20 (22.9%)</td><td class='num'><strong>12/20</strong> (5 early)</td><td class='num'>20.3% · 0.77/d</td></tr><tr><td><strong>Tabular + Native Siemens RapidMiner 72-Feat Suite</strong></td><td class='num'>0.1837</td><td class='num'>0.9540</td><td class='num'>10/20 (20.8%)</td><td class='num'><strong>13/20</strong> (6 early)</td><td class='num'>22.0% · 0.75/d</td></tr><tr><td><strong>Tabular + ChronosSteelNet v2 (16ch rFFT TCN-Attn)</strong></td><td class='num'>0.2018</td><td class='num'>0.9535</td><td class='num'>12/20 (18.8%)</td><td class='num'><strong>15/20</strong> (8 early)</td><td class='num'>18.8% · 1.07/d</td></tr><tr><td><strong>Full CHRONOS-STEEL v3 Fusion (Physics + RM72 + TCNv2)</strong></td><td class='num'>0.1974</td><td class='num'>0.9487</td><td class='num'>12/20 (17.6%)</td><td class='num'><strong>15/20</strong> (8 early)</td><td class='num'>17.6% · 1.15/d</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>ISA-18.2 Tiered Holdout Summary:</strong> <strong>Tier 1 Actionable</strong> catches <strong>11/20 (55.0%)</strong> at <strong>22.4% precision</strong> and <strong>0.62 FA/day</strong> (&minus;61% fewer false alerts than Sudden-Rise). <strong>Tier 2 Balanced</strong> catches <strong>12/20 (6 early)</strong> at <strong>17.6% precision</strong>. <strong>Tier 3 Early Watch</strong> catches <strong>15/20 (8 early 30+m)</strong> at <strong>17.6% precision</strong> and <strong>1.15 FA/day</strong> (PR-AUC <strong>0.1974</strong>, <strong>+47.3%</strong> relative vs Sudden-Rise).
+  </div>
+
+  <div class="footer"><span>CHRONOS-STEEL · Siemens ICX RapidMiner Data Quest 2026</span><span>Page 1 of 2</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="header">
+    <div>
+      <h1>Closed-Loop Ratchet-Notch Tube-MPC, Statistical Proof &amp; Pilot Roadmap</h1>
+      <div class="subtitle">Pooled 40-Peak Inference &middot; Proper-Score Murphy Dominance &middot; Receding MILP + 120 kVAr TSC Digital Twin</div>
+    </div>
+    <span class="meta-tag">VERIFIED OOS AUDIT</span>
+  </div>
+
+  <h2>3. Closed-Loop Sliding-Window Ratchet-Notch Tube-MPC + 120 kVAr Capacitor Twin</h2>
+  <p>At every 15-minute step <em>t</em>, <code>dispatch_optimizer.py</code> solves a strictly causal 4-hour receding-horizon MILP enforcing binary sliding-window 3-slot ratchet-notch constraints (<code>&nu;<sub>j</sub> + &nu;<sub>j+1</sub> + &nu;<sub>j+2</sub> + w<sub>j</sub> &ge; 1</code>), a valley-only payback interlock (forbidding energy rebound during weekday morning/lunch arc-strike windows), an extreme-peak minimax guard, and causal 6&times;20 kVAr Thyristor-Switched Capacitor reactive compensation with zero leading over-compensation.</p>
+
+  <table>
+    <thead><tr><th>Discretionary Flexibility (% Plant Peak)</th><th class="num">Sustained Peaks Prevented</th><th class="num">High Slots Cut</th><th class="num">Peak Active Shaved</th><th class="num">Peak Apparent Shaved</th><th class="num">Net Energy Error</th></tr></thead>
+    <tbody><tr><td class='num'><strong>40 kW</strong> (6.4%)</td><td class='num'><strong>13/20</strong> (65.0%)</td><td class='num'>33</td><td class='num'>&minus;32.0 kW</td><td class='num'>&minus;35.62 kVA</td><td class='num' style='white-space:nowrap'><code>0.000000 kWh</code></td></tr><tr><td class='num'><strong>60 kW</strong> (9.5%)</td><td class='num'><strong>16/20</strong> (80.0%)</td><td class='num'>39</td><td class='num'>&minus;32.0 kW</td><td class='num'>&minus;42.98 kVA</td><td class='num' style='white-space:nowrap'><code>0.000000 kWh</code></td></tr><tr><td class='num'><strong>80 kW</strong> (12.7%)</td><td class='num'><strong>15/20</strong> (75.0%)</td><td class='num'>43</td><td class='num'>&minus;32.0 kW</td><td class='num'>&minus;42.98 kVA</td><td class='num' style='white-space:nowrap'><code>0.000000 kWh</code></td></tr><tr><td class='num'><strong>96 kW</strong> (15.3%)</td><td class='num'><strong>15/20</strong> (75.0%)</td><td class='num'>44</td><td class='num'>&minus;32.0 kW</td><td class='num'>&minus;42.98 kVA</td><td class='num' style='white-space:nowrap'><code>0.000000 kWh</code></td></tr><tr><td class='num'><strong>112 kW</strong> (17.8%)</td><td class='num'><strong>16/20</strong> (80.0%)</td><td class='num'>44</td><td class='num'>&minus;32.0 kW</td><td class='num'>&minus;42.98 kVA</td><td class='num' style='white-space:nowrap'><code>0.000000 kWh</code></td></tr></tbody>
+  </table>
+  <p>At nominal 80 kW (12.7% auxiliary mill flexibility), Ratchet-Notch MPC eliminates <strong>409/658 (62.2%)</strong> active PF &lt; 90% violations, removes <strong>57</strong> substation kVA overload intervals, and shifts <strong>757.4 kg CO<sub>2</sub></strong> from peaks into lower-carbon valleys with <strong>exact <code>0.000000 kWh</code> net production loss</strong> (Tier 1 achieves 15/20 prevented and 746.9 kg CO<sub>2</sub> shifted).</p>
+
+  <div class="two-col">
+    <div>
+      <h2>4. Pooled 40-Peak &amp; Murphy Proof</h2>
+      <ul>
+        <li><strong>Walk-Forward (May–Oct, 20 peaks):</strong> Tier 3 catches <strong>16/20</strong> (9 early); Tier 2 catches <strong>12/20</strong> (0.78 FA/d).</li>
+        <li><strong>Pooled 40 OOS Peaks Exact McNemar:</strong> <strong>31/40</strong> vs Sudden-Rise <strong>20/40</strong> (16 vs 5 discordant, <strong>p = 0.0266</strong>).</li>
+        <li><strong>Pooled 245-Day Block-Bootstrap AP:</strong> <strong>0.1214</strong> vs <strong>0.0322</strong> (<strong>3.77&times;</strong>, 95% CI [+0.0466, +0.1569], <strong>p &lt; 0.0004</strong>).</li>
+        <li><strong>Holiday Curtailment Safety:</strong> <strong>0 false alerts</strong> across Tiers 1–3 when <code>max_24h &lt; 45 kWh</code>.</li>
+        <li><strong>4-Channel PSI Drift Monitor:</strong> kWh 0.284 · Reactive 0.222 · kVA 0.165 · PF 0.311.</li>
+      </ul>
+      <table>
+        <thead><tr><th class="num">Cost Ratio &eta;</th><th class="num">CHRONOS S<sub>&eta;</sub></th><th class="num">Sudden-Rise S<sub>&eta;</sub></th><th class="num">Status (8/9)</th></tr></thead>
+        <tbody><tr><td class='num'>&eta; = 0.01</td><td class='num'><strong>0.002101</strong></td><td class='num'>0.004945</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr><tr><td class='num'>&eta; = 0.02</td><td class='num'><strong>0.002703</strong></td><td class='num'>0.005154</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr><tr><td class='num'>&eta; = 0.03</td><td class='num'><strong>0.003231</strong></td><td class='num'>0.005315</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr><tr><td class='num'>&eta; = 0.05</td><td class='num'><strong>0.004321</strong></td><td class='num'>0.005443</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr><tr><td class='num'>&eta; = 0.08</td><td class='num'><strong>0.004568</strong></td><td class='num'>0.005312</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr><tr><td class='num'>&eta; = 0.12</td><td class='num'><strong>0.004780</strong></td><td class='num'>0.005081</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr><tr><td class='num'>&eta; = 0.16</td><td class='num'><strong>0.004747</strong></td><td class='num'>0.004850</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr><tr><td class='num'>&eta; = 0.22</td><td class='num'><strong>0.004567</strong></td><td class='num'>0.004503</td><td class='num'><span class="badge warn">TIE/HIGH</span></td></tr><tr><td class='num'>&eta; = 0.30</td><td class='num'><strong>0.003985</strong></td><td class='num'>0.004041</td><td class='num'><span class="badge pass">DOMINATES</span></td></tr></tbody>
+      </table>
+    </div>
+
+    <div>
+      <h2>5. Adversarial Sensor-Fault Stress</h2>
+      <p>Evaluated on locked Nov–Dec holdout under simultaneous multi-channel packet dropouts and Gaussian reactive/PF/CO<sub>2</sub> sensor corruption:</p>
+      <table>
+        <thead><tr><th>Fault Scenario</th><th class="num">Tier 1 (Actionable)</th><th class="num">Tier 3 (Early Watch)</th></tr></thead>
+        <tbody><tr><td>Clean Holdout Telemetry</td><td class='num'>11/20 (22.4%, 0.62/d)</td><td class='num'><strong>15/20</strong> (17.6%, 1.15/d)</td></tr><tr><td>10% Multi-Channel Packet Dropout</td><td class='num'>11/20 (22.4%, 0.62/d)</td><td class='num'><strong>15/20</strong> (17.6%, 1.15/d)</td></tr><tr><td>±10% Reactive / PF / CO₂ Sensor Noise</td><td class='num'>11/20 (22.4%, 0.62/d)</td><td class='num'><strong>15/20</strong> (17.9%, 1.13/d)</td></tr><tr><td>Combined 15% Dropout + ±10% Noise</td><td class='num'>11/20 (22.4%, 0.62/d)</td><td class='num'><strong>15/20</strong> (17.6%, 1.15/d)</td></tr></tbody>
+      </table>
+
+      <h2>6. Scientific Honesty &amp; Plant Pilot</h2>
+      <ul>
+        <li><strong>Scope Boundary:</strong> UCI Gwangyang dataset covers one plant in 2018 without confidential utility demand-charge or PF-penalty contracts. We report exact physical kW, kVA, PF-slot, and kg CO<sub>2</sub> savings rather than unverified tariff dollars.</li>
+        <li><strong>3-Phase Siemens Gridscale X / MindSphere Rollout:</strong>
+          (1) <em>Weeks 1–4 Shadow Mode:</em> Deploy <code>00_pure_rapidminer_end_to_end.rmp</code> + hybrid scorer via OPC-UA / MQTT with ISA-18.2 operator advisories;
+          (2) <em>Weeks 5–8 Semi-Autonomous Advisory:</em> Enable Mondrian ACI drift gating + TSC capacitor auto-staging;
+          (3) <em>Weeks 9–12 Closed-Loop MPC:</em> Integrate Ratchet-Notch MILP with auxiliary mill / scrap-preheater PLCs under hardware safety interlocks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer"><span>Data Attribution: Sathishkumar V E, Shin &amp; Cho (2023), UCI Steel Industry Energy Consumption (CC BY 4.0)</span><span>Page 2 of 2</span></div>
+</section>
+</body>
+</html>
