@@ -1,0 +1,340 @@
+{
+  "holdout_bootstrap_ci95": {
+    "tier1_actionable": {
+      "precision_ci95": [
+        0.1261,
+        0.3111
+      ],
+      "recall_ci95": [
+        0.3182,
+        0.7778
+      ],
+      "fa_per_day_ci95": [
+        0.3607,
+        0.9344
+      ]
+    },
+    "tier2_balanced": {
+      "precision_ci95": [
+        0.0984,
+        0.2557
+      ],
+      "recall_ci95": [
+        0.3846,
+        0.8
+      ],
+      "fa_per_day_ci95": [
+        0.5574,
+        1.3279
+      ]
+    },
+    "tier3_early_watch": {
+      "precision_ci95": [
+        0.1,
+        0.25
+      ],
+      "recall_ci95": [
+        0.5625,
+        0.9167
+      ],
+      "fa_per_day_ci95": [
+        0.7049,
+        1.648
+      ]
+    }
+  },
+  "paired_ap_gain_vs_sudden_rise": {
+    "chronos_ap": 0.1974,
+    "baseline_ap": 0.134,
+    "delta_ap": 0.0634,
+    "delta_ap_ci95": [
+      -0.0286,
+      0.2122
+    ],
+    "p_value_gain": 0.0828
+  },
+  "paired_ap_gain_vs_rm14_boosted": {
+    "chronos_ap": 0.1974,
+    "baseline_ap": 0.1579,
+    "delta_ap": 0.0395,
+    "delta_ap_ci95": [
+      -0.0455,
+      0.1697
+    ],
+    "p_value_gain": 0.1756
+  },
+  "pooled_40_peak_mcnemar_vs_sudden_rise": {
+    "total_oos_peaks": 40,
+    "chronos_tier3_catches": 31,
+    "sudden_rise_catches": 20,
+    "only_a": 16,
+    "only_b": 5,
+    "p_value": 0.0266
+  },
+  "pooled_245_day_ap_gain_vs_sudden_rise": {
+    "chronos_ap": 0.1214,
+    "baseline_ap": 0.0322,
+    "delta_ap": 0.0892,
+    "delta_ap_ci95": [
+      0.0466,
+      0.1569
+    ],
+    "p_value_gain": 0.0
+  },
+  "murphy_elementary_dominance": [
+    {
+      "eta": 0.01,
+      "chronos_loss": 0.002101,
+      "sudden_rise_loss": 0.004945,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.02,
+      "chronos_loss": 0.002703,
+      "sudden_rise_loss": 0.005154,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.03,
+      "chronos_loss": 0.003231,
+      "sudden_rise_loss": 0.005315,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.05,
+      "chronos_loss": 0.004321,
+      "sudden_rise_loss": 0.005443,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.08,
+      "chronos_loss": 0.004568,
+      "sudden_rise_loss": 0.005312,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.12,
+      "chronos_loss": 0.00478,
+      "sudden_rise_loss": 0.005081,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.16,
+      "chronos_loss": 0.004747,
+      "sudden_rise_loss": 0.00485,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.22,
+      "chronos_loss": 0.004567,
+      "sudden_rise_loss": 0.004503,
+      "chronos_dominates": false
+    },
+    {
+      "eta": 0.3,
+      "chronos_loss": 0.003985,
+      "sudden_rise_loss": 0.004041,
+      "chronos_dominates": true
+    }
+  ],
+  "mcnemar_vs_rapidminer_logistic": {
+    "tier1_actionable": {
+      "only_a": 5,
+      "only_b": 3,
+      "p_value": 0.72656
+    },
+    "tier2_balanced": {
+      "only_a": 6,
+      "only_b": 3,
+      "p_value": 0.50781
+    },
+    "tier3_early_watch": {
+      "only_a": 8,
+      "only_b": 2,
+      "p_value": 0.10938
+    }
+  },
+  "holiday_shutdown_false_alerts": {
+    "tier1_actionable": 0,
+    "tier2_balanced": 0,
+    "tier3_early_watch": 0
+  },
+  "sensor_stress_tests": {
+    "clean_baseline": {
+      "tier1_actionable": {
+        "alerts": 49,
+        "events_detected": 11,
+        "event_recall": 0.55,
+        "alert_precision": 0.2245,
+        "alerts_per_day": 0.8033,
+        "false_alerts_per_day": 0.623,
+        "lead_minutes": {
+          "15": 6,
+          "30": 4,
+          "45": 1,
+          "60": 0
+        }
+      },
+      "tier2_balanced": {
+        "alerts": 68,
+        "events_detected": 12,
+        "event_recall": 0.6,
+        "alert_precision": 0.1765,
+        "alerts_per_day": 1.1148,
+        "false_alerts_per_day": 0.918,
+        "lead_minutes": {
+          "15": 6,
+          "30": 3,
+          "45": 3,
+          "60": 0
+        }
+      },
+      "tier3_early_watch": {
+        "alerts": 85,
+        "events_detected": 15,
+        "event_recall": 0.75,
+        "alert_precision": 0.1765,
+        "alerts_per_day": 1.3934,
+        "false_alerts_per_day": 1.1475,
+        "lead_minutes": {
+          "15": 7,
+          "30": 3,
+          "45": 1,
+          "60": 4
+        }
+      }
+    },
+    "dropout_10pct_telemetry": {
+      "tier1_actionable": {
+        "alerts": 49,
+        "events_detected": 11,
+        "event_recall": 0.55,
+        "alert_precision": 0.2245,
+        "alerts_per_day": 0.8033,
+        "false_alerts_per_day": 0.623,
+        "lead_minutes": {
+          "15": 6,
+          "30": 4,
+          "45": 1,
+          "60": 0
+        }
+      },
+      "tier2_balanced": {
+        "alerts": 68,
+        "events_detected": 12,
+        "event_recall": 0.6,
+        "alert_precision": 0.1765,
+        "alerts_per_day": 1.1148,
+        "false_alerts_per_day": 0.918,
+        "lead_minutes": {
+          "15": 6,
+          "30": 3,
+          "45": 3,
+          "60": 0
+        }
+      },
+      "tier3_early_watch": {
+        "alerts": 85,
+        "events_detected": 15,
+        "event_recall": 0.75,
+        "alert_precision": 0.1765,
+        "alerts_per_day": 1.3934,
+        "false_alerts_per_day": 1.1475,
+        "lead_minutes": {
+          "15": 7,
+          "30": 3,
+          "45": 1,
+          "60": 4
+        }
+      }
+    },
+    "noise_10pct_reactive_pf": {
+      "tier1_actionable": {
+        "alerts": 49,
+        "events_detected": 11,
+        "event_recall": 0.55,
+        "alert_precision": 0.2245,
+        "alerts_per_day": 0.8033,
+        "false_alerts_per_day": 0.623,
+        "lead_minutes": {
+          "15": 6,
+          "30": 4,
+          "45": 1,
+          "60": 0
+        }
+      },
+      "tier2_balanced": {
+        "alerts": 68,
+        "events_detected": 12,
+        "event_recall": 0.6,
+        "alert_precision": 0.1765,
+        "alerts_per_day": 1.1148,
+        "false_alerts_per_day": 0.918,
+        "lead_minutes": {
+          "15": 6,
+          "30": 3,
+          "45": 3,
+          "60": 0
+        }
+      },
+      "tier3_early_watch": {
+        "alerts": 84,
+        "events_detected": 15,
+        "event_recall": 0.75,
+        "alert_precision": 0.1786,
+        "alerts_per_day": 1.377,
+        "false_alerts_per_day": 1.1311,
+        "lead_minutes": {
+          "15": 7,
+          "30": 3,
+          "45": 1,
+          "60": 4
+        }
+      }
+    },
+    "combined_15pct_faults": {
+      "tier1_actionable": {
+        "alerts": 49,
+        "events_detected": 11,
+        "event_recall": 0.55,
+        "alert_precision": 0.2245,
+        "alerts_per_day": 0.8033,
+        "false_alerts_per_day": 0.623,
+        "lead_minutes": {
+          "15": 7,
+          "30": 3,
+          "45": 1,
+          "60": 0
+        }
+      },
+      "tier2_balanced": {
+        "alerts": 70,
+        "events_detected": 12,
+        "event_recall": 0.6,
+        "alert_precision": 0.1714,
+        "alerts_per_day": 1.1475,
+        "false_alerts_per_day": 0.9508,
+        "lead_minutes": {
+          "15": 5,
+          "30": 3,
+          "45": 3,
+          "60": 1
+        }
+      },
+      "tier3_early_watch": {
+        "alerts": 85,
+        "events_detected": 15,
+        "event_recall": 0.75,
+        "alert_precision": 0.1765,
+        "alerts_per_day": 1.3934,
+        "false_alerts_per_day": 1.1475,
+        "lead_minutes": {
+          "15": 7,
+          "30": 3,
+          "45": 1,
+          "60": 4
+        }
+      }
+    }
+  }
+}
