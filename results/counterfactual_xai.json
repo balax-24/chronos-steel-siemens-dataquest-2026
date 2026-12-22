@@ -1,0 +1,381 @@
+{
+  "method": "Exact Coalitional 8-Domain Shapley (2^8 = 256 subsets, zero Monte-Carlo error) + Minimal-Action Counterfactual Recourse",
+  "tier1_deescalation_cutoff": 0.17156,
+  "cases": [
+    {
+      "title": "Early Shift Startup Warning (Caught)",
+      "issue": "2018-11-22 08:00:00",
+      "onset": "2018-11-22 08:45:00",
+      "exact_shapley": {
+        "base_value": 0.169538,
+        "predicted_value": 0.416751,
+        "efficiency_error": 0.0,
+        "exact_coalitions_evaluated": 256,
+        "contributions": [
+          {
+            "group": "carbon_and_empirical_hazard",
+            "shapley_value": 0.114285
+          },
+          {
+            "group": "diurnal_weekly_memory",
+            "shapley_value": 0.065206
+          },
+          {
+            "group": "metallurgical_batch_modes",
+            "shapley_value": 0.029697
+          },
+          {
+            "group": "calendar_shift_cycle",
+            "shapley_value": 0.022644
+          },
+          {
+            "group": "ramp_and_wavelet_kinematics",
+            "shapley_value": 0.011745
+          },
+          {
+            "group": "active_load_state",
+            "shapley_value": 0.0099
+          },
+          {
+            "group": "short_horizon_regime_4h",
+            "shapley_value": -0.003809
+          },
+          {
+            "group": "ac_phasor_reactive_telemetry",
+            "shapley_value": -0.002454
+          }
+        ]
+      },
+      "counterfactual_recourse": {
+        "alert_triggered": true,
+        "orig_score": 0.41675,
+        "new_score": 0.41675,
+        "trim_kwh": 32.0,
+        "trim_kw": 128.0,
+        "tsc_kvar_steps": 4,
+        "tsc_kvar": 80,
+        "action_needed": "Escalate to BESS + Shift Lead: trim >=128 kW or stagger next EAF tap cycle"
+      }
+    },
+    {
+      "title": "EAF Tap-to-Tap Dip Re-Ignition (Caught)",
+      "issue": "2018-11-12 18:15:00",
+      "onset": "2018-11-12 18:45:00",
+      "exact_shapley": {
+        "base_value": 0.044326,
+        "predicted_value": 0.140239,
+        "efficiency_error": 0.0,
+        "exact_coalitions_evaluated": 256,
+        "contributions": [
+          {
+            "group": "active_load_state",
+            "shapley_value": 0.028978
+          },
+          {
+            "group": "carbon_and_empirical_hazard",
+            "shapley_value": 0.027098
+          },
+          {
+            "group": "metallurgical_batch_modes",
+            "shapley_value": 0.016142
+          },
+          {
+            "group": "ac_phasor_reactive_telemetry",
+            "shapley_value": 0.013931
+          },
+          {
+            "group": "ramp_and_wavelet_kinematics",
+            "shapley_value": 0.008223
+          },
+          {
+            "group": "calendar_shift_cycle",
+            "shapley_value": 0.001323
+          },
+          {
+            "group": "diurnal_weekly_memory",
+            "shapley_value": 0.001049
+          },
+          {
+            "group": "short_horizon_regime_4h",
+            "shapley_value": -0.000831
+          }
+        ]
+      },
+      "counterfactual_recourse": {
+        "alert_triggered": false,
+        "action_needed": "Monitor only \u2014 already below threshold",
+        "trim_kwh": 0.0,
+        "tsc_kvar_steps": 0,
+        "new_score": 0.14024
+      }
+    },
+    {
+      "title": "Overtime Saturday Shift Catch (Caught)",
+      "issue": "2018-11-17 13:45:00",
+      "onset": "2018-11-17 14:00:00",
+      "exact_shapley": {
+        "base_value": 0.018132,
+        "predicted_value": 0.127573,
+        "efficiency_error": 0.0,
+        "exact_coalitions_evaluated": 256,
+        "contributions": [
+          {
+            "group": "active_load_state",
+            "shapley_value": 0.0333
+          },
+          {
+            "group": "carbon_and_empirical_hazard",
+            "shapley_value": 0.032246
+          },
+          {
+            "group": "metallurgical_batch_modes",
+            "shapley_value": 0.024429
+          },
+          {
+            "group": "short_horizon_regime_4h",
+            "shapley_value": 0.007093
+          },
+          {
+            "group": "ramp_and_wavelet_kinematics",
+            "shapley_value": 0.004925
+          },
+          {
+            "group": "ac_phasor_reactive_telemetry",
+            "shapley_value": 0.002792
+          },
+          {
+            "group": "calendar_shift_cycle",
+            "shapley_value": 0.002406
+          },
+          {
+            "group": "diurnal_weekly_memory",
+            "shapley_value": 0.002249
+          }
+        ]
+      },
+      "counterfactual_recourse": {
+        "alert_triggered": false,
+        "action_needed": "Monitor only \u2014 already below threshold",
+        "trim_kwh": 0.0,
+        "tsc_kvar_steps": 0,
+        "new_score": 0.12757
+      }
+    },
+    {
+      "title": "Transient EAF Spike False Alert",
+      "issue": "2018-11-01 08:15:00",
+      "onset": "",
+      "exact_shapley": {
+        "base_value": 0.047207,
+        "predicted_value": 0.219316,
+        "efficiency_error": 0.0,
+        "exact_coalitions_evaluated": 256,
+        "contributions": [
+          {
+            "group": "carbon_and_empirical_hazard",
+            "shapley_value": 0.058698
+          },
+          {
+            "group": "diurnal_weekly_memory",
+            "shapley_value": 0.042532
+          },
+          {
+            "group": "active_load_state",
+            "shapley_value": 0.027998
+          },
+          {
+            "group": "metallurgical_batch_modes",
+            "shapley_value": 0.015037
+          },
+          {
+            "group": "calendar_shift_cycle",
+            "shapley_value": 0.014707
+          },
+          {
+            "group": "ramp_and_wavelet_kinematics",
+            "shapley_value": 0.009054
+          },
+          {
+            "group": "short_horizon_regime_4h",
+            "shapley_value": 0.002748
+          },
+          {
+            "group": "ac_phasor_reactive_telemetry",
+            "shapley_value": 0.001334
+          }
+        ]
+      },
+      "counterfactual_recourse": {
+        "alert_triggered": true,
+        "orig_score": 0.21932,
+        "new_score": 0.21932,
+        "trim_kwh": 32.0,
+        "trim_kw": 128.0,
+        "tsc_kvar_steps": 4,
+        "tsc_kvar": 80,
+        "action_needed": "Escalate to BESS + Shift Lead: trim >=128 kW or stagger next EAF tap cycle"
+      }
+    },
+    {
+      "title": "Holiday Curtailment Suppressed (Dec 24)",
+      "issue": "2018-12-24 08:15:00",
+      "onset": "",
+      "exact_shapley": {
+        "base_value": 0.02722,
+        "predicted_value": 0.000783,
+        "efficiency_error": 0.0,
+        "exact_coalitions_evaluated": 256,
+        "contributions": [
+          {
+            "group": "metallurgical_batch_modes",
+            "shapley_value": -0.016253
+          },
+          {
+            "group": "diurnal_weekly_memory",
+            "shapley_value": -0.01618
+          },
+          {
+            "group": "carbon_and_empirical_hazard",
+            "shapley_value": 0.003802
+          },
+          {
+            "group": "active_load_state",
+            "shapley_value": 0.001343
+          },
+          {
+            "group": "calendar_shift_cycle",
+            "shapley_value": 0.00059
+          },
+          {
+            "group": "ramp_and_wavelet_kinematics",
+            "shapley_value": 0.00021
+          },
+          {
+            "group": "short_horizon_regime_4h",
+            "shapley_value": 4.8e-05
+          },
+          {
+            "group": "ac_phasor_reactive_telemetry",
+            "shapley_value": 4e-06
+          }
+        ]
+      },
+      "counterfactual_recourse": {
+        "alert_triggered": false,
+        "action_needed": "Monitor only \u2014 already below threshold",
+        "trim_kwh": 0.0,
+        "tsc_kvar_steps": 0,
+        "new_score": 0.00078
+      }
+    },
+    {
+      "title": "Unwarned Abrupt Arc Strike (Missed)",
+      "issue": "2018-11-09 08:30:00",
+      "onset": "2018-11-09 09:00:00",
+      "exact_shapley": {
+        "base_value": 0.030599,
+        "predicted_value": 0.098923,
+        "efficiency_error": 0.0,
+        "exact_coalitions_evaluated": 256,
+        "contributions": [
+          {
+            "group": "carbon_and_empirical_hazard",
+            "shapley_value": 0.024327
+          },
+          {
+            "group": "active_load_state",
+            "shapley_value": 0.0213
+          },
+          {
+            "group": "metallurgical_batch_modes",
+            "shapley_value": 0.012721
+          },
+          {
+            "group": "ramp_and_wavelet_kinematics",
+            "shapley_value": 0.008416
+          },
+          {
+            "group": "ac_phasor_reactive_telemetry",
+            "shapley_value": 0.006516
+          },
+          {
+            "group": "diurnal_weekly_memory",
+            "shapley_value": -0.004454
+          },
+          {
+            "group": "short_horizon_regime_4h",
+            "shapley_value": -0.001413
+          },
+          {
+            "group": "calendar_shift_cycle",
+            "shapley_value": 0.00091
+          }
+        ]
+      },
+      "counterfactual_recourse": {
+        "alert_triggered": false,
+        "action_needed": "Monitor only \u2014 already below threshold",
+        "trim_kwh": 0.0,
+        "tsc_kvar_steps": 0,
+        "new_score": 0.09892
+      }
+    }
+  ],
+  "missed_peak_taxonomy": [
+    {
+      "onset": "2018-11-09 09:00:00",
+      "pre_kwh_60_to_15m": [
+        6.0,
+        36.0,
+        90.2,
+        80.5
+      ],
+      "yesterday_same_slot_kwh": 66.8,
+      "diagnosis": "Atypical Mid-Shift Ramp (Low Historical Prior)"
+    },
+    {
+      "onset": "2018-11-12 16:00:00",
+      "pre_kwh_60_to_15m": [
+        68.2,
+        75.3,
+        62.0,
+        82.0
+      ],
+      "yesterday_same_slot_kwh": 3.0,
+      "diagnosis": "Atypical Mid-Shift Ramp (Low Historical Prior)"
+    },
+    {
+      "onset": "2018-11-17 08:45:00",
+      "pre_kwh_60_to_15m": [
+        4.6,
+        4.9,
+        45.6,
+        82.6
+      ],
+      "yesterday_same_slot_kwh": 58.7,
+      "diagnosis": "Weekend Overtime First Cold Start"
+    },
+    {
+      "onset": "2018-11-29 09:30:00",
+      "pre_kwh_60_to_15m": [
+        74.0,
+        88.1,
+        100.6,
+        82.1
+      ],
+      "yesterday_same_slot_kwh": 52.8,
+      "diagnosis": "Atypical Mid-Shift Ramp (Low Historical Prior)"
+    },
+    {
+      "onset": "2018-12-19 11:15:00",
+      "pre_kwh_60_to_15m": [
+        61.2,
+        70.4,
+        63.7,
+        83.1
+      ],
+      "yesterday_same_slot_kwh": 60.0,
+      "diagnosis": "Atypical Mid-Shift Ramp (Low Historical Prior)"
+    }
+  ]
+}

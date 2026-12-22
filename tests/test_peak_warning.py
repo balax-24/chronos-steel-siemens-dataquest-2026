@@ -221,3 +221,59 @@ def test_command_center_html_and_live_scorer(tmp_path):
     )
     payload = json.loads(res.stdout)
     assert "apparent_power_kva" in payload and "state" in payload
+
+
+def test_rapidminer_v4_master_automl_and_weights():
+    ET.parse("rapidminer/native_suite/04_v4_master_automl_pipeline.rmp")
+    rm4 = json.loads(Path("results/rapidminer_v4_summary.json").read_text(encoding="utf-8"))
+    assert len(rm4["top_15_information_gain_features"]) == 15
+    assert rm4["top_15_information_gain_features"][0]["weight"] > 0.5
+    for fname in rm4["outputs"]:
+        p = Path("rapidminer/native_suite") / fname
+        assert p.exists() and p.stat().st_size > 1000
+
+
+def test_patch_furnace_transformer_v4_non_crossing():
+    pat = json.loads(Path("results/patch_transformer_summary.json").read_text(encoding="utf-8"))
+    assert pat["monotonic_non_crossing_verified"] is True
+    assert pat["patch_tokens"] == 30
+    npz = np.load("results/patch_transformer_predictions.npz")
+    for key in ("holdout_val_q_fan", "holdout_test_q_fan"):
+        q = npz[key]
+        assert q.shape[1:] == (16, 5)
+        assert bool(np.all(np.diff(q, axis=-1) >= -1e-4)), f"Crossing in {key}"
+
+
+def test_exact_coalitional_shapley_efficiency_axiom():
+    xai = json.loads(Path("results/counterfactual_xai.json").read_text(encoding="utf-8"))
+    assert len(xai["cases"]) >= 3
+    for case in xai["cases"]:
+        sh = case["exact_shapley"]
+        assert sh["exact_coalitions_evaluated"] == 256
+        assert sh["efficiency_error"] < 1e-6
+
+
+def test_coupled_bess_grid_twin_and_ieee_aging():
+    twin = json.loads(Path("results/bess_grid_twin.json").read_text(encoding="utf-8"))
+    v4 = twin["scenarios"]["v4_coupled_load_bess_tsc"]
+    assert v4["load_net_energy_error_kwh"] < 1e-3
+    assert v4["peaks_prevented"] >= 14
+    assert v4["transformer_faa_aging_reduction_pct"] > 0.0
+    assert v4["pf_violation_cut_pct"] > 55.0
+
+
+def test_quad_paradigm_v4_and_iedc_deliverables():
+    q4 = json.loads(Path("results/quad_paradigm_v4.json").read_text(encoding="utf-8"))
+    assert len(q4["ablation_ladder_5step"]) == 5
+    assert q4["pooled_40_peak_mcnemar_vs_sudden_rise"]["total_oos_peaks"] == 40
+    assert q4["pooled_245_day_ap_bootstrap"]["p_value_gain"] < 0.01
+    assert q4["holiday_curtailment_false_alerts"] == 0
+    assert Path("CHRONOS_STEEL_v4_IEDC_Summit_2026.pptx").exists()
+    vid = Path("results/IEDC_Summit_2026_Demo_Video.mp4")
+    assert vid.exists() and vid.stat().st_size > 1_000_000
+    dur = float(subprocess.check_output(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(vid)],
+        text=True,
+    ).strip())
+    assert 300.0 <= dur <= 900.0, f"IEDC video must be 5-15 min, got {dur:.1f}s"

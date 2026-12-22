@@ -1,21 +1,40 @@
-"""Package the verified CHRONOS-STEEL v3 Siemens Data Quest 2026 project into a clean submission archive."""
+"""Package the verified CHRONOS-STEEL v4 IEDC Summit 2026 submission into the exact
+mandatory archive name: `IEDC_Balaharish_Saravanan.zip`.
+
+Includes:
+  - Editable PPTX: CHRONOS_STEEL_v4_IEDC_Summit_2026.pptx
+  - Real Dataset: data/Steel_industry_data.csv
+  - All 9 Executed RapidMiner .rmp workflows (incl. 00_pure_rapidminer_end_to_end.rmp & 04_v4_master_automl_pipeline.rmp)
+  - Full Python/CUDA/SciPy source code, trained models, JSON proofs, 8 high-DPI figures
+  - Interactive Offline Command Center, Printable 2-Page Executive Brief & 5-15 min YouTube Demo Video
+"""
 
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 INCLUDE_DIRS = ("data", "rapidminer", "results", "tests")
-INCLUDE_SUFFIXES = (".py", ".md", ".html", ".txt")
+INCLUDE_SUFFIXES = (".py", ".md", ".html", ".txt", ".pptx")
 INCLUDE_EXTRA_FILES = ("LICENSE",)
-EXCLUDE_NAMES = {".jvm_opts.txt", "peak_warning_features.csv", "CONVERSATION_LOG.md", "conversation_transcript.jsonl"}
-EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", "_video_build", ".git"}
+EXCLUDE_NAMES = {
+    ".jvm_opts.txt",
+    "peak_warning_features.csv",
+    "CONVERSATION_LOG.md",
+    "conversation_transcript.jsonl",
+    "Judging_Walkthrough.mp4",  # superseded by 5-15 min IEDC_Summit_2026_Demo_Video.mp4
+}
+EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", "_video_build", "_iedc_vid_tmp", ".git"}
 
 
 def main():
     root = Path(".").resolve()
-    archive = root / "Data_Quest_2026_Complete_Package.zip"
+    archive = root / "IEDC_Balaharish_Saravanan.zip"
     files = []
     for item in sorted(root.iterdir()):
-        if item.is_file() and item.name not in EXCLUDE_NAMES and (item.suffix in INCLUDE_SUFFIXES or item.name in INCLUDE_EXTRA_FILES):
+        if (
+            item.is_file()
+            and item.name not in EXCLUDE_NAMES
+            and (item.suffix in INCLUDE_SUFFIXES or item.name in INCLUDE_EXTRA_FILES)
+        ):
             files.append(item)
         elif item.is_dir() and item.name in INCLUDE_DIRS:
             for sub in sorted(item.rglob("*")):
@@ -25,7 +44,7 @@ def main():
                     and not (EXCLUDE_PARTS & set(sub.parts))
                 ):
                     files.append(sub)
-    with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as zf:
+    with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=6) as zf:
         for file_path in files:
             zf.write(file_path, file_path.relative_to(root))
     size_mb = archive.stat().st_size / (1024 * 1024)

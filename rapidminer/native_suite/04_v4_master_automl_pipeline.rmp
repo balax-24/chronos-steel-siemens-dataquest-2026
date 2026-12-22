@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Stage 4 - CHRONOS-STEEL v4 Master AutoML, Feature Weights &amp; Performance">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Train 72F">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Role Train">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul Train" />
+      <connect from_op="Read Train 72F" from_port="output" to_op="Role Train" to_port="example set input" />
+      <connect from_op="Role Train" from_port="example set output" to_op="Mul Train" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Val 72F">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Role Val">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul Val" />
+      <connect from_op="Read Val 72F" from_port="output" to_op="Role Val" to_port="example set input" />
+      <connect from_op="Role Val" from_port="example set output" to_op="Mul Val" to_port="input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Test 72F">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Role Test">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul Test" />
+      <connect from_op="Read Test 72F" from_port="output" to_op="Role Test" to_port="example set input" />
+      <connect from_op="Role Test" from_port="example set output" to_op="Mul Test" to_port="input" />
+      <operator activated="true" class="weight_by_information_gain" compatibility="12.2.2" expanded="true" name="Weight InfoGain">
+        <parameter key="normalize_weights" value="true" />
+      </operator>
+      <operator activated="true" class="weights_to_data" compatibility="12.2.2" expanded="true" name="W2D InfoGain" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write InfoGain">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v4_weights_infogain.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul Train" from_port="output 1" to_op="Weight InfoGain" to_port="example set" />
+      <connect from_op="Weight InfoGain" from_port="weights" to_op="W2D InfoGain" to_port="attribute weights" />
+      <connect from_op="W2D InfoGain" from_port="example set" to_op="Write InfoGain" to_port="input" />
+      <operator activated="true" class="weight_by_gini_index" compatibility="12.2.2" expanded="true" name="Weight Gini">
+        <parameter key="normalize_weights" value="true" />
+      </operator>
+      <operator activated="true" class="weights_to_data" compatibility="12.2.2" expanded="true" name="W2D Gini" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write Gini">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v4_weights_gini.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul Train" from_port="output 2" to_op="Weight Gini" to_port="example set" />
+      <connect from_op="Weight Gini" from_port="weights" to_op="W2D Gini" to_port="attribute weights" />
+      <connect from_op="W2D Gini" from_port="example set" to_op="Write Gini" to_port="input" />
+      <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.2" expanded="true" name="RF v4 Tuned">
+        <parameter key="number_of_trees" value="180" />
+        <parameter key="maximal_depth" value="12" />
+        <parameter key="minimal_leaf_size" value="14" />
+        <parameter key="apply_pruning" value="false" />
+        <parameter key="apply_prepruning" value="true" />
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul RF Model" />
+      <connect from_op="Mul Train" from_port="output 3" to_op="RF v4 Tuned" to_port="training set" />
+      <connect from_op="RF v4 Tuned" from_port="model" to_op="Mul RF Model" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="App RF Val" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write RF Val">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v4_rf_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul RF Model" from_port="output 1" to_op="App RF Val" to_port="model" />
+      <connect from_op="Mul Val" from_port="output 1" to_op="App RF Val" to_port="unlabelled data" />
+      <connect from_op="App RF Val" from_port="labelled data" to_op="Write RF Val" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="App RF Test" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write RF Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v4_rf_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul RF Model" from_port="output 2" to_op="App RF Test" to_port="model" />
+      <connect from_op="Mul Test" from_port="output 1" to_op="App RF Test" to_port="unlabelled data" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="Perf RF Test">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="f_measure" value="true" />
+      </operator>
+      <connect from_op="App RF Test" from_port="labelled data" to_op="Perf RF Test" to_port="labelled data" />
+      <connect from_op="Perf RF Test" from_port="example set" to_op="Write RF Test" to_port="input" />
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="GBT v4 Tuned">
+        <parameter key="number_of_trees" value="200" />
+        <parameter key="maximal_depth" value="3" />
+        <parameter key="min_rows" value="50" />
+        <parameter key="learning_rate" value="0.04" />
+        <parameter key="sample_rate" value="0.75" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Mul GBT Model" />
+      <connect from_op="Mul Train" from_port="output 4" to_op="GBT v4 Tuned" to_port="training set" />
+      <connect from_op="GBT v4 Tuned" from_port="model" to_op="Mul GBT Model" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="App GBT Val" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GBT Val">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v4_gbt_validation_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul GBT Model" from_port="output 1" to_op="App GBT Val" to_port="model" />
+      <connect from_op="Mul Val" from_port="output 2" to_op="App GBT Val" to_port="unlabelled data" />
+      <connect from_op="App GBT Val" from_port="labelled data" to_op="Write GBT Val" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="App GBT Test" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GBT Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v4_gbt_test_scores.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Mul GBT Model" from_port="output 2" to_op="App GBT Test" to_port="model" />
+      <connect from_op="Mul Test" from_port="output 2" to_op="App GBT Test" to_port="unlabelled data" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="Perf GBT Test">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="f_measure" value="true" />
+      </operator>
+      <connect from_op="App GBT Test" from_port="labelled data" to_op="Perf GBT Test" to_port="labelled data" />
+      <connect from_op="Perf GBT Test" from_port="example set" to_op="Write GBT Test" to_port="input" />
+    </process>
+  </operator>
+</process>

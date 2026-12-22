@@ -21,6 +21,11 @@ def main():
         "verification": _optional_json(results_dir / "verification_report.json"),
         "tcn": _optional_json(results_dir / "tcn_summary.json"),
         "pure_rm": _optional_json(results_dir / "pure_rapidminer_e2e.json"),
+        "rm_v4": _optional_json(results_dir / "rapidminer_v4_summary.json"),
+        "patch_v4": _optional_json(results_dir / "patch_transformer_summary.json"),
+        "quad_v4": _optional_json(results_dir / "quad_paradigm_v4.json"),
+        "bess_twin": _optional_json(results_dir / "bess_grid_twin.json"),
+        "xai": _optional_json(results_dir / "counterfactual_xai.json"),
     }
     template = Path("command_center_template.html").read_text(encoding="utf-8")
     out_path = results_dir / "command_center.html"

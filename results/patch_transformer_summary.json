@@ -1,0 +1,22 @@
+{
+  "architecture": "PatchFurnaceTransformer v4 (Multi-Res PatchTST + RoPE + AC-Phasor FiLM + rFFT + Focal/Rank Loss)",
+  "device": "cuda",
+  "seeds": [
+    42,
+    108
+  ],
+  "in_channels": 16,
+  "seq_len": 96,
+  "patch_tokens": 30,
+  "horizons_steps": 16,
+  "quantiles": [
+    0.1,
+    0.5,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "monotonic_non_crossing_verified": true,
+  "test_next15_q50_mae_kwh": 6.143,
+  "test_next15_q10_q90_coverage": 0.9079
+}

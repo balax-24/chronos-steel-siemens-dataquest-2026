@@ -1,0 +1,136 @@
+{
+  "workflow": "rapidminer/native_suite/04_v4_master_automl_pipeline.rmp",
+  "platform": "Siemens RapidMiner AI Studio 2609.0.2",
+  "top_15_information_gain_features": [
+    {
+      "feature": "slot_sustained_prior",
+      "weight": 1.0
+    },
+    {
+      "feature": "slot_transient_prior",
+      "weight": 0.92607
+    },
+    {
+      "feature": "slots_since_high_90",
+      "weight": 0.82186
+    },
+    {
+      "feature": "max_4h_kwh",
+      "weight": 0.76428
+    },
+    {
+      "feature": "recent_peak_30_60m_max",
+      "weight": 0.71465
+    },
+    {
+      "feature": "lastweek_next1h_sust_floor_kwh",
+      "weight": 0.69979
+    },
+    {
+      "feature": "slot_sustained_odds_ratio",
+      "weight": 0.67403
+    },
+    {
+      "feature": "latest_kwh",
+      "weight": 0.66412
+    },
+    {
+      "feature": "spectral_tap_band_energy_4h",
+      "weight": 0.64176
+    },
+    {
+      "feature": "max_24h_kwh",
+      "weight": 0.63835
+    },
+    {
+      "feature": "std_4h_kwh",
+      "weight": 0.62479
+    },
+    {
+      "feature": "apparent_power_kva",
+      "weight": 0.60169
+    },
+    {
+      "feature": "time_cos",
+      "weight": 0.59404
+    },
+    {
+      "feature": "last_high_episode_len_4h",
+      "weight": 0.58965
+    },
+    {
+      "feature": "mean_1h_kwh",
+      "weight": 0.58391
+    }
+  ],
+  "top_15_gini_index_features": [
+    {
+      "feature": "recent_peak_30_60m_max",
+      "weight": 1.0
+    },
+    {
+      "feature": "max_4h_kwh",
+      "weight": 0.81703
+    },
+    {
+      "feature": "mean_1h_kwh",
+      "weight": 0.80311
+    },
+    {
+      "feature": "spectral_tap_band_energy_4h",
+      "weight": 0.73977
+    },
+    {
+      "feature": "co2_rolling_1h_tco2",
+      "weight": 0.66507
+    },
+    {
+      "feature": "slots_since_high_90",
+      "weight": 0.63766
+    },
+    {
+      "feature": "lag_1h_kwh",
+      "weight": 0.62941
+    },
+    {
+      "feature": "lag_30m_kwh",
+      "weight": 0.62313
+    },
+    {
+      "feature": "std_4h_kwh",
+      "weight": 0.61013
+    },
+    {
+      "feature": "lag_45m_kwh",
+      "weight": 0.60078
+    },
+    {
+      "feature": "yesterday_next1h_sust_floor_kwh",
+      "weight": 0.58741
+    },
+    {
+      "feature": "latest_kwh",
+      "weight": 0.56544
+    },
+    {
+      "feature": "lag_15m_kwh",
+      "weight": 0.56256
+    },
+    {
+      "feature": "high_fraction_4h",
+      "weight": 0.55447
+    },
+    {
+      "feature": "ema_thermal_2h_kwh",
+      "weight": 0.54781
+    }
+  ],
+  "outputs": [
+    "rm_v4_weights_infogain.csv",
+    "rm_v4_weights_gini.csv",
+    "rm_v4_rf_validation_scores.csv",
+    "rm_v4_rf_test_scores.csv",
+    "rm_v4_gbt_validation_scores.csv",
+    "rm_v4_gbt_test_scores.csv"
+  ]
+}
