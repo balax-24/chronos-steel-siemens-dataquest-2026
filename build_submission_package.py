@@ -1,12 +1,12 @@
-"""Package the verified CHRONOS-STEEL v4 IEDC Summit 2026 submission into the exact
-mandatory archive name: `IEDC_Balaharish_Saravanan.zip`.
+"""Package the verified CHRONOS-STEEL v5 (Grandmaster Research Edition) IEDC Summit 2026
+submission into the exact mandatory archive name: `IEDC_Balaharish_Saravanan.zip`.
 
 Includes:
-  - Editable PPTX: CHRONOS_STEEL_v4_IEDC_Summit_2026.pptx
+  - Editable 20-Slide PPTX: CHRONOS_STEEL_v5_IEDC_Summit_2026.pptx (12 embedded 300-DPI figures)
   - Real Dataset: data/Steel_industry_data.csv
-  - All 9 Executed RapidMiner .rmp workflows (incl. 00_pure_rapidminer_end_to_end.rmp & 04_v4_master_automl_pipeline.rmp)
-  - Full Python/CUDA/SciPy source code, trained models, JSON proofs, 8 high-DPI figures
-  - Interactive Offline Command Center, Printable 2-Page Executive Brief & 5-15 min YouTube Demo Video
+  - All 10 Executed RapidMiner .rmp workflows (incl. 00_pure_rapidminer_end_to_end.rmp & 05_v5_unsupervised_regime_anomaly.rmp)
+  - Full Python/CUDA/SciPy source code, 341 KB TorchScript edge artifact, JSON proofs, 12 high-DPI figures
+  - Interactive Offline Command Center v5, Printable 2-Page Executive Brief & 5-15 min YouTube Demo Video
 """
 
 from pathlib import Path
@@ -21,6 +21,8 @@ EXCLUDE_NAMES = {
     "CONVERSATION_LOG.md",
     "conversation_transcript.jsonl",
     "Judging_Walkthrough.mp4",  # superseded by 5-15 min IEDC_Summit_2026_Demo_Video.mp4
+    "CHRONOS_STEEL_v4_IEDC_Summit_2026.pptx",  # superseded by 20-slide v5 PPTX
+    "ssm_v5_holdout_weights.pt",  # raw checkpoint; edge TorchScript .ts IS included!
 }
 EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", "_video_build", "_iedc_vid_tmp", ".git"}
 

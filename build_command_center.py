@@ -26,6 +26,14 @@ def main():
         "quad_v4": _optional_json(results_dir / "quad_paradigm_v4.json"),
         "bess_twin": _optional_json(results_dir / "bess_grid_twin.json"),
         "xai": _optional_json(results_dir / "counterfactual_xai.json"),
+        "hmm": _optional_json(results_dir / "hmm_metallurgy.json"),
+        "causal": _optional_json(results_dir / "causal_discovery.json"),
+        "rm_v5": _optional_json(results_dir / "rapidminer_v5_unsupervised.json"),
+        "ssm_v5": _optional_json(results_dir / "ssm_v5_summary.json"),
+        "penta_v5": _optional_json(results_dir / "penta_paradigm_v5.json"),
+        "crc": _optional_json(results_dir / "conformal_risk_control.json"),
+        "cvar_mpc": _optional_json(results_dir / "smart_grid_cvar_mpc.json"),
+        "edge": _optional_json(results_dir / "edge_latency_benchmark.json"),
     }
     template = Path("command_center_template.html").read_text(encoding="utf-8")
     out_path = results_dir / "command_center.html"

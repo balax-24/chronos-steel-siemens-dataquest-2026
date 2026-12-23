@@ -1,0 +1,78 @@
+{
+  "method": "Conformal Risk Control (Angelopoulos, Bates, Fisch, Lei & Schuster, ICLR 2024)",
+  "loss_definition": "Bounded severity-weighted sustained peak miss loss L_t(lambda) in [0, 1]",
+  "n_holdout_events": 20,
+  "risk_control_curves": [
+    {
+      "target_alpha": 0.1,
+      "lambda_hat": 0.025,
+      "finite_sample_bound": 0.0909,
+      "test_empirical_miss_risk": 0.0,
+      "loo_20peak_miss_risk": 0.0962,
+      "guaranteed_satisfied_loo": true,
+      "test_catch_rate": 1.0,
+      "approx_alerts_per_day": 9.35
+    },
+    {
+      "target_alpha": 0.15,
+      "lambda_hat": 0.038,
+      "finite_sample_bound": 0.1364,
+      "test_empirical_miss_risk": 0.0,
+      "loo_20peak_miss_risk": 0.1311,
+      "guaranteed_satisfied_loo": true,
+      "test_catch_rate": 1.0,
+      "approx_alerts_per_day": 7.15
+    },
+    {
+      "target_alpha": 0.2,
+      "lambda_hat": 0.098,
+      "finite_sample_bound": 0.1818,
+      "test_empirical_miss_risk": 0.1622,
+      "loo_20peak_miss_risk": 0.1561,
+      "guaranteed_satisfied_loo": true,
+      "test_catch_rate": 0.8,
+      "approx_alerts_per_day": 3.48
+    },
+    {
+      "target_alpha": 0.25,
+      "lambda_hat": 0.127,
+      "finite_sample_bound": 0.2273,
+      "test_empirical_miss_risk": 0.2284,
+      "loo_20peak_miss_risk": 0.2178,
+      "guaranteed_satisfied_loo": true,
+      "test_catch_rate": 0.7,
+      "approx_alerts_per_day": 2.67
+    },
+    {
+      "target_alpha": 0.3,
+      "lambda_hat": 0.128,
+      "finite_sample_bound": 0.2792,
+      "test_empirical_miss_risk": 0.2284,
+      "loo_20peak_miss_risk": 0.2518,
+      "guaranteed_satisfied_loo": true,
+      "test_catch_rate": 0.7,
+      "approx_alerts_per_day": 2.62
+    },
+    {
+      "target_alpha": 0.35,
+      "lambda_hat": 0.14,
+      "finite_sample_bound": 0.341,
+      "test_empirical_miss_risk": 0.2284,
+      "loo_20peak_miss_risk": 0.3155,
+      "guaranteed_satisfied_loo": true,
+      "test_catch_rate": 0.7,
+      "approx_alerts_per_day": 2.38
+    },
+    {
+      "target_alpha": 0.4,
+      "lambda_hat": 0.216,
+      "finite_sample_bound": 0.3865,
+      "test_empirical_miss_risk": 0.3562,
+      "loo_20peak_miss_risk": 0.3711,
+      "guaranteed_satisfied_loo": true,
+      "test_catch_rate": 0.5,
+      "approx_alerts_per_day": 1.06
+    }
+  ],
+  "guarantee_pass_count": 7
+}

@@ -1,0 +1,11 @@
+{
+  "architecture": "FurnaceStateSpaceNet v5 (Selective Diagonal SSM / Mamba-inspired + rFFT + Focal/Rank)",
+  "device": "cuda",
+  "seeds": [
+    42,
+    108
+  ],
+  "monotonic_non_crossing_verified": true,
+  "test_next15_q50_mae_kwh": 6.19,
+  "test_next15_q10_q90_coverage": 0.8944
+}

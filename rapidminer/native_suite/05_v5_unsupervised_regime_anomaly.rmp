@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Stage 5 - Unsupervised Metallurgical Regime Clustering &amp; Anomaly Detection">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Audited Telemetry">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\audited_raw_telemetry.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="select_attributes" compatibility="12.2.2" expanded="true" name="Select Electrical Features">
+        <parameter key="attribute_filter_type" value="subset" />
+        <parameter key="attributes" value="Usage_kWh|Lagging_Current_Reactive.Power_kVarh|Leading_Current_Reactive_Power_kVarh|Lagging_Current_Power_Factor|apparent_power_kva|specific_co2_kg_per_kwh" />
+      </operator>
+      <operator activated="true" class="normalize" compatibility="12.2.2" expanded="true" name="Z-Score Normalize">
+        <parameter key="method" value="Z-transformation" />
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Multiply Stream" />
+      <operator activated="true" class="k_means" compatibility="12.2.2" expanded="true" name="K-Means 5 Regimes">
+        <parameter key="k" value="5" />
+        <parameter key="max_runs" value="10" />
+        <parameter key="max_optimization_steps" value="100" />
+        <parameter key="add_cluster_attribute" value="true" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write Clustered Regimes">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v5_kmeans_clustered.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <operator activated="true" class="sample" compatibility="12.2.2" expanded="true" name="Sample Anomaly Window">
+        <parameter key="sample" value="absolute" />
+        <parameter key="sample_size" value="2000" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+      </operator>
+      <operator activated="true" class="detect_outlier_distances" compatibility="12.2.2" expanded="true" name="Detect Electrical Anomalies">
+        <parameter key="number_of_neighbors" value="8" />
+        <parameter key="number_of_outliers" value="80" />
+        <parameter key="distance_function" value="euclidian distance" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write Anomalies">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v5_anomalies.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="Read Audited Telemetry" from_port="output" to_op="Select Electrical Features" to_port="example set input" />
+      <connect from_op="Select Electrical Features" from_port="example set output" to_op="Z-Score Normalize" to_port="example set input" />
+      <connect from_op="Z-Score Normalize" from_port="example set output" to_op="Multiply Stream" to_port="input" />
+      <connect from_op="Multiply Stream" from_port="output 1" to_op="K-Means 5 Regimes" to_port="example set" />
+      <connect from_op="K-Means 5 Regimes" from_port="clustered set" to_op="Write Clustered Regimes" to_port="input" />
+      <connect from_op="Multiply Stream" from_port="output 2" to_op="Sample Anomaly Window" to_port="example set input" />
+      <connect from_op="Sample Anomaly Window" from_port="example set output" to_op="Detect Electrical Anomalies" to_port="example set input" />
+      <connect from_op="Detect Electrical Anomalies" from_port="example set output" to_op="Write Anomalies" to_port="input" />
+    </process>
+  </operator>
+</process>

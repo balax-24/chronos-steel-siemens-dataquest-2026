@@ -1,0 +1,17 @@
+{
+  "workflow": "rapidminer/native_suite/05_v5_unsupervised_regime_anomaly.rmp",
+  "platform": "Siemens RapidMiner AI Studio 2609.0.2",
+  "total_rows": 35040,
+  "kmeans_k": 5,
+  "cluster_counts": {
+    "cluster_0": 13493,
+    "cluster_1": 7293,
+    "cluster_2": 3483,
+    "cluster_3": 6832,
+    "cluster_4": 3939
+  },
+  "anomaly_counts": {
+    "false": 1920,
+    "true": 80
+  }
+}

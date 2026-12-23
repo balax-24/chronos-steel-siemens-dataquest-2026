@@ -1,0 +1,187 @@
+{
+  "model": "5-State Diagonal-Gaussian Metallurgical HMM (Causal Forward-Filter Only \u2014 Zero Viterbi Lookahead)",
+  "train_cutoff": "2018-09-01 00:00:00",
+  "em_loglik_start": -33234.54,
+  "em_loglik_end": -15728.49,
+  "states": [
+    {
+      "state": 0,
+      "name": "shutdown_idle",
+      "mean_kwh": 3.11,
+      "mean_ramp_15m": 0.02,
+      "mean_lag_q_kvarh": 4.96,
+      "mean_pf_pct": 53.26,
+      "train_occupancy_pct": 20.41,
+      "holdout_occupancy_pct": 11.42
+    },
+    {
+      "state": 1,
+      "name": "auxiliary_standby",
+      "mean_kwh": 4.07,
+      "mean_ramp_15m": -0.01,
+      "mean_lag_q_kvarh": 4.29,
+      "mean_pf_pct": 68.19,
+      "train_occupancy_pct": 17.42,
+      "holdout_occupancy_pct": 28.5
+    },
+    {
+      "state": 2,
+      "name": "borehole_dip",
+      "mean_kwh": 5.76,
+      "mean_ramp_15m": -0.61,
+      "mean_lag_q_kvarh": 0.05,
+      "mean_pf_pct": 99.97,
+      "train_occupancy_pct": 20.95,
+      "holdout_occupancy_pct": 23.43
+    },
+    {
+      "state": 3,
+      "name": "flatbath_melt",
+      "mean_kwh": 46.97,
+      "mean_ramp_15m": 0.4,
+      "mean_lag_q_kvarh": 20.31,
+      "mean_pf_pct": 91.1,
+      "train_occupancy_pct": 21.91,
+      "holdout_occupancy_pct": 22.06
+    },
+    {
+      "state": 4,
+      "name": "sustained_heat",
+      "mean_kwh": 86.08,
+      "mean_ramp_15m": 2.11,
+      "mean_lag_q_kvarh": 36.84,
+      "mean_pf_pct": 91.52,
+      "train_occupancy_pct": 19.31,
+      "holdout_occupancy_pct": 14.58
+    }
+  ],
+  "transition_matrix": [
+    [
+      0.9403,
+      0.0106,
+      0.0116,
+      0.0277,
+      0.0099
+    ],
+    [
+      0.0138,
+      0.9246,
+      0.0104,
+      0.0289,
+      0.0223
+    ],
+    [
+      0.0466,
+      0.0387,
+      0.8253,
+      0.0494,
+      0.04
+    ],
+    [
+      0.0001,
+      0.0082,
+      0.0982,
+      0.784,
+      0.1095
+    ],
+    [
+      0.0006,
+      0.0054,
+      0.0657,
+      0.1223,
+      0.806
+    ]
+  ],
+  "v4_missed_peak_hmm_diagnostics": [
+    {
+      "onset": "2018-11-09 09:00:00",
+      "shoulder_dip_pre60_to_15": [
+        0.0,
+        0.0,
+        0.0,
+        0.643
+      ],
+      "sat_arm_pre60_to_15": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hmm_entropy_15m": 0.0
+    },
+    {
+      "onset": "2018-11-12 16:00:00",
+      "shoulder_dip_pre60_to_15": [
+        0.29,
+        0.0,
+        0.744,
+        0.528
+      ],
+      "sat_arm_pre60_to_15": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hmm_entropy_15m": 0.091
+    },
+    {
+      "onset": "2018-11-17 08:45:00",
+      "shoulder_dip_pre60_to_15": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "sat_arm_pre60_to_15": [
+        0.0,
+        0.0,
+        0.537,
+        0.972
+      ],
+      "hmm_entropy_15m": 0.112
+    },
+    {
+      "onset": "2018-11-29 09:30:00",
+      "shoulder_dip_pre60_to_15": [
+        0.0,
+        0.0,
+        0.0,
+        0.617
+      ],
+      "sat_arm_pre60_to_15": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hmm_entropy_15m": 0.0
+    },
+    {
+      "onset": "2018-12-19 11:15:00",
+      "shoulder_dip_pre60_to_15": [
+        0.452,
+        0.0,
+        0.374,
+        0.577
+      ],
+      "sat_arm_pre60_to_15": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hmm_entropy_15m": 0.121
+    }
+  ],
+  "new_causal_features": [
+    "hmm_p_idle",
+    "hmm_p_aux",
+    "hmm_p_borehole_dip",
+    "hmm_p_flatbath_melt",
+    "hmm_p_sustained_heat",
+    "hmm_entropy",
+    "shoulder_dip_restrike_flag",
+    "saturday_cold_arming_prob"
+  ]
+}

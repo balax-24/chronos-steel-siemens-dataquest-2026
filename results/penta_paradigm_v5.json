@@ -1,0 +1,325 @@
+{
+  "architecture": "CHRONOS-STEEL v5 Penta-Paradigm Nested-OOF Meta-Architecture (80 Causal Features)",
+  "feature_count": 80,
+  "validation_optimized_simplex_weights": {
+    "Physics+HMM80+GBDT": 0.0914,
+    "RapidMiner_10RMP": 0.06,
+    "ChronosSteelNet_TCN": 0.06,
+    "PatchTST_RoPE_FiLM": 0.2886,
+    "SelectiveSSM_Mamba": 0.5
+  },
+  "ablation_ladder_6step": [
+    {
+      "stage": "1. 72-Feat Physics + Dual-Horizon Bayes",
+      "holdout_ap": 0.1807,
+      "holdout_roc_auc": 0.958,
+      "tier3_hits": 12,
+      "tier3_early30": 5,
+      "tier3_precision": 0.2034,
+      "tier3_fa_per_day": 0.7705
+    },
+    {
+      "stage": "2. + 8-Feat Causal HMM & Shoulder-Dip (80-Feat)",
+      "holdout_ap": 0.1763,
+      "holdout_roc_auc": 0.9566,
+      "tier3_hits": 11,
+      "tier3_early30": 5,
+      "tier3_precision": 0.1692,
+      "tier3_fa_per_day": 0.8852
+    },
+    {
+      "stage": "3. + Native Siemens RapidMiner Suite (10 .rmp)",
+      "holdout_ap": 0.1799,
+      "holdout_roc_auc": 0.9503,
+      "tier3_hits": 11,
+      "tier3_early30": 6,
+      "tier3_precision": 0.193,
+      "tier3_fa_per_day": 0.7541
+    },
+    {
+      "stage": "4. + CUDA ChronosSteelNet v2 (rFFT TCN-Attn)",
+      "holdout_ap": 0.1898,
+      "holdout_roc_auc": 0.9451,
+      "tier3_hits": 15,
+      "tier3_early30": 8,
+      "tier3_precision": 0.1786,
+      "tier3_fa_per_day": 1.1311
+    },
+    {
+      "stage": "5. + CUDA PatchFurnaceTransformer v4 (RoPE+FiLM)",
+      "holdout_ap": 0.1991,
+      "holdout_roc_auc": 0.9431,
+      "tier3_hits": 13,
+      "tier3_early30": 8,
+      "tier3_precision": 0.1494,
+      "tier3_fa_per_day": 1.2131
+    },
+    {
+      "stage": "6. Full Penta-Paradigm v5 (+ Selective SSM)",
+      "holdout_ap": 0.1964,
+      "holdout_roc_auc": 0.9316,
+      "tier3_hits": 15,
+      "tier3_early30": 7,
+      "tier3_precision": 0.1389,
+      "tier3_fa_per_day": 1.5246
+    }
+  ],
+  "holdout_tiers": {
+    "tier1_actionable": {
+      "label": "Tier 1 \u00b7 Actionable Shift Alarm",
+      "cutoff": 0.4219,
+      "holdout": {
+        "alerts": 44,
+        "events_detected": 11,
+        "event_recall": 0.55,
+        "alert_precision": 0.25,
+        "alerts_per_day": 0.7213,
+        "false_alerts_per_day": 0.541,
+        "lead_minutes": {
+          "15": 5,
+          "30": 4,
+          "45": 1,
+          "60": 1
+        }
+      }
+    },
+    "tier2_balanced": {
+      "label": "Tier 2 \u00b7 Balanced Pre-Peak Alert",
+      "cutoff": 0.37212,
+      "holdout": {
+        "alerts": 60,
+        "events_detected": 12,
+        "event_recall": 0.6,
+        "alert_precision": 0.2,
+        "alerts_per_day": 0.9836,
+        "false_alerts_per_day": 0.7869,
+        "lead_minutes": {
+          "15": 5,
+          "30": 5,
+          "45": 1,
+          "60": 1
+        }
+      }
+    },
+    "tier3_early_watch": {
+      "label": "Tier 3 \u00b7 High-Recall Early Watch",
+      "cutoff": 0.26423,
+      "holdout": {
+        "alerts": 108,
+        "events_detected": 15,
+        "event_recall": 0.75,
+        "alert_precision": 0.1389,
+        "alerts_per_day": 1.7705,
+        "false_alerts_per_day": 1.5246,
+        "lead_minutes": {
+          "15": 8,
+          "30": 3,
+          "45": 2,
+          "60": 2
+        }
+      }
+    }
+  },
+  "holdout_pr_auc": 0.1964,
+  "holdout_roc_auc": 0.9316,
+  "holdout_brier_calibrated": 0.01006,
+  "v4_missed_peaks_rescued_by_v5": [
+    "2018-11-09 09:00:00",
+    "2018-11-29 09:30:00",
+    "2018-12-19 11:15:00"
+  ],
+  "walk_forward_folds": [
+    {
+      "month": "2018-05",
+      "events": 2,
+      "tier3": {
+        "alerts": 71,
+        "events_detected": 2,
+        "event_recall": 1.0,
+        "alert_precision": 0.0282,
+        "alerts_per_day": 2.2903,
+        "false_alerts_per_day": 2.2258,
+        "lead_minutes": {
+          "15": 0,
+          "30": 0,
+          "45": 1,
+          "60": 1
+        }
+      }
+    },
+    {
+      "month": "2018-06",
+      "events": 1,
+      "tier3": {
+        "alerts": 8,
+        "events_detected": 0,
+        "event_recall": 0.0,
+        "alert_precision": 0.0,
+        "alerts_per_day": 0.2667,
+        "false_alerts_per_day": 0.2667,
+        "lead_minutes": {
+          "15": 0,
+          "30": 0,
+          "45": 0,
+          "60": 0
+        }
+      }
+    },
+    {
+      "month": "2018-07",
+      "events": 1,
+      "tier3": {
+        "alerts": 32,
+        "events_detected": 1,
+        "event_recall": 1.0,
+        "alert_precision": 0.0312,
+        "alerts_per_day": 1.0323,
+        "false_alerts_per_day": 1.0,
+        "lead_minutes": {
+          "15": 1,
+          "30": 0,
+          "45": 0,
+          "60": 0
+        }
+      }
+    },
+    {
+      "month": "2018-08",
+      "events": 3,
+      "tier3": {
+        "alerts": 67,
+        "events_detected": 3,
+        "event_recall": 1.0,
+        "alert_precision": 0.0448,
+        "alerts_per_day": 2.1613,
+        "false_alerts_per_day": 2.0645,
+        "lead_minutes": {
+          "15": 0,
+          "30": 3,
+          "45": 0,
+          "60": 0
+        }
+      }
+    },
+    {
+      "month": "2018-09",
+      "events": 1,
+      "tier3": {
+        "alerts": 42,
+        "events_detected": 1,
+        "event_recall": 1.0,
+        "alert_precision": 0.0238,
+        "alerts_per_day": 1.4,
+        "false_alerts_per_day": 1.3667,
+        "lead_minutes": {
+          "15": 1,
+          "30": 0,
+          "45": 0,
+          "60": 0
+        }
+      }
+    },
+    {
+      "month": "2018-10",
+      "events": 12,
+      "tier3": {
+        "alerts": 81,
+        "events_detected": 10,
+        "event_recall": 0.8333,
+        "alert_precision": 0.1235,
+        "alerts_per_day": 2.6129,
+        "false_alerts_per_day": 2.2903,
+        "lead_minutes": {
+          "15": 5,
+          "30": 3,
+          "45": 1,
+          "60": 1
+        }
+      }
+    }
+  ],
+  "walk_forward_tier3_totals": {
+    "events_detected": 17,
+    "eligible_events": 20,
+    "early_hits": 10,
+    "alerts": 301,
+    "false_alerts": 284,
+    "false_alerts_per_day": 1.5435
+  },
+  "pooled_40_peak_mcnemar_vs_sudden_rise": {
+    "total_oos_peaks": 40,
+    "chronos_v5_catches": 32,
+    "sudden_rise_catches": 20,
+    "only_a": 17,
+    "only_b": 5,
+    "p_value": 0.0169
+  },
+  "pooled_245_day_ap_bootstrap": {
+    "chronos_ap": 0.1249,
+    "baseline_ap": 0.0322,
+    "delta_ap": 0.0927,
+    "delta_ap_ci95": [
+      0.0421,
+      0.1588
+    ],
+    "p_value_gain": 0.0
+  },
+  "murphy_dominance": [
+    {
+      "eta": 0.01,
+      "chronos_loss": 0.002416,
+      "sudden_rise_loss": 0.004945,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.02,
+      "chronos_loss": 0.003103,
+      "sudden_rise_loss": 0.005154,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.03,
+      "chronos_loss": 0.003549,
+      "sudden_rise_loss": 0.005315,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.05,
+      "chronos_loss": 0.004433,
+      "sudden_rise_loss": 0.005443,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.08,
+      "chronos_loss": 0.004657,
+      "sudden_rise_loss": 0.005312,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.12,
+      "chronos_loss": 0.004671,
+      "sudden_rise_loss": 0.005081,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.16,
+      "chronos_loss": 0.004556,
+      "sudden_rise_loss": 0.00485,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.22,
+      "chronos_loss": 0.00432,
+      "sudden_rise_loss": 0.004503,
+      "chronos_dominates": true
+    },
+    {
+      "eta": 0.3,
+      "chronos_loss": 0.003985,
+      "sudden_rise_loss": 0.004041,
+      "chronos_dominates": true
+    }
+  ],
+  "murphy_pass_count": 9,
+  "holiday_curtailment_false_alerts": 0
+}

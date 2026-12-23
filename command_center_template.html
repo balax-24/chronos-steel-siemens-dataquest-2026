@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CHRONOS-STEEL v4 · IEDC Summit 2026 &amp; Siemens Data Quest Cyber-Physical Command Center</title>
+<title>CHRONOS-STEEL v5 · Grandmaster Cyber-Physical Digital Twin | IEDC Summit 2026</title>
 <style>
   *{box-sizing:border-box}
   :root{
@@ -68,7 +68,7 @@
 <body>
 <main>
   <div class="eyebrow">Siemens ICX RapidMiner Data Quest 2026 · Industrial Cyber-Physical Energy Digital Twin</div>
-  <h1>CHRONOS-STEEL v4 Command Center</h1>
+  <h1>CHRONOS-STEEL v5 Command Center</h1>
   <p>Quad-Paradigm forecasting (72-feature causal physics + <strong>XGBoost 3.5 / LightGBM 4.7 / ExtraTrees</strong> + <strong>9 executed Siemens RapidMiner AI Studio workflows</strong> + <em>ChronosSteelNet v2</em> rFFT TCN-Attention + <em>PatchFurnaceTransformer v4</em> RoPE-FiLM), <strong>Exact 256-Coalition Shapley XAI &amp; Counterfactual Recourse</strong>, and <strong>Coupled Load-MPC + 50 kW/100 kWh LFP BESS + 120 kVAr TSC Microgrid Digital Twin</strong> with IEEE C57.91 thermal aging.</p>
   <div class="pill-row">
     <span class="pill">72 Causal Physics + rFFT Features</span>
@@ -283,6 +283,36 @@
         <h3>Exact 256-Coalition Shapley &amp; Counterfactual Recourse</h3>
         <table><thead><tr><th>Holdout Scenario</th><th>Top Domain (φ)</th><th>Minimal Action Recourse</th></tr></thead>
         <tbody id="v4-xai-table"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="v5-panel">
+    <h2>10. CHRONOS-STEEL v5 Research Suite: HMM, Granger/TE DAG, CRC, IEEE 1547 4-Quad CVaR-MPC &amp; Edge</h2>
+    <p>80 strictly causal features (72 physics + forward-only 5-state Metallurgical HMM + shoulder-dip re-strike + Saturday arming), 10 executed RapidMiner workflows (incl. Stage 5 K-Means + distance anomalies), 5th paradigm CUDA <em>FurnaceStateSpaceNet v5</em> (Selective SSM), Validation-only SLSQP simplex meta-fusion, ICLR-2024 Conformal Risk Control, IEEE 1547-2018 4-quadrant smart-inverter reactive injection, extreme-event stress testing, and 341 KB TorchScript edge deployment.</p>
+    <div class="badges" id="v5-badges"></div>
+    <div class="grid2">
+      <div class="scroll">
+        <h3>6-Step Penta-Paradigm Ablation Ladder (Holdout)</h3>
+        <table><thead><tr><th>Architecture Stage</th><th>PR-AUC</th><th>ROC-AUC</th><th>T3 Hits</th></tr></thead>
+        <tbody id="v5-ablation-table"></tbody></table>
+      </div>
+      <div class="scroll">
+        <h3>Directed Granger &amp; Transfer Entropy (&rarr; Peak Onset)</h3>
+        <table><thead><tr><th>Driver Channel</th><th>F-Stat</th><th>FDR q</th><th>TE 30m (bits)</th></tr></thead>
+        <tbody id="v5-causal-table"></tbody></table>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="scroll">
+        <h3>Conformal Risk Control (ICLR 2024 · 7/7 Satisfied)</h3>
+        <table><thead><tr><th>Target &alpha;</th><th>&lambda;&#770;</th><th>LOO Miss Risk</th><th>Pass?</th></tr></thead>
+        <tbody id="v5-crc-table"></tbody></table>
+      </div>
+      <div class="scroll">
+        <h3>Extreme-Event Digital-Twin Stress Suite (IEEE 1547)</h3>
+        <table><thead><tr><th>Scenario</th><th>Peaks Cut</th><th>PF&lt;90% Cut</th><th>Hot-Spot &deg;C</th></tr></thead>
+        <tbody id="v5-ext-table"></tbody></table>
       </div>
     </div>
   </section>
@@ -749,6 +779,43 @@ if (q4 && bt) {
     });
   }
 } else { document.getElementById("v4-panel").style.display = "none"; }
+
+// Section 10: CHRONOS-STEEL v5 Research Suite
+const p5 = DATA.penta_v5, cd = DATA.causal, crc = DATA.crc, cvm = DATA.cvar_mpc, ed = DATA.edge;
+if (p5 && cvm) {
+  const w5 = cvm.pf_paradox_comparison.with_ieee1547_4quad_v5;
+  document.getElementById("v5-badges").innerHTML = `
+    <span class="badge">Penta-Paradigm Holdout AP: <strong>${p5.holdout_pr_auc.toFixed(4)}</strong></span>
+    <span class="badge blue">40-Peak McNemar: <strong>${p5.pooled_40_peak_mcnemar_vs_sudden_rise.chronos_v5_catches}/40 vs ${p5.pooled_40_peak_mcnemar_vs_sudden_rise.sudden_rise_catches}/40 (p=${p5.pooled_40_peak_mcnemar_vs_sudden_rise.p_value.toFixed(4)})</strong></span>
+    <span class="badge violet">IEEE 1547 PF&lt;90% Cut: <strong>${w5.pf_violation_cut_pct.toFixed(2)}% (−${w5.peak_kva_shaved.toFixed(1)} kVA)</strong></span>
+    <span class="badge warn">Aging F_AA Cut: <strong>−${w5.transformer_faa_aging_reduction_pct.toFixed(1)}%</strong></span>
+    ${ed ? `<span class="badge">Edge CPU P50: <strong>${ed.ssm_cpu_latency_ms.p50_ms.toFixed(1)} ms (${ed.headroom_factor_vs_15min_plc_cycle.toLocaleString()}&times; PLC)</strong></span>` : ""}
+  `;
+  const ab5 = document.getElementById("v5-ablation-table");
+  p5.ablation_ladder_6step.forEach((r, i) => {
+    const tr = ab5.insertRow(); if (i === p5.ablation_ladder_6step.length - 1) tr.className = "highlight";
+    [r.stage, r.holdout_ap.toFixed(4), r.holdout_roc_auc.toFixed(4), `${r.tier3_hits}/20`].forEach(v => tr.insertCell().textContent = v);
+  });
+  if (cd) {
+    const cTbl = document.getElementById("v5-causal-table");
+    cd.directed_edges.filter(e => e.target === "Sustained_Peak_Onset").forEach(e => {
+      const tr = cTbl.insertRow();
+      [e.source.replaceAll("_", " "), e.granger_f_stat.toFixed(2), e.fdr_q_value.toExponential(1), e.te_30m_bits.toFixed(5)].forEach(v => tr.insertCell().textContent = v);
+    });
+  }
+  if (crc) {
+    const crTbl = document.getElementById("v5-crc-table");
+    crc.risk_control_curves.forEach(r => {
+      const tr = crTbl.insertRow(); if (r.guaranteed_satisfied_loo) tr.className = "highlight";
+      [r.target_alpha.toFixed(2), r.lambda_hat.toFixed(3), r.loo_20peak_miss_risk.toFixed(3), r.guaranteed_satisfied_loo ? "PASS" : "No"].forEach(v => tr.insertCell().textContent = v);
+    });
+  }
+  const exTbl = document.getElementById("v5-ext-table");
+  Object.entries(cvm.extreme_event_stress_suite).forEach(([k, v]) => {
+    const tr = exTbl.insertRow(); if (k === "nominal_4quad_cvar_mpc") tr.className = "highlight";
+    [k.replaceAll("_", " "), `${v.peaks_prevented}/20`, `${v.pf_violation_cut_pct.toFixed(1)}%`, `${v.transformer_hotspot_orig_c.toFixed(1)}→${v.transformer_hotspot_ctrl_c.toFixed(1)}`].forEach(val => tr.insertCell().textContent = val);
+  });
+} else { document.getElementById("v5-panel").style.display = "none"; }
 </script>
 </body>
 </html>

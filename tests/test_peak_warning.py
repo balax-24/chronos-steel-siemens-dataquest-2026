@@ -268,7 +268,7 @@ def test_quad_paradigm_v4_and_iedc_deliverables():
     assert q4["pooled_40_peak_mcnemar_vs_sudden_rise"]["total_oos_peaks"] == 40
     assert q4["pooled_245_day_ap_bootstrap"]["p_value_gain"] < 0.01
     assert q4["holiday_curtailment_false_alerts"] == 0
-    assert Path("CHRONOS_STEEL_v4_IEDC_Summit_2026.pptx").exists()
+    assert Path("CHRONOS_STEEL_v5_IEDC_Summit_2026.pptx").exists()
     vid = Path("results/IEDC_Summit_2026_Demo_Video.mp4")
     assert vid.exists() and vid.stat().st_size > 1_000_000
     dur = float(subprocess.check_output(
@@ -277,3 +277,84 @@ def test_quad_paradigm_v4_and_iedc_deliverables():
         text=True,
     ).strip())
     assert 300.0 <= dur <= 900.0, f"IEDC video must be 5-15 min, got {dur:.1f}s"
+
+
+def test_hmm_forward_only_strict_causality():
+    """Verify forward-filtered 5-state HMM + shoulder-dip + Sat-arming have EXACTLY 0.0 future leakage."""
+    from hmm_metallurgy import _extract_obs, build_v5_extra_features, fit_hmm_diagonal
+    times, usage, telemetry = load_full_telemetry()
+    tr_end = times.index(TRAIN_END)
+    obs = _extract_obs(np.asarray(usage, dtype=float), telemetry)
+    params = fit_hmm_diagonal(obs[:tr_end], n_states=5, n_iter=6, seed=42)
+    orig = build_v5_extra_features(times, usage, telemetry, params)
+    assert orig.shape == (35040, 8)
+    rng = np.random.default_rng(77)
+    idx = 29800
+    u_mut = list(usage)
+    tel_mut = {k: v.copy() for k, v in telemetry.items()}
+    u_mut[idx + 1:] = rng.uniform(0.0, 250.0, size=len(u_mut) - idx - 1).tolist()
+    tel_mut["lag_q"][idx + 1:] = rng.uniform(0.0, 120.0, size=len(u_mut) - idx - 1)
+    tel_mut["lag_pf"][idx + 1:] = rng.uniform(40.0, 100.0, size=len(u_mut) - idx - 1)
+    mut = build_v5_extra_features(times, tuple(u_mut), tel_mut, params)
+    assert float(np.max(np.abs(orig[idx] - mut[idx]))) == 0.0
+
+
+def test_causal_discovery_granger_and_te():
+    cd = json.loads(Path("results/causal_discovery.json").read_text(encoding="utf-8"))
+    pk_edges = [e for e in cd["directed_edges"] if e["target"] == "Sustained_Peak_Onset"]
+    assert len(pk_edges) == 6
+    assert all(e["significant_fdr_001"] for e in pk_edges)
+    assert any(e["source"] == "Apparent_Power_kVA" and e["te_30m_bits"] > 0.001 for e in pk_edges)
+
+
+def test_rapidminer_stage5_unsupervised_and_anomalies():
+    ET.parse("rapidminer/native_suite/05_v5_unsupervised_regime_anomaly.rmp")
+    r5 = json.loads(Path("results/rapidminer_v5_unsupervised.json").read_text(encoding="utf-8"))
+    assert r5["total_rows"] == 35040
+    assert len(r5["cluster_counts"]) == 5
+    assert r5["anomaly_counts"].get("true", 0) == 80
+
+
+def test_ssm_v5_non_crossing_quantiles():
+    s = json.loads(Path("results/ssm_v5_summary.json").read_text(encoding="utf-8"))
+    assert s["monotonic_non_crossing_verified"] is True
+    assert s["test_next15_q50_mae_kwh"] < 6.8
+    npz = np.load("results/ssm_v5_predictions.npz")
+    for k in ("holdout_val_q_fan", "holdout_test_q_fan"):
+        assert bool(np.all(np.diff(npz[k], axis=-1) >= -1e-4))
+
+
+def test_conformal_risk_control_guarantees():
+    crc = json.loads(Path("results/conformal_risk_control.json").read_text(encoding="utf-8"))
+    assert len(crc["risk_control_curves"]) == 7
+    assert crc["guarantee_pass_count"] == 7
+
+
+def test_ieee1547_4quad_mva_circle_and_pf_fix():
+    sg = json.loads(Path("results/smart_grid_cvar_mpc.json").read_text(encoding="utf-8"))
+    w = sg["pf_paradox_comparison"]["with_ieee1547_4quad_v5"]
+    assert w["pf_violation_cut_pct"] >= 90.0
+    assert w["inverter_max_mva_utilization"] <= 1.0001
+    assert w["transformer_faa_aging_reduction_pct"] >= 60.0
+    assert w["load_net_energy_error_kwh"] < 1e-3
+    assert sg["extreme_event_stress_suite"]["bess_outage_load_tsc_only"]["peaks_prevented"] >= 14
+
+
+def test_edge_torchscript_parity_and_stream():
+    ed = json.loads(Path("results/edge_latency_benchmark.json").read_text(encoding="utf-8"))
+    assert Path(ed["edge_artifact"]).exists()
+    assert ed["torchscript_parity_max_abs_err"] < 1e-4
+    assert ed["headroom_factor_vs_15min_plc_cycle"] > 5000
+    st = json.loads(Path("results/live_edge_stream_sample.json").read_text(encoding="utf-8"))
+    assert len(st) >= 10
+
+
+def test_penta_paradigm_v5_and_final_docs():
+    p5 = json.loads(Path("results/penta_paradigm_v5.json").read_text(encoding="utf-8"))
+    assert p5["feature_count"] == 80
+    assert len(p5["ablation_ladder_6step"]) == 6
+    assert p5["pooled_40_peak_mcnemar_vs_sudden_rise"]["total_oos_peaks"] == 40
+    assert p5["pooled_245_day_ap_bootstrap"]["p_value_gain"] < 0.01
+    assert p5["holiday_curtailment_false_alerts"] == 0
+    assert p5["murphy_pass_count"] >= 8
+    assert Path("CHRONOS_STEEL_v5_IEDC_Summit_2026.pptx").exists()

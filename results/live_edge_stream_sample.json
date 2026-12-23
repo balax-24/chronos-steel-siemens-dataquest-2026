@@ -1,0 +1,98 @@
+[
+  {
+    "tick": 1,
+    "timestamp": "2018-11-17 07:30:00",
+    "observed_kwh": 3.31,
+    "ssm_survival_risk": 0.0204,
+    "early30_prob": 0.0359,
+    "edge_latency_ms": 252.45
+  },
+  {
+    "tick": 2,
+    "timestamp": "2018-11-17 07:45:00",
+    "observed_kwh": 4.57,
+    "ssm_survival_risk": 0.0215,
+    "early30_prob": 0.0388,
+    "edge_latency_ms": 187.76
+  },
+  {
+    "tick": 3,
+    "timestamp": "2018-11-17 08:00:00",
+    "observed_kwh": 4.9,
+    "ssm_survival_risk": 0.0204,
+    "early30_prob": 0.0381,
+    "edge_latency_ms": 17.9
+  },
+  {
+    "tick": 4,
+    "timestamp": "2018-11-17 08:15:00",
+    "observed_kwh": 45.65,
+    "ssm_survival_risk": 0.0295,
+    "early30_prob": 0.0507,
+    "edge_latency_ms": 13.36
+  },
+  {
+    "tick": 5,
+    "timestamp": "2018-11-17 08:30:00",
+    "observed_kwh": 82.62,
+    "ssm_survival_risk": 0.0372,
+    "early30_prob": 0.0444,
+    "edge_latency_ms": 5.19
+  },
+  {
+    "tick": 6,
+    "timestamp": "2018-11-17 08:45:00",
+    "observed_kwh": 102.71,
+    "ssm_survival_risk": 0.0539,
+    "early30_prob": 0.058,
+    "edge_latency_ms": 8.22
+  },
+  {
+    "tick": 7,
+    "timestamp": "2018-11-17 09:00:00",
+    "observed_kwh": 105.59,
+    "ssm_survival_risk": 0.0572,
+    "early30_prob": 0.0668,
+    "edge_latency_ms": 5.98
+  },
+  {
+    "tick": 8,
+    "timestamp": "2018-11-17 09:15:00",
+    "observed_kwh": 115.45,
+    "ssm_survival_risk": 0.0649,
+    "early30_prob": 0.0709,
+    "edge_latency_ms": 5.03
+  },
+  {
+    "tick": 9,
+    "timestamp": "2018-11-17 09:30:00",
+    "observed_kwh": 104.04,
+    "ssm_survival_risk": 0.0556,
+    "early30_prob": 0.069,
+    "edge_latency_ms": 5.49
+  },
+  {
+    "tick": 10,
+    "timestamp": "2018-11-17 09:45:00",
+    "observed_kwh": 123.62,
+    "ssm_survival_risk": 0.0784,
+    "early30_prob": 0.0791,
+    "edge_latency_ms": 7.0
+  },
+  {
+    "tick": 11,
+    "timestamp": "2018-11-17 10:00:00",
+    "observed_kwh": 105.01,
+    "ssm_survival_risk": 0.0683,
+    "early30_prob": 0.0919,
+    "edge_latency_ms": 4.65
+  },
+  {
+    "tick": 12,
+    "timestamp": "2018-11-17 10:15:00",
+    "observed_kwh": 113.0,
+    "ssm_survival_risk": 0.0736,
+    "early30_prob": 0.0838,
+    "edge_latency_ms": 3.82
+  }
+]

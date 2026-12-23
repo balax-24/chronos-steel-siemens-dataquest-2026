@@ -1,0 +1,21 @@
+{
+  "edge_artifact": "results/furnace_ssm_v5_edge.ts",
+  "edge_artifact_kb": 341.0,
+  "torchscript_parity_max_abs_err": 0.0,
+  "ssm_cpu_latency_ms": {
+    "p50_ms": 18.452,
+    "p95_ms": 44.826,
+    "p99_ms": 91.645
+  },
+  "ssm_gpu_latency_ms": {
+    "p50_ms": 85.416,
+    "p95_ms": 206.356,
+    "p99_ms": 243.151
+  },
+  "tabular_cpu_latency_ms": {
+    "p50_ms": 39.262,
+    "p95_ms": 130.963
+  },
+  "headroom_factor_vs_15min_plc_cycle": 20078.0,
+  "target_sub_10ms_passed": false
+}
