@@ -42,6 +42,11 @@ from peak_warning import TRAIN_END, VALIDATION_END, build_period
 from physics_engine import build_causal_base_matrix, load_full_telemetry, with_fold_priors
 from train_peak_warning import attach_scores
 
+# The dataset's CO2 column equals round(0.458 * kWh / 1000, 2) in 99.7% of rows, so carbon intensity is constant and
+# the apparent variation is rounding (the column reads 0.00 below about 11 kWh). Shifting load in time therefore
+# saves no carbon here; only the change in purchased energy matters.
+CO2_KG_PER_KWH = 0.458
+
 
 def solve_stochastic_cvar_milp(
     scenario_matrix: np.ndarray,
@@ -225,7 +230,7 @@ def simulate_smart_grid_v5(
     co2_actual = telemetry["co2"].copy() * co2_mult
 
     u_ctrl = u_actual.copy()
-    qlag_ctrl = qlag_actual.copy()
+    q_ctrl = qlag_actual - qlead_actual
     pos_by_idx = {t_to_i[datetime.fromisoformat(r["issue_time"])]: p for p, r in enumerate(te_rows)}
 
     max_bess_slot = bess_power_kw * 0.25
@@ -241,7 +246,6 @@ def simulate_smart_grid_v5(
     total_bd, total_bc, total_bloss = 0.0, 0.0, 0.0
     total_q_inv_kvarh = 0.0
     max_mva_util = 0.0
-    co2_shifted_kg = 0.0
     soc_hist = []
 
     co2_int_c = np.zeros(len(u_actual), dtype=float)
@@ -290,7 +294,6 @@ def simulate_smart_grid_v5(
         in_strike = (t_next.weekday() < 5) and (t_next.hour in (7, 8, 12, 13))
         low_risk = (pos is None) or (float(te_scores[pos]) < 0.45 * cutoff)
         safe_valley = (not in_strike) and low_risk and cur_u < 45.0 and float(scen[2, 0]) < 54.0 and float(scen[4, 0]) < 66.0
-        true_int = (1000.0 * co2_actual[i + 1] / u_actual[i + 1]) if u_actual[i + 1] > 2.0 else co2_int_c[i]
 
         d_load = p_dis = p_ch = 0.0
         if alert_active and max_load_shed_kwh > 0:
@@ -312,7 +315,6 @@ def simulate_smart_grid_v5(
                 u_ctrl[i + 1] -= d_load
                 backlog += d_load
                 total_ld += d_load
-                co2_shifted_kg += d_load * true_int
 
         if bess_energy_kwh > 0:
             est_after = float(scen[4, 0]) - d_load
@@ -328,7 +330,6 @@ def simulate_smart_grid_v5(
                     u_ctrl[i + 1] -= p_dis
                     total_bd += p_dis
                     total_bloss += (draw - p_dis)
-                    co2_shifted_kg += p_dis * true_int
             elif (not alert_active) and safe_valley and soc < soc_max - 0.1:
                 room = (soc_max - soc) / eta_ch
                 head = max(0.0, 62.0 - float(scen[2, 0]))
@@ -339,7 +340,6 @@ def simulate_smart_grid_v5(
                     u_ctrl[i + 1] += p_ch
                     total_bc += p_ch
                     total_bloss += (p_ch - add)
-                    co2_shifted_kg -= p_ch * true_int
 
         if max_load_shed_kwh > 0 and (not alert_active) and safe_valley and backlog > 1e-6:
             head = max(0.0, 62.0 - float(scen[2, 0]) - p_ch)
@@ -348,25 +348,22 @@ def simulate_smart_grid_v5(
                 u_ctrl[i + 1] += pay
                 backlog -= pay
                 total_lr += pay
-                co2_shifted_kg -= pay * true_int
 
-        # Step 1: 120 kVAr TSC Capacitor Bank (targets PF 0.94 on post-shave active load!)
+        # Step 1: 120 kVAr capacitor bank, staged on the forecast. If the load turns out smaller than forecast the
+        # bank over-compensates and the meter goes leading, so q_ctrl is a signed net value (+ lagging, - leading).
         c_steps = select_capacitor_steps(float(scen[1, 0]), float(reac_h[0]), target_pf=0.95)
-        if c_steps > 0:
-            qlag_ctrl[i + 1] -= min(float(qlag_ctrl[i + 1]), c_steps * CAP_STEP_KVARH)
+        q_ctrl[i + 1] -= c_steps * CAP_STEP_KVARH
 
-        # Step 2: IEEE 1547-2018 4-Quadrant Smart-Inverter Residual VAR Injection!
-        # SOLVES THE v4 PF PARADOX (G2) using EXACT MVA circle headroom sqrt(S_inv^2 - P_bess^2)!
+        # Step 2: the inverter's local fast loop injects or absorbs reactive power inside its MVA circle.
         if enable_q_inverter and bess_energy_kwh > 0:
             p_bess_slot = max(p_dis, p_ch)
-            q_inv_kvarh, _ = ieee_1547_quadrant_dispatch(
-                float(u_ctrl[i + 1]), float(qlag_ctrl[i + 1]), p_bess_slot, s_inv_kva=inv_kva, target_pf=0.95
+            q_inv, _ = ieee_1547_quadrant_dispatch(
+                float(u_ctrl[i + 1]), abs(float(q_ctrl[i + 1])), p_bess_slot, s_inv_kva=inv_kva, target_pf=0.95
             )
-            if q_inv_kvarh > 0.05:
-                qlag_ctrl[i + 1] = max(0.0, float(qlag_ctrl[i + 1]) - q_inv_kvarh)
-                total_q_inv_kvarh += q_inv_kvarh
-                s_util = 4.0 * math.hypot(p_bess_slot, q_inv_kvarh) / max(1e-6, inv_kva)
-                max_mva_util = max(max_mva_util, s_util)
+            if q_inv > 0.05:
+                q_ctrl[i + 1] -= math.copysign(q_inv, q_ctrl[i + 1])
+                total_q_inv_kvarh += q_inv
+                max_mva_util = max(max_mva_util, 4.0 * math.hypot(p_bess_slot, q_inv) / max(1e-6, inv_kva))
 
         soc_hist.append(soc / max(1e-6, bess_energy_kwh) if bess_energy_kwh > 0 else 0.0)
 
@@ -381,11 +378,10 @@ def simulate_smart_grid_v5(
         u_ctrl[stop_idx - 1] += backlog; total_lr += backlog; backlog = 0.0
 
     u_o, u_c = u_actual[start_idx:stop_idx], u_ctrl[start_idx:stop_idx]
-    ql_o, ql_c, qle = qlag_actual[start_idx:stop_idx], qlag_ctrl[start_idx:stop_idx], qlead_actual[start_idx:stop_idx]
-    s_o = 4.0 * np.hypot(u_o, ql_o - qle)
-    s_c = 4.0 * np.hypot(u_c, ql_c - qle)
-    pf_o = np.where(u_o > 1.0, 100.0 * u_o / np.maximum(0.01, np.hypot(u_o, ql_o)), 100.0)
-    pf_c = np.where(u_c > 1.0, 100.0 * u_c / np.maximum(0.01, np.hypot(u_c, ql_c)), 100.0)
+    q_o, q_c = (qlag_actual - qlead_actual)[start_idx:stop_idx], q_ctrl[start_idx:stop_idx]
+    s_o, s_c = 4.0 * np.hypot(u_o, q_o), 4.0 * np.hypot(u_c, q_c)
+    pf_o = np.where(u_o > 1.0, 100.0 * u_o / np.maximum(0.01, np.hypot(u_o, q_o)), 100.0)
+    pf_c = np.where(u_c > 1.0, 100.0 * u_c / np.maximum(0.01, np.hypot(u_c, q_c)), 100.0)
 
     th_o, faa_o = ieee_c57_91_aging(s_o, rated_kva=560.0, ambient_c=ambient_c)
     th_c, faa_c = ieee_c57_91_aging(s_c, rated_kva=560.0, ambient_c=ambient_c)
@@ -400,6 +396,8 @@ def simulate_smart_grid_v5(
     ctrl_pfv = int(np.sum((u_c > 20.0) & (pf_c < 90.0)))
 
     return {
+        "monthly_peak_kw": [[round(4.0 * float(x[k].max()), 1) for k in np.array_split(np.arange(len(x)), [30 * 96])]
+                            for x in (u_o, u_c)] if stop_idx - start_idx == 61 * 96 else None,
         "original_peaks": orig_p,
         "remaining_peaks": ctrl_p,
         "peaks_prevented": orig_p - ctrl_p,
@@ -418,7 +416,8 @@ def simulate_smart_grid_v5(
         "bess_efc_2mo": round(float(efc), 2),
         "bess_est_fade_2mo_pct": fade_2mo_pct,
         "bess_proj_10yr_soh_pct": round(max(70.0, 100.0 - fade_2mo_pct * 60.0), 2),
-        "co2_shifted_kg": round(float(co2_shifted_kg), 2),
+        "co2_change_kg": round(CO2_KG_PER_KWH * float(u_c.sum() - u_o.sum()), 1),
+        "energy_change_kwh": round(float(u_c.sum() - u_o.sum()), 1),
         "load_net_energy_error_kwh": round(abs(total_ld - total_lr), 6),
     }
 
@@ -465,7 +464,6 @@ def main() -> None:
     extreme = {
         "nominal_4quad_cvar_mpc": v5_nom,
         "heatwave_plus12c_ambient": simulate_smart_grid_v5(**common, ambient_c=40.0, inv_kva=60.0),
-        "carbon_surge_plus30pct": simulate_smart_grid_v5(**common, co2_mult=1.30, inv_kva=60.0),
         "bess_derated_50pct_soc": simulate_smart_grid_v5(**common, soc_max_frac=0.55, inv_kva=60.0),
         "bess_outage_load_tsc_only": simulate_smart_grid_v5(**common, bess_power_kw=0.0, bess_energy_kwh=0.0, enable_q_inverter=False),
     }
@@ -484,7 +482,7 @@ def main() -> None:
     print(f"  WITH 4-Quad Q-Inv (v5):    peaks={v5_nom['peaks_prevented']}/20  PF_cut={v5_nom['pf_violation_cut_pct']}%  kVA_cut={v5_nom['peak_kva_shaved']}  F_AA={v5_nom['transformer_faa_aging_reduction_pct']}%  MVA_util={v5_nom['inverter_max_mva_utilization']}")
     print("=== EXTREME-EVENT DIGITAL-TWIN STRESS SUITE ===")
     for k, v in extreme.items():
-        print(f"  {k:28s}: peaks={v['peaks_prevented']}/20 PF_cut={v['pf_violation_cut_pct']}% hotspot={v['transformer_hotspot_orig_c']}->{v['transformer_hotspot_ctrl_c']}C CO2={v['co2_shifted_kg']}kg")
+        print(f"  {k:28s}: peaks={v['peaks_prevented']}/20 PF_cut={v['pf_violation_cut_pct']}% hotspot={v['transformer_hotspot_orig_c']}->{v['transformer_hotspot_ctrl_c']}C CO2 change={v['co2_change_kg']}kg")
 
 
 if __name__ == "__main__":

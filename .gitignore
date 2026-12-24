@@ -10,6 +10,9 @@ venv/
 results/Judging_Walkthrough.mp4
 results/IEDC_Summit_2026_Demo_Video.mp4
 results/*.npz
+!results/v6_oos_scores.npz
+results/_video_frames/
+results/_video_build/
 results/*.pt
 results/pooled_oos_scores.json
 4A2155F242A2B1A17E34-AlTAIR_VALID_SUBMISSIONS.pdf
@@ -19,10 +22,11 @@ results/pooled_oos_scores.json
 CONVERSATION_LOG.md
 conversation_transcript.jsonl
 
-# Regenerable intermediate RapidMiner CSV splits & logs (all 8 .rmp workflows ARE tracked!)
+# Regenerable intermediate RapidMiner CSV splits & logs (the .rmp workflows are tracked)
 rapidminer/**/*.csv
 rapidminer/**/*.log
 rapidminer/*.csv
 rapidminer/*.log
 rapidminer/native_suite/.jvm_opts.txt
+rapidminer/native_suite/*.opts
 data/peak_warning_features.csv

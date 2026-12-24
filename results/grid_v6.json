@@ -1,0 +1,282 @@
+{
+  "period": "2018-11-01 to 2018-12-31",
+  "monthly_peak_kw_uncontrolled": [
+    628.7,
+    596.7
+  ],
+  "scenarios": {
+    "no_forecast": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          533.7,
+          587.2
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 4,
+      "peaks_prevented": 16,
+      "peak_prevention_pct": 80.0,
+      "high_slots_eliminated": 63,
+      "peak_kw_shaved": 41.48,
+      "peak_kva_shaved": 79.28,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 14,
+      "pf_violation_cut_pct": 98.23,
+      "transformer_hotspot_orig_c": 139.4,
+      "transformer_hotspot_ctrl_c": 121.2,
+      "transformer_faa_aging_reduction_pct": 70.34,
+      "inverter_max_mva_utilization": 1.0,
+      "inverter_q_injected_kvarh": 11427.71,
+      "bess_efc_2mo": 13.86,
+      "bess_est_fade_2mo_pct": 0.1664,
+      "bess_proj_10yr_soh_pct": 90.02,
+      "co2_change_kg": 70.7,
+      "energy_change_kwh": 154.4,
+      "load_net_energy_error_kwh": 0.0
+    },
+    "sudden_rise": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          533.7,
+          596.7
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 4,
+      "peaks_prevented": 16,
+      "peak_prevention_pct": 80.0,
+      "high_slots_eliminated": 61,
+      "peak_kw_shaved": 32.0,
+      "peak_kva_shaved": 72.59,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 14,
+      "pf_violation_cut_pct": 98.23,
+      "transformer_hotspot_orig_c": 139.4,
+      "transformer_hotspot_ctrl_c": 122.7,
+      "transformer_faa_aging_reduction_pct": 69.44,
+      "inverter_max_mva_utilization": 1.0,
+      "inverter_q_injected_kvarh": 12290.2,
+      "bess_efc_2mo": 29.68,
+      "bess_est_fade_2mo_pct": 0.3561,
+      "bess_proj_10yr_soh_pct": 78.63,
+      "co2_change_kg": 132.3,
+      "energy_change_kwh": 288.9,
+      "load_net_energy_error_kwh": 0.0
+    },
+    "rapidminer": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          548.7,
+          596.7
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 4,
+      "peaks_prevented": 16,
+      "peak_prevention_pct": 80.0,
+      "high_slots_eliminated": 63,
+      "peak_kw_shaved": 32.0,
+      "peak_kva_shaved": 72.59,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 13,
+      "pf_violation_cut_pct": 98.35,
+      "transformer_hotspot_orig_c": 139.4,
+      "transformer_hotspot_ctrl_c": 122.7,
+      "transformer_faa_aging_reduction_pct": 69.41,
+      "inverter_max_mva_utilization": 1.0,
+      "inverter_q_injected_kvarh": 11681.13,
+      "bess_efc_2mo": 17.28,
+      "bess_est_fade_2mo_pct": 0.2074,
+      "bess_proj_10yr_soh_pct": 87.56,
+      "co2_change_kg": 84.0,
+      "energy_change_kwh": 183.5,
+      "load_net_energy_error_kwh": 0.0
+    },
+    "perfect_alarm": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          548.7,
+          596.7
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 4,
+      "peaks_prevented": 16,
+      "peak_prevention_pct": 80.0,
+      "high_slots_eliminated": 66,
+      "peak_kw_shaved": 32.0,
+      "peak_kva_shaved": 72.59,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 11,
+      "pf_violation_cut_pct": 98.61,
+      "transformer_hotspot_orig_c": 139.4,
+      "transformer_hotspot_ctrl_c": 122.7,
+      "transformer_faa_aging_reduction_pct": 69.49,
+      "inverter_max_mva_utilization": 1.0,
+      "inverter_q_injected_kvarh": 11494.29,
+      "bess_efc_2mo": 13.86,
+      "bess_est_fade_2mo_pct": 0.1664,
+      "bess_proj_10yr_soh_pct": 90.02,
+      "co2_change_kg": 70.7,
+      "energy_change_kwh": 154.4,
+      "load_net_energy_error_kwh": 0.0
+    },
+    "rapidminer_no_inverter": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          548.7,
+          596.7
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 4,
+      "peaks_prevented": 16,
+      "peak_prevention_pct": 80.0,
+      "high_slots_eliminated": 63,
+      "peak_kw_shaved": 32.0,
+      "peak_kva_shaved": 51.18,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 261,
+      "pf_violation_cut_pct": 66.96,
+      "transformer_hotspot_orig_c": 139.4,
+      "transformer_hotspot_ctrl_c": 127.5,
+      "transformer_faa_aging_reduction_pct": 58.78,
+      "inverter_max_mva_utilization": 0.0,
+      "inverter_q_injected_kvarh": 0.0,
+      "bess_efc_2mo": 17.28,
+      "bess_est_fade_2mo_pct": 0.2074,
+      "bess_proj_10yr_soh_pct": 87.56,
+      "co2_change_kg": 84.0,
+      "energy_change_kwh": 183.5,
+      "load_net_energy_error_kwh": 0.0
+    },
+    "rapidminer_heatwave_12c": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          548.7,
+          596.7
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 4,
+      "peaks_prevented": 16,
+      "peak_prevention_pct": 80.0,
+      "high_slots_eliminated": 63,
+      "peak_kw_shaved": 32.0,
+      "peak_kva_shaved": 72.59,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 13,
+      "pf_violation_cut_pct": 98.35,
+      "transformer_hotspot_orig_c": 151.4,
+      "transformer_hotspot_ctrl_c": 134.7,
+      "transformer_faa_aging_reduction_pct": 66.23,
+      "inverter_max_mva_utilization": 1.0,
+      "inverter_q_injected_kvarh": 11681.13,
+      "bess_efc_2mo": 17.28,
+      "bess_est_fade_2mo_pct": 0.2074,
+      "bess_proj_10yr_soh_pct": 87.56,
+      "co2_change_kg": 84.0,
+      "energy_change_kwh": 183.5,
+      "load_net_energy_error_kwh": 0.0
+    },
+    "rapidminer_battery_derated": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          548.7,
+          596.7
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 4,
+      "peaks_prevented": 16,
+      "peak_prevention_pct": 80.0,
+      "high_slots_eliminated": 54,
+      "peak_kw_shaved": 32.0,
+      "peak_kva_shaved": 72.59,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 9,
+      "pf_violation_cut_pct": 98.86,
+      "transformer_hotspot_orig_c": 139.4,
+      "transformer_hotspot_ctrl_c": 122.7,
+      "transformer_faa_aging_reduction_pct": 68.35,
+      "inverter_max_mva_utilization": 1.0,
+      "inverter_q_injected_kvarh": 11801.98,
+      "bess_efc_2mo": 9.94,
+      "bess_est_fade_2mo_pct": 0.1193,
+      "bess_proj_10yr_soh_pct": 92.84,
+      "co2_change_kg": 38.7,
+      "energy_change_kwh": 84.5,
+      "load_net_energy_error_kwh": 0.0
+    },
+    "rapidminer_battery_outage": {
+      "monthly_peak_kw": [
+        [
+          628.7,
+          596.7
+        ],
+        [
+          548.7,
+          596.7
+        ]
+      ],
+      "original_peaks": 20,
+      "remaining_peaks": 5,
+      "peaks_prevented": 15,
+      "peak_prevention_pct": 75.0,
+      "high_slots_eliminated": 44,
+      "peak_kw_shaved": 32.0,
+      "peak_kva_shaved": 51.18,
+      "orig_pf_violations": 790,
+      "ctrl_pf_violations": 159,
+      "pf_violation_cut_pct": 79.87,
+      "transformer_hotspot_orig_c": 139.4,
+      "transformer_hotspot_ctrl_c": 127.5,
+      "transformer_faa_aging_reduction_pct": 56.11,
+      "inverter_max_mva_utilization": 0.0,
+      "inverter_q_injected_kvarh": 0.0,
+      "bess_efc_2mo": 0.0,
+      "bess_est_fade_2mo_pct": 0.0,
+      "bess_proj_10yr_soh_pct": 100.0,
+      "co2_change_kg": 0.0,
+      "energy_change_kwh": 0.0,
+      "load_net_energy_error_kwh": 0.0
+    }
+  },
+  "perfect_foresight_monthly_peak_kw": [
+    498.7,
+    466.7
+  ],
+  "alerts": {
+    "rapidminer": 88,
+    "sudden_rise": 85
+  },
+  "assumptions": "Asset sizes, the 560 kVA transformer rating and 28 C ambient are illustrative assumptions, not site data. CO2 uses the dataset's own constant factor of 0.458 kg/kWh."
+}

@@ -1,0 +1,481 @@
+<?xml version='1.0' encoding='utf-8'?>
+<process version="12.2.2">
+  <operator activated="true" class="process" compatibility="12.2.2" expanded="true" name="Stage 6 - Blocked against shuffled validation, three native learners">
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Train">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_train.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Role Train">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <connect from_op="Read Train" from_port="output" to_op="Role Train" to_port="example set input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_validation.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Role Validation">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <connect from_op="Read Validation" from_port="output" to_op="Role Validation" to_port="example set input" />
+      <operator activated="true" class="read_csv" compatibility="12.2.2" expanded="true" name="Read Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\advanced_inputs\binary_test.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="use_header_row" value="true" />
+      </operator>
+      <operator activated="true" class="blending:set_role" compatibility="12.2.2" expanded="true" name="Role Test">
+        <list key="set_roles">
+          <parameter key="peak_within_hour" value="label" />
+          <parameter key="row_id" value="id" />
+        </list>
+      </operator>
+      <connect from_op="Read Test" from_port="output" to_op="Role Test" to_port="example set input" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Copy Train" />
+      <connect from_op="Role Train" from_port="example set output" to_op="Copy Train" to_port="input" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Copy Validation" />
+      <connect from_op="Role Validation" from_port="example set output" to_op="Copy Validation" to_port="input" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Copy Test" />
+      <connect from_op="Role Test" from_port="example set output" to_op="Copy Test" to_port="input" />
+      <operator activated="true" class="concurrency:cross_validation" compatibility="12.2.2" expanded="true" name="RF Blocked CV">
+        <parameter key="number_of_folds" value="5" />
+        <parameter key="sampling_type" value="linear sampling" />
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="false" />
+        <process expanded="true">
+          <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.2" expanded="true" name="RF Blocked CV Model">
+            <parameter key="number_of_trees" value="100" />
+            <parameter key="maximal_depth" value="12" />
+            <parameter key="apply_pruning" value="false" />
+            <parameter key="apply_prepruning" value="true" />
+            <parameter key="minimal_leaf_size" value="14" />
+            <parameter key="use_local_random_seed" value="true" />
+            <parameter key="local_random_seed" value="42" />
+          </operator>
+          <connect from_port="training set" to_op="RF Blocked CV Model" to_port="training set" />
+          <connect from_op="RF Blocked CV Model" from_port="model" to_port="model" />
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RF Blocked CV Apply" />
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="RF Blocked CV AUC">
+            <parameter key="main_criterion" value="AUC" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="false" />
+            <parameter key="recall" value="false" />
+            <parameter key="accuracy" value="false" />
+          </operator>
+          <connect from_port="model" to_op="RF Blocked CV Apply" to_port="model" />
+          <connect from_port="test set" to_op="RF Blocked CV Apply" to_port="unlabelled data" />
+          <connect from_op="RF Blocked CV Apply" from_port="labelled data" to_op="RF Blocked CV AUC" to_port="labelled data" />
+          <connect from_op="RF Blocked CV AUC" from_port="performance" to_port="performance 1" />
+        </process>
+      </operator>
+      <connect from_op="Copy Train" from_port="output 1" to_op="RF Blocked CV" to_port="example set" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="RF Blocked CV to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write RF Blocked CV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_rf_cv_blocked.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RF Blocked CV" from_port="performance 1" to_op="RF Blocked CV to Data" to_port="performance vector" />
+      <connect from_op="RF Blocked CV to Data" from_port="example set" to_op="Write RF Blocked CV" to_port="input" />
+      <operator activated="true" class="concurrency:cross_validation" compatibility="12.2.2" expanded="true" name="RF Shuffled CV">
+        <parameter key="number_of_folds" value="5" />
+        <parameter key="sampling_type" value="shuffled sampling" />
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="false" />
+        <process expanded="true">
+          <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.2" expanded="true" name="RF Shuffled CV Model">
+            <parameter key="number_of_trees" value="100" />
+            <parameter key="maximal_depth" value="12" />
+            <parameter key="apply_pruning" value="false" />
+            <parameter key="apply_prepruning" value="true" />
+            <parameter key="minimal_leaf_size" value="14" />
+            <parameter key="use_local_random_seed" value="true" />
+            <parameter key="local_random_seed" value="42" />
+          </operator>
+          <connect from_port="training set" to_op="RF Shuffled CV Model" to_port="training set" />
+          <connect from_op="RF Shuffled CV Model" from_port="model" to_port="model" />
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="RF Shuffled CV Apply" />
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="RF Shuffled CV AUC">
+            <parameter key="main_criterion" value="AUC" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="false" />
+            <parameter key="recall" value="false" />
+            <parameter key="accuracy" value="false" />
+          </operator>
+          <connect from_port="model" to_op="RF Shuffled CV Apply" to_port="model" />
+          <connect from_port="test set" to_op="RF Shuffled CV Apply" to_port="unlabelled data" />
+          <connect from_op="RF Shuffled CV Apply" from_port="labelled data" to_op="RF Shuffled CV AUC" to_port="labelled data" />
+          <connect from_op="RF Shuffled CV AUC" from_port="performance" to_port="performance 1" />
+        </process>
+      </operator>
+      <connect from_op="Copy Train" from_port="output 2" to_op="RF Shuffled CV" to_port="example set" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="RF Shuffled CV to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write RF Shuffled CV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_rf_cv_shuffled.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="RF Shuffled CV" from_port="performance 1" to_op="RF Shuffled CV to Data" to_port="performance vector" />
+      <connect from_op="RF Shuffled CV to Data" from_port="example set" to_op="Write RF Shuffled CV" to_port="input" />
+      <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.2" expanded="true" name="RF Final">
+        <parameter key="number_of_trees" value="100" />
+        <parameter key="maximal_depth" value="12" />
+        <parameter key="apply_pruning" value="false" />
+        <parameter key="apply_prepruning" value="true" />
+        <parameter key="minimal_leaf_size" value="14" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+      </operator>
+      <connect from_op="Copy Train" from_port="output 3" to_op="RF Final" to_port="training set" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Copy RF Model" />
+      <connect from_op="RF Final" from_port="model" to_op="Copy RF Model" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Apply RF Validation" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="AUC RF Validation">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="precision" value="false" />
+        <parameter key="recall" value="false" />
+        <parameter key="accuracy" value="false" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write RF Validation Scores">
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_rf_validation_scores.csv" />
+      </operator>
+      <connect from_op="Copy RF Model" from_port="output 1" to_op="Apply RF Validation" to_port="model" />
+      <connect from_op="Copy Validation" from_port="output 1" to_op="Apply RF Validation" to_port="unlabelled data" />
+      <connect from_op="Apply RF Validation" from_port="labelled data" to_op="AUC RF Validation" to_port="labelled data" />
+      <connect from_op="AUC RF Validation" from_port="example set" to_op="Write RF Validation Scores" to_port="input" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="AUC RF Validation to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write AUC RF Validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_rf_auc_validation.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="AUC RF Validation" from_port="performance" to_op="AUC RF Validation to Data" to_port="performance vector" />
+      <connect from_op="AUC RF Validation to Data" from_port="example set" to_op="Write AUC RF Validation" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Apply RF Test" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="AUC RF Test">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="precision" value="false" />
+        <parameter key="recall" value="false" />
+        <parameter key="accuracy" value="false" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write RF Test Scores">
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_rf_test_scores.csv" />
+      </operator>
+      <connect from_op="Copy RF Model" from_port="output 2" to_op="Apply RF Test" to_port="model" />
+      <connect from_op="Copy Test" from_port="output 1" to_op="Apply RF Test" to_port="unlabelled data" />
+      <connect from_op="Apply RF Test" from_port="labelled data" to_op="AUC RF Test" to_port="labelled data" />
+      <connect from_op="AUC RF Test" from_port="example set" to_op="Write RF Test Scores" to_port="input" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="AUC RF Test to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write AUC RF Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_rf_auc_test.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="AUC RF Test" from_port="performance" to_op="AUC RF Test to Data" to_port="performance vector" />
+      <connect from_op="AUC RF Test to Data" from_port="example set" to_op="Write AUC RF Test" to_port="input" />
+      <operator activated="true" class="concurrency:cross_validation" compatibility="12.2.2" expanded="true" name="GBT Blocked CV">
+        <parameter key="number_of_folds" value="5" />
+        <parameter key="sampling_type" value="linear sampling" />
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="false" />
+        <process expanded="true">
+          <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="GBT Blocked CV Model">
+            <parameter key="number_of_trees" value="100" />
+            <parameter key="maximal_depth" value="4" />
+            <parameter key="min_rows" value="40" />
+            <parameter key="learning_rate" value="0.05" />
+            <parameter key="early_stopping" value="false" />
+            <parameter key="reproducible" value="true" />
+            <parameter key="maximum_number_of_threads" value="4" />
+          </operator>
+          <connect from_port="training set" to_op="GBT Blocked CV Model" to_port="training set" />
+          <connect from_op="GBT Blocked CV Model" from_port="model" to_port="model" />
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="GBT Blocked CV Apply" />
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="GBT Blocked CV AUC">
+            <parameter key="main_criterion" value="AUC" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="false" />
+            <parameter key="recall" value="false" />
+            <parameter key="accuracy" value="false" />
+          </operator>
+          <connect from_port="model" to_op="GBT Blocked CV Apply" to_port="model" />
+          <connect from_port="test set" to_op="GBT Blocked CV Apply" to_port="unlabelled data" />
+          <connect from_op="GBT Blocked CV Apply" from_port="labelled data" to_op="GBT Blocked CV AUC" to_port="labelled data" />
+          <connect from_op="GBT Blocked CV AUC" from_port="performance" to_port="performance 1" />
+        </process>
+      </operator>
+      <connect from_op="Copy Train" from_port="output 4" to_op="GBT Blocked CV" to_port="example set" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="GBT Blocked CV to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GBT Blocked CV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_gbt_cv_blocked.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="GBT Blocked CV" from_port="performance 1" to_op="GBT Blocked CV to Data" to_port="performance vector" />
+      <connect from_op="GBT Blocked CV to Data" from_port="example set" to_op="Write GBT Blocked CV" to_port="input" />
+      <operator activated="true" class="concurrency:cross_validation" compatibility="12.2.2" expanded="true" name="GBT Shuffled CV">
+        <parameter key="number_of_folds" value="5" />
+        <parameter key="sampling_type" value="shuffled sampling" />
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="false" />
+        <process expanded="true">
+          <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="GBT Shuffled CV Model">
+            <parameter key="number_of_trees" value="100" />
+            <parameter key="maximal_depth" value="4" />
+            <parameter key="min_rows" value="40" />
+            <parameter key="learning_rate" value="0.05" />
+            <parameter key="early_stopping" value="false" />
+            <parameter key="reproducible" value="true" />
+            <parameter key="maximum_number_of_threads" value="4" />
+          </operator>
+          <connect from_port="training set" to_op="GBT Shuffled CV Model" to_port="training set" />
+          <connect from_op="GBT Shuffled CV Model" from_port="model" to_port="model" />
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="GBT Shuffled CV Apply" />
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="GBT Shuffled CV AUC">
+            <parameter key="main_criterion" value="AUC" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="false" />
+            <parameter key="recall" value="false" />
+            <parameter key="accuracy" value="false" />
+          </operator>
+          <connect from_port="model" to_op="GBT Shuffled CV Apply" to_port="model" />
+          <connect from_port="test set" to_op="GBT Shuffled CV Apply" to_port="unlabelled data" />
+          <connect from_op="GBT Shuffled CV Apply" from_port="labelled data" to_op="GBT Shuffled CV AUC" to_port="labelled data" />
+          <connect from_op="GBT Shuffled CV AUC" from_port="performance" to_port="performance 1" />
+        </process>
+      </operator>
+      <connect from_op="Copy Train" from_port="output 5" to_op="GBT Shuffled CV" to_port="example set" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="GBT Shuffled CV to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GBT Shuffled CV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_gbt_cv_shuffled.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="GBT Shuffled CV" from_port="performance 1" to_op="GBT Shuffled CV to Data" to_port="performance vector" />
+      <connect from_op="GBT Shuffled CV to Data" from_port="example set" to_op="Write GBT Shuffled CV" to_port="input" />
+      <operator activated="true" class="h2o:gradient_boosted_trees" compatibility="12.2.2" expanded="true" name="GBT Final">
+        <parameter key="number_of_trees" value="100" />
+        <parameter key="maximal_depth" value="4" />
+        <parameter key="min_rows" value="40" />
+        <parameter key="learning_rate" value="0.05" />
+        <parameter key="early_stopping" value="false" />
+        <parameter key="reproducible" value="true" />
+        <parameter key="maximum_number_of_threads" value="4" />
+      </operator>
+      <connect from_op="Copy Train" from_port="output 6" to_op="GBT Final" to_port="training set" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Copy GBT Model" />
+      <connect from_op="GBT Final" from_port="model" to_op="Copy GBT Model" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Apply GBT Validation" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="AUC GBT Validation">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="precision" value="false" />
+        <parameter key="recall" value="false" />
+        <parameter key="accuracy" value="false" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GBT Validation Scores">
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_gbt_validation_scores.csv" />
+      </operator>
+      <connect from_op="Copy GBT Model" from_port="output 1" to_op="Apply GBT Validation" to_port="model" />
+      <connect from_op="Copy Validation" from_port="output 2" to_op="Apply GBT Validation" to_port="unlabelled data" />
+      <connect from_op="Apply GBT Validation" from_port="labelled data" to_op="AUC GBT Validation" to_port="labelled data" />
+      <connect from_op="AUC GBT Validation" from_port="example set" to_op="Write GBT Validation Scores" to_port="input" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="AUC GBT Validation to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write AUC GBT Validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_gbt_auc_validation.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="AUC GBT Validation" from_port="performance" to_op="AUC GBT Validation to Data" to_port="performance vector" />
+      <connect from_op="AUC GBT Validation to Data" from_port="example set" to_op="Write AUC GBT Validation" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Apply GBT Test" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="AUC GBT Test">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="precision" value="false" />
+        <parameter key="recall" value="false" />
+        <parameter key="accuracy" value="false" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GBT Test Scores">
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_gbt_test_scores.csv" />
+      </operator>
+      <connect from_op="Copy GBT Model" from_port="output 2" to_op="Apply GBT Test" to_port="model" />
+      <connect from_op="Copy Test" from_port="output 2" to_op="Apply GBT Test" to_port="unlabelled data" />
+      <connect from_op="Apply GBT Test" from_port="labelled data" to_op="AUC GBT Test" to_port="labelled data" />
+      <connect from_op="AUC GBT Test" from_port="example set" to_op="Write GBT Test Scores" to_port="input" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="AUC GBT Test to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write AUC GBT Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_gbt_auc_test.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="AUC GBT Test" from_port="performance" to_op="AUC GBT Test to Data" to_port="performance vector" />
+      <connect from_op="AUC GBT Test to Data" from_port="example set" to_op="Write AUC GBT Test" to_port="input" />
+      <operator activated="true" class="concurrency:cross_validation" compatibility="12.2.2" expanded="true" name="GLM Blocked CV">
+        <parameter key="number_of_folds" value="5" />
+        <parameter key="sampling_type" value="linear sampling" />
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="false" />
+        <process expanded="true">
+          <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="GLM Blocked CV Model" />
+          <connect from_port="training set" to_op="GLM Blocked CV Model" to_port="training set" />
+          <connect from_op="GLM Blocked CV Model" from_port="model" to_port="model" />
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="GLM Blocked CV Apply" />
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="GLM Blocked CV AUC">
+            <parameter key="main_criterion" value="AUC" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="false" />
+            <parameter key="recall" value="false" />
+            <parameter key="accuracy" value="false" />
+          </operator>
+          <connect from_port="model" to_op="GLM Blocked CV Apply" to_port="model" />
+          <connect from_port="test set" to_op="GLM Blocked CV Apply" to_port="unlabelled data" />
+          <connect from_op="GLM Blocked CV Apply" from_port="labelled data" to_op="GLM Blocked CV AUC" to_port="labelled data" />
+          <connect from_op="GLM Blocked CV AUC" from_port="performance" to_port="performance 1" />
+        </process>
+      </operator>
+      <connect from_op="Copy Train" from_port="output 7" to_op="GLM Blocked CV" to_port="example set" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="GLM Blocked CV to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GLM Blocked CV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_glm_cv_blocked.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="GLM Blocked CV" from_port="performance 1" to_op="GLM Blocked CV to Data" to_port="performance vector" />
+      <connect from_op="GLM Blocked CV to Data" from_port="example set" to_op="Write GLM Blocked CV" to_port="input" />
+      <operator activated="true" class="concurrency:cross_validation" compatibility="12.2.2" expanded="true" name="GLM Shuffled CV">
+        <parameter key="number_of_folds" value="5" />
+        <parameter key="sampling_type" value="shuffled sampling" />
+        <parameter key="split_on_batch_attribute" value="false" />
+        <parameter key="leave_one_out" value="false" />
+        <parameter key="use_local_random_seed" value="true" />
+        <parameter key="local_random_seed" value="42" />
+        <parameter key="enable_parallel_execution" value="false" />
+        <process expanded="true">
+          <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="GLM Shuffled CV Model" />
+          <connect from_port="training set" to_op="GLM Shuffled CV Model" to_port="training set" />
+          <connect from_op="GLM Shuffled CV Model" from_port="model" to_port="model" />
+        </process>
+        <process expanded="true">
+          <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="GLM Shuffled CV Apply" />
+          <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="GLM Shuffled CV AUC">
+            <parameter key="main_criterion" value="AUC" />
+            <parameter key="AUC" value="true" />
+            <parameter key="precision" value="false" />
+            <parameter key="recall" value="false" />
+            <parameter key="accuracy" value="false" />
+          </operator>
+          <connect from_port="model" to_op="GLM Shuffled CV Apply" to_port="model" />
+          <connect from_port="test set" to_op="GLM Shuffled CV Apply" to_port="unlabelled data" />
+          <connect from_op="GLM Shuffled CV Apply" from_port="labelled data" to_op="GLM Shuffled CV AUC" to_port="labelled data" />
+          <connect from_op="GLM Shuffled CV AUC" from_port="performance" to_port="performance 1" />
+        </process>
+      </operator>
+      <connect from_op="Copy Train" from_port="output 8" to_op="GLM Shuffled CV" to_port="example set" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="GLM Shuffled CV to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GLM Shuffled CV">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_glm_cv_shuffled.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="GLM Shuffled CV" from_port="performance 1" to_op="GLM Shuffled CV to Data" to_port="performance vector" />
+      <connect from_op="GLM Shuffled CV to Data" from_port="example set" to_op="Write GLM Shuffled CV" to_port="input" />
+      <operator activated="true" class="h2o:logistic_regression" compatibility="12.2.2" expanded="true" name="GLM Final" />
+      <connect from_op="Copy Train" from_port="output 9" to_op="GLM Final" to_port="training set" />
+      <operator activated="true" class="multiply" compatibility="12.2.2" expanded="true" name="Copy GLM Model" />
+      <connect from_op="GLM Final" from_port="model" to_op="Copy GLM Model" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Apply GLM Validation" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="AUC GLM Validation">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="precision" value="false" />
+        <parameter key="recall" value="false" />
+        <parameter key="accuracy" value="false" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GLM Validation Scores">
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_glm_validation_scores.csv" />
+      </operator>
+      <connect from_op="Copy GLM Model" from_port="output 1" to_op="Apply GLM Validation" to_port="model" />
+      <connect from_op="Copy Validation" from_port="output 3" to_op="Apply GLM Validation" to_port="unlabelled data" />
+      <connect from_op="Apply GLM Validation" from_port="labelled data" to_op="AUC GLM Validation" to_port="labelled data" />
+      <connect from_op="AUC GLM Validation" from_port="example set" to_op="Write GLM Validation Scores" to_port="input" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="AUC GLM Validation to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write AUC GLM Validation">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_glm_auc_validation.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="AUC GLM Validation" from_port="performance" to_op="AUC GLM Validation to Data" to_port="performance vector" />
+      <connect from_op="AUC GLM Validation to Data" from_port="example set" to_op="Write AUC GLM Validation" to_port="input" />
+      <operator activated="true" class="apply_model" compatibility="12.2.2" expanded="true" name="Apply GLM Test" />
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.2" expanded="true" name="AUC GLM Test">
+        <parameter key="main_criterion" value="AUC" />
+        <parameter key="AUC" value="true" />
+        <parameter key="precision" value="false" />
+        <parameter key="recall" value="false" />
+        <parameter key="accuracy" value="false" />
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write GLM Test Scores">
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_glm_test_scores.csv" />
+      </operator>
+      <connect from_op="Copy GLM Model" from_port="output 2" to_op="Apply GLM Test" to_port="model" />
+      <connect from_op="Copy Test" from_port="output 3" to_op="Apply GLM Test" to_port="unlabelled data" />
+      <connect from_op="Apply GLM Test" from_port="labelled data" to_op="AUC GLM Test" to_port="labelled data" />
+      <connect from_op="AUC GLM Test" from_port="example set" to_op="Write GLM Test Scores" to_port="input" />
+      <operator activated="true" class="performance_to_data" compatibility="12.2.2" expanded="true" name="AUC GLM Test to Data" />
+      <operator activated="true" class="write_csv" compatibility="12.2.2" expanded="true" name="Write AUC GLM Test">
+        <parameter key="csv_file" value="D:\Projects\Internship\DataScience - Siemens\rapidminer\native_suite\rm_v6_glm_auc_test.csv" />
+        <parameter key="column_separator" value="," />
+        <parameter key="write_attribute_names" value="true" />
+      </operator>
+      <connect from_op="AUC GLM Test" from_port="performance" to_op="AUC GLM Test to Data" to_port="performance vector" />
+      <connect from_op="AUC GLM Test to Data" from_port="example set" to_op="Write AUC GLM Test" to_port="input" />
+    </process>
+  </operator>
+</process>

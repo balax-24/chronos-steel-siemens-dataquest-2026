@@ -1,0 +1,62 @@
+{
+  "model": "native RapidMiner suite",
+  "calibration": "20 peaks, May-Oct 2018",
+  "test": "20 peaks, Nov-Dec 2018",
+  "smallest_controllable_alpha": 0.0476,
+  "curve": [
+    {
+      "alpha": 0.1,
+      "lambda": 0.00238,
+      "calibration_miss_rate": 0.05,
+      "test_miss_rate": 0.1,
+      "within_target": true,
+      "test_alerts_per_day": 2.59,
+      "test_precision": 0.114
+    },
+    {
+      "alpha": 0.15,
+      "lambda": 0.00301,
+      "calibration_miss_rate": 0.1,
+      "test_miss_rate": 0.1,
+      "within_target": true,
+      "test_alerts_per_day": 2.3,
+      "test_precision": 0.129
+    },
+    {
+      "alpha": 0.2,
+      "lambda": 0.00512,
+      "calibration_miss_rate": 0.15,
+      "test_miss_rate": 0.15,
+      "within_target": true,
+      "test_alerts_per_day": 1.79,
+      "test_precision": 0.156
+    },
+    {
+      "alpha": 0.25,
+      "lambda": 0.00708,
+      "calibration_miss_rate": 0.2,
+      "test_miss_rate": 0.2,
+      "within_target": true,
+      "test_alerts_per_day": 1.54,
+      "test_precision": 0.17
+    },
+    {
+      "alpha": 0.3,
+      "lambda": 0.00873,
+      "calibration_miss_rate": 0.25,
+      "test_miss_rate": 0.2,
+      "within_target": true,
+      "test_alerts_per_day": 1.41,
+      "test_precision": 0.186
+    },
+    {
+      "alpha": 0.4,
+      "lambda": 0.01345,
+      "calibration_miss_rate": 0.35,
+      "test_miss_rate": 0.3,
+      "within_target": true,
+      "test_alerts_per_day": 1.02,
+      "test_precision": 0.21
+    }
+  ]
+}

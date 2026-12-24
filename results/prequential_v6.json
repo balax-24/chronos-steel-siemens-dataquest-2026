@@ -1,0 +1,690 @@
+{
+  "protocol": {
+    "alert_budget_per_day": 1.46,
+    "same_budget_for_all": true,
+    "days": 245,
+    "caveat": "Nov-Dec 2018 was inspected while v1-v5 were developed, so it is a development holdout, not an untouched test set."
+  },
+  "models": {
+    "physics": {
+      "caught": 33,
+      "events": 40,
+      "caught_may_oct": 19,
+      "caught_nov_dec": 14,
+      "alerts": 377,
+      "precision": 0.0875,
+      "false_alerts_per_day": 1.404,
+      "lead_30min_plus": 20,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 2,
+          "alerts": 76
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 8
+        },
+        "m07": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 52
+        },
+        "m08": {
+          "events": 3,
+          "caught": 3,
+          "alerts": 53
+        },
+        "m09": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 34
+        },
+        "m10": {
+          "events": 12,
+          "caught": 12,
+          "alerts": 85
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 14,
+          "alerts": 69
+        }
+      },
+      "pr_auc_by_fold_mean": 0.1278,
+      "vs_sudden_rise": {
+        "only_model": 14,
+        "only_baseline": 2,
+        "p_value": 0.0042,
+        "recall_gain_ci95": [
+          0.136,
+          0.459
+        ]
+      },
+      "log_loss": 0.02283
+    },
+    "hmm_gbdt": {
+      "caught": 30,
+      "events": 40,
+      "caught_may_oct": 17,
+      "caught_nov_dec": 13,
+      "alerts": 420,
+      "precision": 0.0714,
+      "false_alerts_per_day": 1.592,
+      "lead_30min_plus": 17,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 2,
+          "alerts": 80
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 11
+        },
+        "m07": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 44
+        },
+        "m08": {
+          "events": 3,
+          "caught": 3,
+          "alerts": 73
+        },
+        "m09": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 45
+        },
+        "m10": {
+          "events": 12,
+          "caught": 10,
+          "alerts": 74
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 13,
+          "alerts": 93
+        }
+      },
+      "pr_auc_by_fold_mean": 0.0988,
+      "vs_sudden_rise": {
+        "only_model": 16,
+        "only_baseline": 7,
+        "p_value": 0.093,
+        "recall_gain_ci95": [
+          0.0,
+          0.429
+        ]
+      },
+      "log_loss": 0.02386
+    },
+    "rapidminer": {
+      "caught": 33,
+      "events": 40,
+      "caught_may_oct": 17,
+      "caught_nov_dec": 16,
+      "alerts": 373,
+      "precision": 0.0885,
+      "false_alerts_per_day": 1.388,
+      "lead_30min_plus": 23,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 2,
+          "alerts": 69
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 8
+        },
+        "m07": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 36
+        },
+        "m08": {
+          "events": 3,
+          "caught": 2,
+          "alerts": 60
+        },
+        "m09": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 33
+        },
+        "m10": {
+          "events": 12,
+          "caught": 11,
+          "alerts": 79
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 16,
+          "alerts": 88
+        }
+      },
+      "pr_auc_by_fold_mean": 0.1085,
+      "vs_sudden_rise": {
+        "only_model": 14,
+        "only_baseline": 2,
+        "p_value": 0.0042,
+        "recall_gain_ci95": [
+          0.156,
+          0.447
+        ]
+      },
+      "log_loss": 0.02967
+    },
+    "tcn": {
+      "caught": 33,
+      "events": 40,
+      "caught_may_oct": 16,
+      "caught_nov_dec": 17,
+      "alerts": 409,
+      "precision": 0.0807,
+      "false_alerts_per_day": 1.535,
+      "lead_30min_plus": 20,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 1,
+          "alerts": 51
+        },
+        "m06": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 22
+        },
+        "m07": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 23
+        },
+        "m08": {
+          "events": 3,
+          "caught": 2,
+          "alerts": 59
+        },
+        "m09": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 35
+        },
+        "m10": {
+          "events": 12,
+          "caught": 11,
+          "alerts": 83
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 17,
+          "alerts": 136
+        }
+      },
+      "pr_auc_by_fold_mean": 0.0571,
+      "vs_sudden_rise": {
+        "only_model": 16,
+        "only_baseline": 4,
+        "p_value": 0.012,
+        "recall_gain_ci95": [
+          0.089,
+          0.486
+        ]
+      },
+      "log_loss": 0.02717
+    },
+    "patch": {
+      "caught": 29,
+      "events": 40,
+      "caught_may_oct": 15,
+      "caught_nov_dec": 14,
+      "alerts": 386,
+      "precision": 0.0751,
+      "false_alerts_per_day": 1.457,
+      "lead_30min_plus": 19,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 1,
+          "alerts": 63
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 10
+        },
+        "m07": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 33
+        },
+        "m08": {
+          "events": 3,
+          "caught": 3,
+          "alerts": 63
+        },
+        "m09": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 39
+        },
+        "m10": {
+          "events": 12,
+          "caught": 10,
+          "alerts": 76
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 14,
+          "alerts": 102
+        }
+      },
+      "pr_auc_by_fold_mean": 0.0654,
+      "vs_sudden_rise": {
+        "only_model": 14,
+        "only_baseline": 6,
+        "p_value": 0.12,
+        "recall_gain_ci95": [
+          -0.026,
+          0.424
+        ]
+      },
+      "log_loss": 0.02818
+    },
+    "ssm": {
+      "caught": 28,
+      "events": 40,
+      "caught_may_oct": 13,
+      "caught_nov_dec": 15,
+      "alerts": 418,
+      "precision": 0.067,
+      "false_alerts_per_day": 1.592,
+      "lead_30min_plus": 17,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 2,
+          "alerts": 66
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 7
+        },
+        "m07": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 29
+        },
+        "m08": {
+          "events": 3,
+          "caught": 2,
+          "alerts": 63
+        },
+        "m09": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 38
+        },
+        "m10": {
+          "events": 12,
+          "caught": 8,
+          "alerts": 66
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 15,
+          "alerts": 149
+        }
+      },
+      "pr_auc_by_fold_mean": 0.0705,
+      "vs_sudden_rise": {
+        "only_model": 13,
+        "only_baseline": 6,
+        "p_value": 0.17,
+        "recall_gain_ci95": [
+          -0.053,
+          0.39
+        ]
+      },
+      "log_loss": 0.02693
+    },
+    "online_mixture": {
+      "caught": 33,
+      "events": 40,
+      "caught_may_oct": 19,
+      "caught_nov_dec": 14,
+      "alerts": 412,
+      "precision": 0.0801,
+      "false_alerts_per_day": 1.547,
+      "lead_30min_plus": 22,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 2,
+          "alerts": 74
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 12
+        },
+        "m07": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 51
+        },
+        "m08": {
+          "events": 3,
+          "caught": 3,
+          "alerts": 62
+        },
+        "m09": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 35
+        },
+        "m10": {
+          "events": 12,
+          "caught": 12,
+          "alerts": 89
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 14,
+          "alerts": 89
+        }
+      },
+      "pr_auc_by_fold_mean": 0.0989,
+      "vs_sudden_rise": {
+        "only_model": 14,
+        "only_baseline": 2,
+        "p_value": 0.0042,
+        "recall_gain_ci95": [
+          0.136,
+          0.459
+        ]
+      },
+      "log_loss": 0.02362
+    },
+    "equal_average": {
+      "caught": 32,
+      "events": 40,
+      "caught_may_oct": 17,
+      "caught_nov_dec": 15,
+      "alerts": 398,
+      "precision": 0.0804,
+      "false_alerts_per_day": 1.494,
+      "lead_30min_plus": 20,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 2,
+          "alerts": 68
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 6
+        },
+        "m07": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 36
+        },
+        "m08": {
+          "events": 3,
+          "caught": 3,
+          "alerts": 64
+        },
+        "m09": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 39
+        },
+        "m10": {
+          "events": 12,
+          "caught": 10,
+          "alerts": 75
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 15,
+          "alerts": 110
+        }
+      },
+      "pr_auc_by_fold_mean": 0.095,
+      "vs_sudden_rise": {
+        "only_model": 17,
+        "only_baseline": 6,
+        "p_value": 0.035,
+        "recall_gain_ci95": [
+          0.056,
+          0.474
+        ]
+      },
+      "log_loss": 0.02467
+    },
+    "sudden_rise": {
+      "caught": 21,
+      "events": 40,
+      "caught_may_oct": 10,
+      "caught_nov_dec": 11,
+      "alerts": 354,
+      "precision": 0.0593,
+      "false_alerts_per_day": 1.359,
+      "lead_30min_plus": 15,
+      "per_fold": {
+        "m05": {
+          "events": 2,
+          "caught": 0,
+          "alerts": 37
+        },
+        "m06": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 44
+        },
+        "m07": {
+          "events": 1,
+          "caught": 1,
+          "alerts": 37
+        },
+        "m08": {
+          "events": 3,
+          "caught": 1,
+          "alerts": 45
+        },
+        "m09": {
+          "events": 1,
+          "caught": 0,
+          "alerts": 28
+        },
+        "m10": {
+          "events": 12,
+          "caught": 8,
+          "alerts": 78
+        },
+        "holdout": {
+          "events": 20,
+          "caught": 11,
+          "alerts": 85
+        }
+      },
+      "pr_auc_by_fold_mean": 0.0424
+    }
+  },
+  "mixture_weights_end_of_fold": {
+    "m05": {
+      "physics": 0.427,
+      "hmm_gbdt": 0.345,
+      "rapidminer": 0.072,
+      "tcn": 0.041,
+      "patch": 0.042,
+      "ssm": 0.073
+    },
+    "m06": {
+      "physics": 0.682,
+      "hmm_gbdt": 0.13,
+      "rapidminer": 0.055,
+      "tcn": 0.048,
+      "patch": 0.03,
+      "ssm": 0.055
+    },
+    "m07": {
+      "physics": 0.399,
+      "hmm_gbdt": 0.142,
+      "rapidminer": 0.083,
+      "tcn": 0.116,
+      "patch": 0.127,
+      "ssm": 0.133
+    },
+    "m08": {
+      "physics": 0.459,
+      "hmm_gbdt": 0.302,
+      "rapidminer": 0.093,
+      "tcn": 0.043,
+      "patch": 0.051,
+      "ssm": 0.053
+    },
+    "m09": {
+      "physics": 0.647,
+      "hmm_gbdt": 0.129,
+      "rapidminer": 0.05,
+      "tcn": 0.065,
+      "patch": 0.049,
+      "ssm": 0.06
+    },
+    "m10": {
+      "physics": 0.92,
+      "hmm_gbdt": 0.005,
+      "rapidminer": 0.002,
+      "tcn": 0.002,
+      "patch": 0.002,
+      "ssm": 0.068
+    },
+    "holdout": {
+      "physics": 0.319,
+      "hmm_gbdt": 0.16,
+      "rapidminer": 0.424,
+      "tcn": 0.015,
+      "patch": 0.009,
+      "ssm": 0.072
+    }
+  },
+  "model_confidence_set": {
+    "level": 0.1,
+    "p_values": {
+      "patch": 0.0127,
+      "rapidminer": 0.0127,
+      "tcn": 0.0127,
+      "ssm": 0.0317,
+      "equal_average": 0.0317,
+      "hmm_gbdt": 0.147,
+      "online_mixture": 0.147,
+      "physics": 1.0
+    },
+    "in_set": [
+      "physics",
+      "hmm_gbdt",
+      "online_mixture"
+    ]
+  },
+  "recall_by_budget": {
+    "rapidminer": {
+      "0.5": 18,
+      "0.75": 25,
+      "1.0": 25,
+      "1.46": 33,
+      "2.0": 35,
+      "3.0": 38
+    },
+    "physics": {
+      "0.5": 17,
+      "0.75": 22,
+      "1.0": 27,
+      "1.46": 33,
+      "2.0": 36,
+      "3.0": 39
+    },
+    "online_mixture": {
+      "0.5": 17,
+      "0.75": 26,
+      "1.0": 27,
+      "1.46": 33,
+      "2.0": 36,
+      "3.0": 39
+    },
+    "sudden_rise": {
+      "0.5": 15,
+      "0.75": 20,
+      "1.0": 20,
+      "1.46": 21,
+      "2.0": 21,
+      "3.0": 22
+    }
+  },
+  "peak_definition_robustness": {
+    "P90": {
+      "events": 176,
+      "physics_caught": 123,
+      "physics_alerts": 374,
+      "sudden_rise_caught": 79,
+      "sudden_rise_alerts": 372,
+      "only_model": 62,
+      "only_baseline": 18,
+      "p_value": 8.1e-07,
+      "recall_gain_ci95": [
+        0.154,
+        0.339
+      ]
+    },
+    "P92.5": {
+      "events": 100,
+      "physics_caught": 70,
+      "physics_alerts": 356,
+      "sudden_rise_caught": 41,
+      "sudden_rise_alerts": 343,
+      "only_model": 39,
+      "only_baseline": 10,
+      "p_value": 3.8e-05,
+      "recall_gain_ci95": [
+        0.172,
+        0.404
+      ]
+    },
+    "P95": {
+      "events": 40,
+      "physics_caught": 33,
+      "physics_alerts": 377,
+      "sudden_rise_caught": 21,
+      "sudden_rise_alerts": 354,
+      "only_model": 14,
+      "only_baseline": 2,
+      "p_value": 0.0042,
+      "recall_gain_ci95": [
+        0.136,
+        0.459
+      ]
+    },
+    "P97.5": {
+      "events": 9,
+      "physics_caught": 9,
+      "physics_alerts": 375,
+      "sudden_rise_caught": 4,
+      "sudden_rise_alerts": 341,
+      "only_model": 5,
+      "only_baseline": 0,
+      "p_value": 0.062,
+      "recall_gain_ci95": [
+        0.25,
+        0.818
+      ]
+    }
+  }
+}

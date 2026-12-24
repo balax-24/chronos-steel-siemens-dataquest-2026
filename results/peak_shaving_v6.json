@@ -1,0 +1,715 @@
+{
+  "months": {
+    "2018-05": {
+      "uncontrolled": 560.2,
+      "perfect_foresight": 430.2,
+      "no_alarm": {
+        "peak": 510.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0084,
+        "battery_kwh": 139.62,
+        "energy_change": 48.3357
+      },
+      "sudden_rise": {
+        "peak": 510.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0565,
+        "battery_kwh": 115.56,
+        "energy_change": 46.289
+      },
+      "physics": {
+        "peak": 471.3,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1075,
+        "battery_kwh": 64.07,
+        "energy_change": 41.9087
+      },
+      "hmm_gbdt": {
+        "peak": 467.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1129,
+        "battery_kwh": 52.24,
+        "energy_change": 40.9024
+      },
+      "rapidminer": {
+        "peak": 489.6,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1008,
+        "battery_kwh": 129.53,
+        "energy_change": 47.4774
+      },
+      "tcn": {
+        "peak": 471.3,
+        "owed_at_end": 0.0,
+        "standby_share": 0.078,
+        "battery_kwh": 138.96,
+        "energy_change": 48.2796
+      },
+      "patch": {
+        "peak": 468.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0921,
+        "battery_kwh": 105.89,
+        "energy_change": 45.4663
+      },
+      "ssm": {
+        "peak": 471.3,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0941,
+        "battery_kwh": 70.64,
+        "energy_change": 42.4676
+      },
+      "perfect_peak_alarm": {
+        "peak": 510.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0111,
+        "battery_kwh": 139.62,
+        "energy_change": 48.3357
+      },
+      "perfect_notice": {
+        "peak": 430.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0655,
+        "battery_kwh": 82.38,
+        "energy_change": 43.4664
+      }
+    },
+    "2018-06": {
+      "uncontrolled": 535.4,
+      "perfect_foresight": 405.4,
+      "no_alarm": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0073,
+        "battery_kwh": 160.87,
+        "energy_change": 50.1435
+      },
+      "sudden_rise": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0667,
+        "battery_kwh": 106.24,
+        "energy_change": 45.4961
+      },
+      "physics": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0184,
+        "battery_kwh": 160.87,
+        "energy_change": 50.1435
+      },
+      "hmm_gbdt": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0226,
+        "battery_kwh": 151.93,
+        "energy_change": 49.3829
+      },
+      "rapidminer": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0181,
+        "battery_kwh": 151.93,
+        "energy_change": 49.3829
+      },
+      "tcn": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0358,
+        "battery_kwh": 99.23,
+        "energy_change": 44.8998
+      },
+      "patch": {
+        "peak": 459.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0219,
+        "battery_kwh": 162.46,
+        "energy_change": 50.2787
+      },
+      "ssm": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.017,
+        "battery_kwh": 160.87,
+        "energy_change": 50.1435
+      },
+      "perfect_peak_alarm": {
+        "peak": 485.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0087,
+        "battery_kwh": 160.87,
+        "energy_change": 50.1435
+      },
+      "perfect_notice": {
+        "peak": 430.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0312,
+        "battery_kwh": 6.31,
+        "energy_change": 36.9951
+      }
+    },
+    "2018-07": {
+      "uncontrolled": 486.7,
+      "perfect_foresight": 356.7,
+      "no_alarm": {
+        "peak": 425.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0168,
+        "battery_kwh": 231.91,
+        "energy_change": 56.1868
+      },
+      "sudden_rise": {
+        "peak": 425.6,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0635,
+        "battery_kwh": 185.76,
+        "energy_change": 52.2608
+      },
+      "physics": {
+        "peak": 419.3,
+        "owed_at_end": 0.0,
+        "standby_share": 0.081,
+        "battery_kwh": 124.49,
+        "energy_change": 47.0486
+      },
+      "hmm_gbdt": {
+        "peak": 425.6,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0726,
+        "battery_kwh": 178.25,
+        "energy_change": 51.622
+      },
+      "rapidminer": {
+        "peak": 425.6,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0628,
+        "battery_kwh": 209.12,
+        "energy_change": 54.2481
+      },
+      "tcn": {
+        "peak": 425.6,
+        "owed_at_end": 0.0,
+        "standby_share": 0.046,
+        "battery_kwh": 187.08,
+        "energy_change": 52.3731
+      },
+      "patch": {
+        "peak": 425.6,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0595,
+        "battery_kwh": 186.98,
+        "energy_change": 52.3646
+      },
+      "ssm": {
+        "peak": 425.6,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0538,
+        "battery_kwh": 176.8,
+        "energy_change": 51.4986
+      },
+      "perfect_peak_alarm": {
+        "peak": 425.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0181,
+        "battery_kwh": 226.07,
+        "energy_change": 55.69
+      },
+      "perfect_notice": {
+        "peak": 405.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0481,
+        "battery_kwh": 0.33,
+        "energy_change": 36.4864
+      }
+    },
+    "2018-08": {
+      "uncontrolled": 534.8,
+      "perfect_foresight": 404.8,
+      "no_alarm": {
+        "peak": 484.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0091,
+        "battery_kwh": 170.92,
+        "energy_change": 50.9984
+      },
+      "sudden_rise": {
+        "peak": 474.0,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0685,
+        "battery_kwh": 147.27,
+        "energy_change": 48.9865
+      },
+      "physics": {
+        "peak": 427.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0823,
+        "battery_kwh": 156.93,
+        "energy_change": 49.8083
+      },
+      "hmm_gbdt": {
+        "peak": 427.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1095,
+        "battery_kwh": 132.59,
+        "energy_change": 47.7377
+      },
+      "rapidminer": {
+        "peak": 427.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0951,
+        "battery_kwh": 177.17,
+        "energy_change": 51.5301
+      },
+      "tcn": {
+        "peak": 482.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0843,
+        "battery_kwh": 85.61,
+        "energy_change": 43.7411
+      },
+      "patch": {
+        "peak": 429.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0991,
+        "battery_kwh": 167.92,
+        "energy_change": 50.7432
+      },
+      "ssm": {
+        "peak": 427.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0981,
+        "battery_kwh": 143.62,
+        "energy_change": 48.676
+      },
+      "perfect_peak_alarm": {
+        "peak": 484.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0131,
+        "battery_kwh": 170.92,
+        "energy_change": 50.9984
+      },
+      "perfect_notice": {
+        "peak": 404.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0877,
+        "battery_kwh": 108.96,
+        "energy_change": 45.7275
+      }
+    },
+    "2018-09": {
+      "uncontrolled": 510.5,
+      "perfect_foresight": 380.5,
+      "no_alarm": {
+        "peak": 455.0,
+        "owed_at_end": 0.0,
+        "standby_share": 0.017,
+        "battery_kwh": 268.1,
+        "energy_change": 59.2655
+      },
+      "sudden_rise": {
+        "peak": 451.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0514,
+        "battery_kwh": 177.68,
+        "energy_change": 51.5735
+      },
+      "physics": {
+        "peak": 438.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0587,
+        "battery_kwh": 108.58,
+        "energy_change": 45.6952
+      },
+      "hmm_gbdt": {
+        "peak": 435.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0747,
+        "battery_kwh": 104.81,
+        "energy_change": 45.3745
+      },
+      "rapidminer": {
+        "peak": 451.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0576,
+        "battery_kwh": 152.13,
+        "energy_change": 49.3999
+      },
+      "tcn": {
+        "peak": 441.5,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0608,
+        "battery_kwh": 129.03,
+        "energy_change": 47.4348
+      },
+      "patch": {
+        "peak": 455.0,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0646,
+        "battery_kwh": 82.3,
+        "energy_change": 43.4595
+      },
+      "ssm": {
+        "peak": 440.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0632,
+        "battery_kwh": 122.86,
+        "energy_change": 46.91
+      },
+      "perfect_peak_alarm": {
+        "peak": 455.0,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0181,
+        "battery_kwh": 260.71,
+        "energy_change": 58.6368
+      },
+      "perfect_notice": {
+        "peak": 404.8,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0483,
+        "battery_kwh": 33.3,
+        "energy_change": 39.2911
+      }
+    },
+    "2018-10": {
+      "uncontrolled": 557.7,
+      "perfect_foresight": 427.7,
+      "no_alarm": {
+        "peak": 507.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0067,
+        "battery_kwh": 126.15,
+        "energy_change": 47.1898
+      },
+      "sudden_rise": {
+        "peak": 488.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1129,
+        "battery_kwh": 117.48,
+        "energy_change": 46.4523
+      },
+      "physics": {
+        "peak": 502.1,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1186,
+        "battery_kwh": 48.51,
+        "energy_change": 40.5851
+      },
+      "hmm_gbdt": {
+        "peak": 507.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1139,
+        "battery_kwh": 190.98,
+        "energy_change": 52.7049
+      },
+      "rapidminer": {
+        "peak": 507.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1196,
+        "battery_kwh": 194.4,
+        "energy_change": 52.9958
+      },
+      "tcn": {
+        "peak": 507.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1257,
+        "battery_kwh": 178.36,
+        "energy_change": 51.6313
+      },
+      "patch": {
+        "peak": 502.1,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1116,
+        "battery_kwh": 107.63,
+        "energy_change": 45.6144
+      },
+      "ssm": {
+        "peak": 469.4,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0971,
+        "battery_kwh": 122.28,
+        "energy_change": 46.8606
+      },
+      "perfect_peak_alarm": {
+        "peak": 507.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0228,
+        "battery_kwh": 126.15,
+        "energy_change": 47.1898
+      },
+      "perfect_notice": {
+        "peak": 427.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.083,
+        "battery_kwh": 123.77,
+        "energy_change": 46.9874
+      }
+    },
+    "2018-11": {
+      "uncontrolled": 628.7,
+      "perfect_foresight": 498.7,
+      "no_alarm": {
+        "peak": 578.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0153,
+        "battery_kwh": 195.21,
+        "energy_change": 53.0647
+      },
+      "sudden_rise": {
+        "peak": 578.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0889,
+        "battery_kwh": 183.31,
+        "energy_change": 52.0524
+      },
+      "physics": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0868,
+        "battery_kwh": 125.52,
+        "energy_change": 47.1363
+      },
+      "hmm_gbdt": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1045,
+        "battery_kwh": 141.74,
+        "energy_change": 48.5161
+      },
+      "rapidminer": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1059,
+        "battery_kwh": 178.42,
+        "energy_change": 51.6364
+      },
+      "tcn": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.124,
+        "battery_kwh": 205.85,
+        "energy_change": 53.9699
+      },
+      "patch": {
+        "peak": 578.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0951,
+        "battery_kwh": 178.57,
+        "energy_change": 51.6492
+      },
+      "ssm": {
+        "peak": 578.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.1198,
+        "battery_kwh": 133.67,
+        "energy_change": 47.8296
+      },
+      "perfect_peak_alarm": {
+        "peak": 578.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0337,
+        "battery_kwh": 166.63,
+        "energy_change": 50.6335
+      },
+      "perfect_notice": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.051,
+        "battery_kwh": 50.86,
+        "energy_change": 40.785
+      }
+    },
+    "2018-12": {
+      "uncontrolled": 596.7,
+      "perfect_foresight": 466.7,
+      "no_alarm": {
+        "peak": 546.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.003,
+        "battery_kwh": 66.3,
+        "energy_change": 42.0984
+      },
+      "sudden_rise": {
+        "peak": 530.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.046,
+        "battery_kwh": 49.66,
+        "energy_change": 40.6829
+      },
+      "physics": {
+        "peak": 530.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0259,
+        "battery_kwh": 29.54,
+        "energy_change": 38.9713
+      },
+      "hmm_gbdt": {
+        "peak": 530.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0417,
+        "battery_kwh": 20.66,
+        "energy_change": 38.2159
+      },
+      "rapidminer": {
+        "peak": 513.2,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0349,
+        "battery_kwh": 13.38,
+        "energy_change": 37.5966
+      },
+      "tcn": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.081,
+        "battery_kwh": 8.7,
+        "energy_change": 37.1984
+      },
+      "patch": {
+        "peak": 530.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0618,
+        "battery_kwh": 20.66,
+        "energy_change": 38.2159
+      },
+      "ssm": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0968,
+        "battery_kwh": 8.7,
+        "energy_change": 37.1984
+      },
+      "perfect_peak_alarm": {
+        "peak": 530.9,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0114,
+        "battery_kwh": 49.76,
+        "energy_change": 40.6914
+      },
+      "perfect_notice": {
+        "peak": 498.7,
+        "owed_at_end": 0.0,
+        "standby_share": 0.0084,
+        "battery_kwh": 5.04,
+        "energy_change": 36.8871
+      }
+    }
+  },
+  "summary": {
+    "no_alarm": {
+      "mean_monthly_peak_kw": 499.3,
+      "mean_cut_kw": 52.0,
+      "share_of_possible_cut": 0.4,
+      "standby_share": 0.0105,
+      "energy_change_kwh": 407.3
+    },
+    "sudden_rise": {
+      "mean_monthly_peak_kw": 493.1,
+      "mean_cut_kw": 58.2,
+      "share_of_possible_cut": 0.448,
+      "standby_share": 0.0693,
+      "energy_change_kwh": 383.8
+    },
+    "physics": {
+      "mean_monthly_peak_kw": 471.7,
+      "mean_cut_kw": 79.7,
+      "share_of_possible_cut": 0.613,
+      "standby_share": 0.0724,
+      "energy_change_kwh": 361.3
+    },
+    "hmm_gbdt": {
+      "mean_monthly_peak_kw": 472.4,
+      "mean_cut_kw": 78.9,
+      "share_of_possible_cut": 0.607,
+      "standby_share": 0.0815,
+      "energy_change_kwh": 374.5
+    },
+    "rapidminer": {
+      "mean_monthly_peak_kw": 474.9,
+      "mean_cut_kw": 76.4,
+      "share_of_possible_cut": 0.588,
+      "standby_share": 0.0743,
+      "energy_change_kwh": 394.3
+    },
+    "tcn": {
+      "mean_monthly_peak_kw": 476.4,
+      "mean_cut_kw": 75.0,
+      "share_of_possible_cut": 0.577,
+      "standby_share": 0.0794,
+      "energy_change_kwh": 379.5
+    },
+    "patch": {
+      "mean_monthly_peak_kw": 481.3,
+      "mean_cut_kw": 70.1,
+      "share_of_possible_cut": 0.539,
+      "standby_share": 0.0757,
+      "energy_change_kwh": 377.8
+    },
+    "ssm": {
+      "mean_monthly_peak_kw": 474.6,
+      "mean_cut_kw": 76.8,
+      "share_of_possible_cut": 0.59,
+      "standby_share": 0.08,
+      "energy_change_kwh": 371.6
+    },
+    "perfect_peak_alarm": {
+      "mean_monthly_peak_kw": 497.3,
+      "mean_cut_kw": 54.0,
+      "share_of_possible_cut": 0.415,
+      "standby_share": 0.0171,
+      "energy_change_kwh": 402.3
+    },
+    "perfect_notice": {
+      "mean_monthly_peak_kw": 437.6,
+      "mean_cut_kw": 113.8,
+      "share_of_possible_cut": 0.875,
+      "standby_share": 0.0529,
+      "energy_change_kwh": 326.6
+    }
+  },
+  "day_shift_test": {
+    "sudden_rise": {
+      "cut_kw": 58.2,
+      "shifted_mean_kw": 55.0,
+      "shifted_95th_kw": 63.2,
+      "p_value": 0.1072
+    },
+    "physics": {
+      "cut_kw": 79.7,
+      "shifted_mean_kw": 56.4,
+      "shifted_95th_kw": 64.0,
+      "p_value": 0.0025
+    },
+    "hmm_gbdt": {
+      "cut_kw": 78.9,
+      "shifted_mean_kw": 56.9,
+      "shifted_95th_kw": 64.1,
+      "p_value": 0.0025
+    },
+    "rapidminer": {
+      "cut_kw": 76.4,
+      "shifted_mean_kw": 57.6,
+      "shifted_95th_kw": 64.1,
+      "p_value": 0.0025
+    },
+    "tcn": {
+      "cut_kw": 74.9,
+      "shifted_mean_kw": 57.2,
+      "shifted_95th_kw": 64.5,
+      "p_value": 0.0025
+    },
+    "patch": {
+      "cut_kw": 70.0,
+      "shifted_mean_kw": 57.6,
+      "shifted_95th_kw": 65.3,
+      "p_value": 0.005
+    },
+    "ssm": {
+      "cut_kw": 76.8,
+      "shifted_mean_kw": 58.8,
+      "shifted_95th_kw": 65.7,
+      "p_value": 0.0025
+    }
+  },
+  "mean_uncontrolled_kw": 551.3,
+  "mean_perfect_foresight_kw": 421.3,
+  "assumptions": "Asset sizes and the 15-minute notice for deferrable load are assumptions, not site data."
+}
