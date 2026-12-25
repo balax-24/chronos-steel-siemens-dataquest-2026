@@ -2,7 +2,7 @@
 
 An early-warning system for sustained electricity demand peaks, built with Siemens RapidMiner AI Studio and Python on one year of 15-minute data from a steel plant in Gwangyang, South Korea. Entry for the Data Science Contest, IEDC Summit 2026, by Balaharish Saravanan, Sri Sai Ram Institute of Technology.
 
-**Start here:** [slides](CHRONOS_STEEL_v6_IEDC_Summit_2026.pptx) · [interactive replay](results/command_center.html) (download it, then open it in any browser; works offline) · [what we corrected and why](AUDIT_V6.md)
+**Start here:** [demo video (11 min)](https://youtu.be/2obOvbgdXK4) · [slides](CHRONOS_STEEL_v6_IEDC_Summit_2026.pptx) · [interactive replay](results/command_center.html) (download it, then open it in any browser; works offline) · [what we corrected and why](AUDIT_V6.md)
 
 ![Demand on 22 November 2018. The warning comes at 08:00 with the plant almost idle, and the sustained peak starts at 08:45](results/figures_v6/example_day.png)
 
