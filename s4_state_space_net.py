@@ -1,13 +1,7 @@
-"""FurnaceStateSpaceNet v5 (CUDA — 5th Distinct AI Paradigm!):
-Mamba / S4-Inspired Gated Selective Diagonal State-Space Model (SSM) with:
-  1. Input-dependent selective step size Delta_t, input projection B_t, output gate C_t
-  2. Continuous exponential refractory-thermal state decay exp(-Delta_t * exp(A_log))
-  3. Dual-branch gating (SiLU residual SSM + causal depthwise conv1d local furnace ramp filter)
-  4. Competing-risks discrete survival hazard + Focal & Pairwise PR-AUC ranking loss
-  5. Monotonic non-crossing 16-step active quantile cone (q10..q95) + reactive power head
+"""State-space network inspired by S4 and Mamba, trained on a GPU.
 
-Genuinely distinct inductive bias from BOTH dilated TCN (ChronosSteelNet v2) and
-patch attention (PatchFurnaceTransformer v4): continuous recurrent state propagation!
+Input-dependent selective state updates run beside a causal convolution branch. The heads predict onset time and 16 active
+power quantiles that cannot cross, plus reactive power. Writes `results/ssm_v5_predictions.npz`.
 """
 
 import json

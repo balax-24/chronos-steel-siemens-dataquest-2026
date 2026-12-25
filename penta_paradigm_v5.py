@@ -1,15 +1,7 @@
-"""CHRONOS-STEEL v5: Penta-Paradigm Nested-OOF Meta-Architecture!
+"""Combination of five model families (v5), superseded by the online mixture in `prequential_v6.py`.
 
-Unites ALL 5 genuinely distinct AI paradigms on our upgraded 80-FEATURE causal matrix
-(72 physics features + 5 forward-filtered HMM metallurgical states + entropy + shoulder-dip + Sat arming):
-  Paradigm 1: 80-Feat Physics + Dual-Horizon Bayes + Tuned XGBoost 3.5 + LightGBM 4.7 + ExtraTrees
-  Paradigm 2: Executed Native Siemens RapidMiner AI Studio 2609.0.2 Suite (10 executed .rmp workflows!)
-  Paradigm 3: ChronosSteelNet v2 (CUDA Dilated Causal TCN + rFFT Spectral + 4-Head Self-Attention)
-  Paradigm 4: PatchFurnaceTransformer v4 (CUDA Multi-Res PatchTST + RoPE + AC-Phasor FiLM + Focal/Rank)
-  Paradigm 5: FurnaceStateSpaceNet v5 (CUDA Selective Diagonal SSM / Mamba-inspired)
-
-Meta-Fusion: Strictly Validation-Only Simplex Optimization (SLSQP over non-negative weights summing to 1,
-mild Dirichlet/L2 regularization toward uniform diversity) — ZERO hand-picking & ZERO holdout snooping!
+`v6_fold_scores.py` still uses `fit_hmm_boosters` and `align_by_timestamp`. The fixed fusion weights in `main` were fitted on
+September and October labels, so its May to October results are not out of sample; see `AUDIT_V6.md`.
 """
 
 import json

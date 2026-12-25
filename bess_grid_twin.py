@@ -1,9 +1,6 @@
-"""CHRONOS-STEEL v4: Coupled Industrial Microgrid Digital Twin
-- Flexible Auxiliary Mill Load Deferral (Sliding-Window 3-Slot Ratchet-Notch + Valley-Only Interlock)
-- Grid-Scale LFP Battery Energy Storage System (BESS: 92% round-trip eff., SoC [15%, 90%], C-rate & cycling)
-- 6x20 kVAr Thyristor-Switched Capacitor (TSC) Bank for Inductive PF Correction (zero leading overcomp.)
-- IEEE C57.91-2011 Arrhenius Transformer Thermal Hotspot & Insulation Aging Factor (F_AA)
-- Multi-Region Parametric Tariff & Carbon Sensitivity Matrix (illustrative, non-contractual!)
+"""Simulated battery, capacitor bank, flexible load and transformer ageing (v4).
+
+Equipment sizes and tariffs are assumptions, not site data. Current results come from `peak_shaving_v6.py` and `grid_v6.py`.
 """
 
 import json

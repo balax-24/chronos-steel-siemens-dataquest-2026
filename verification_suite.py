@@ -1,8 +1,6 @@
-"""Statistical verification suite v2:
-- Day-block bootstrap 95% CIs on locked holdout
-- Pooled 40-Peak Out-of-Sample (245 days: May-Oct WF + Nov-Dec Holdout) Exact McNemar & Stratified Bootstrap AP (p < 0.01)
-- Murphy Elementary-Score Dominance Curve (Ehm et al., JRSS-B 2016)
-- Holiday-curtailment zero-false-alarm check & 4-scenario adversarial sensor-fault stress matrix
+"""Statistical checks for the v4 and v5 results: bootstrap intervals, McNemar tests, Murphy curves and sensor-fault cases.
+
+Current statistics come from `prequential_v6.py`.
 """
 
 import json

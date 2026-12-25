@@ -1,14 +1,10 @@
-"""PatchFurnaceTransformer v4 (CUDA):
-Multi-Resolution Patch-Tokenized Transformer (PatchTST-inspired: fine 4-slot / 1h patches +
-coarse 16-slot / 4h trend patches) with:
-  1. Rotary Positional Embeddings (RoPE) for shift-invariant furnace cycle attention
-  2. AC-Phasor Regime FiLM Conditioning (modulates attention by current kVA / PF / CO2 / overtime state)
-  3. Dual-Paradigm Focal + Pairwise PR-AUC Ranking Surrogate Loss
-  4. Competing-Risks Discrete-Time Survival Hazard + Hard-Negative Transient Spike Discriminator
-  5. Monotonic Non-Crossing 16-Step Active Quantile Fan (q10..q95) + Reactive Power Co-Forecast
+"""Patch transformer in the style of PatchTST, trained on a GPU.
 
-Strictly causal: every sequence window at index `i` uses ONLY readings at `<= i`,
-and channel normalization statistics are fit strictly on `< train_stop`.
+Load history is cut into 1-hour and 4-hour patches with rotary position embeddings, conditioned on the electrical state. The
+heads predict onset time and active power quantiles that cannot cross, plus reactive power.
+
+Each window at index `i` uses only readings up to `i`, and scaling is fitted before `train_stop`.
+Writes `results/patch_transformer_predictions.npz`.
 """
 
 import json

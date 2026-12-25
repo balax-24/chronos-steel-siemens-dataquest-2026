@@ -1,7 +1,8 @@
-"""ChronosSteelNet v2: Multi-Scale Dilated Causal TCN + rFFT Spectral Furnace-Cycle Block
-+ 4-Head Masked Self-Attention with Multi-Day Aligned Historical Context (t-24h, t-48h, t-7d),
-Non-Crossing 16-Horizon Active Quantile Tube, Reactive Co-Forecasting, Discrete-Time Survival
-Hazard, and Hard-Negative Transient-Spike Discriminator."""
+"""Dilated causal convolution network (TCN) with a spectral block and self-attention, trained on a GPU.
+
+It also sees the same hours one day, two days and one week earlier. The heads predict onset time and active power quantiles
+that cannot cross, plus reactive power. Writes `results/tcn_predictions.npz`.
+"""
 
 import csv
 import json

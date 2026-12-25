@@ -1,5 +1,7 @@
-"""Closed-Loop Sliding-Window 3-Slot Ratchet-Notch Conformal Tube-MPC, 120 kVAr Switched
-Capacitor-Bank PF Correction, and Scope-2 Carbon Co-Optimization Digital Twin."""
+"""Load deferral as a mixed-integer program, and capacitor switching (v2), kept because later simulation modules build on it.
+
+Current controller results come from `peak_shaving_v6.py`.
+"""
 
 import json
 from datetime import datetime

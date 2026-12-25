@@ -1,14 +1,6 @@
-"""CHRONOS-STEEL v4: Quad-Paradigm Meta-Architecture!
-Combines ALL 4 genuinely distinct AI paradigms under strict zero-leakage chronological evaluation:
-  Paradigm 1: Physics-Informed Tabular & Bayes-Contrastive Zoo
-              (HGBT + XGBoost 3.5 + LightGBM 4.7 + ExtraTrees + RandomForest + LogisticRegression)
-  Paradigm 2: Native Executed Siemens RapidMiner AI Studio 2609.0.2 Suite
-              (Stages 00..04 + 24-branch Walk-Forward RMPs)
-  Paradigm 3: ChronosSteelNet v2 (CUDA Dilated Causal TCN + rFFT Spectral + 4-Head Attention)
-  Paradigm 4: PatchFurnaceTransformer v4 (CUDA Multi-Res PatchTST + RoPE + AC-Phasor FiLM + Focal/Rank Loss)
+"""Combination of four model families (v4), superseded by the online mixture in `prequential_v6.py`.
 
-Also executes a 5-Step Architecture Ablation Ladder, 40-Peak Exact McNemar, 245-Day Bootstrap PR-AUC,
-and Calibrated Murphy Elementary-Score Dominance.
+`v6_fold_scores.py` still uses the functions that load the patch transformer and RapidMiner scores.
 """
 
 import json

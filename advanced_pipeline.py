@@ -1,5 +1,7 @@
-"""CHRONOS-STEEL v2: 68-Feature Multi-Paradigm Physics, Dual-Horizon (30-60m Early + 15m Tap-Dip),
-Bayes-Contrastive, Native Siemens RapidMiner AI Studio, and ChronosSteelNet v2 Consensus Pipeline."""
+"""Tree-ensemble models on the 72 physics features, plus loaders for the RapidMiner and TCN scores.
+
+`v6_fold_scores.py` uses the model fitting, scoring and loading functions. The v2 fusion rules in `main` are superseded.
+"""
 
 import csv
 import json

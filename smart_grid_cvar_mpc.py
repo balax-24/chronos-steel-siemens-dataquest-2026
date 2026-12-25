@@ -1,14 +1,7 @@
-"""CHRONOS-STEEL v5: IEEE 1547-2018 4-Quadrant Smart-Inverter + 2-Stage Stochastic Scenario-Tree
-CVaR-MPC Digital Twin (Rockafellar-Uryasev Linear Reformulation) + Rainflow LFP Battery Aging!
+"""Battery and inverter scheduling with a risk-averse (CVaR) model predictive controller (v5).
 
-Directly solves v4's PF-vs-Shaving Coupling Paradox (G2):
-  - When BESS/Load-MPC shaves active power P while inductive Q stays high, PF drops unless the
-    inverter injects reactive power Q_inv inside its MVA circle: P_bess^2 + Q_inv^2 <= S_inv^2.
-  - Using exact 8-sided octagonal inner approximation (conservative, strictly feasible!), our 60 kVA
-    IEEE 1547 smart inverter co-dispatches active peak-shaving P_bess AND reactive VAR support Q_inv
-    alongside 6x20 kVAr TSC capacitors and Ratchet-Notch auxiliary load deferral!
-  - Uses 5 ensemble forecast quantile scenarios (q10, q50, q80, q90, q95) with Rockafellar-Uryasev
-    CVaR_90 tail-risk minimization inside the causal receding MILP!
+The inverter shares its 60 kVA rating between active and reactive power, using a conservative octagonal approximation.
+`grid_v6.py` tests this controller and found that it does equally well with no alarm at all; see `AUDIT_V6.md`.
 """
 
 import json

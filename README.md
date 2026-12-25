@@ -2,7 +2,9 @@
 
 An early-warning system for sustained electricity demand peaks, built with Siemens RapidMiner AI Studio and Python on one year of 15-minute data from a steel plant in Gwangyang, South Korea. Entry for the Data Science Contest, IEDC Summit 2026, by Balaharish Saravanan, Sri Sai Ram Institute of Technology.
 
-**Start here:** [slides](CHRONOS_STEEL_v6_IEDC_Summit_2026.pptx) · [interactive replay](results/command_center.html) (open in any browser, works offline) · [what we corrected and why](AUDIT_V6.md)
+**Start here:** [slides](CHRONOS_STEEL_v6_IEDC_Summit_2026.pptx) · [interactive replay](results/command_center.html) (download it, then open it in any browser; works offline) · [what we corrected and why](AUDIT_V6.md)
+
+![Demand on 22 November 2018. The warning comes at 08:00 with the plant almost idle, and the sustained peak starts at 08:45](results/figures_v6/example_day.png)
 
 ## Results
 
@@ -48,7 +50,16 @@ The "RapidMiner suite" in the results is the walk-forward process for May–Oct,
 
 ## Reproduce
 
-Python 3.12 with `pip install -r requirements.txt`. The trained deep-model predictions are included, so no GPU is needed.
+Python 3.12. RapidMiner's scored outputs and the deep models' predictions are included, so neither RapidMiner nor a GPU is needed.
+
+```bash
+git clone https://github.com/balax-24/chronos-steel-siemens-dataquest-2026.git
+cd chronos-steel-siemens-dataquest-2026
+pip install -r requirements.txt
+pytest -q                       # 30 checks: leakage, causality, statistics, energy balance
+```
+
+To recompute every result, run these in order:
 
 ```bash
 python v6_fold_scores.py        # out-of-sample scores for six models (about 15 min on 12 cores)
@@ -57,11 +68,23 @@ python crc_v6.py                # risk control: calibrated May–Oct, tested Nov
 python peak_shaving_v6.py       # what warnings are worth to a controller
 python grid_v6.py               # power quality and stress cases
 python generate_v6_figures.py && python build_dashboard_v6.py && python build_deck_v6.py
-pytest -q                       # 30 checks: leakage, causality, statistics, energy balance
 ```
 
 `python build_v6_rapidminer.py` rebuilds and runs process 06, and needs RapidMiner AI Studio.
 
+## What is where
+
+| Path | Contents |
+|---|---|
+| `rapidminer/` | The 11 processes and the scores they wrote |
+| `*_v6.py` | The current analysis, in the order above |
+| `physics_engine.py`, `hmm_metallurgy.py`, `advanced_pipeline.py` | Features and tree models |
+| `temporal_tcn.py`, `patch_furnace_transformer.py`, `s4_state_space_net.py` | Deep-model training |
+| `build_*rapidminer*.py`, `build_native_suite.py` | Scripts that write and run the RapidMiner processes |
+| `results/` | Result files, figures, interactive replay, video narration and footage |
+| `tests/` | Automated checks |
+| `archive/` | Versions 3 to 5, kept for history. Several of their claims did not hold; see the audit |
+
 ## Data and licence
 
-Sathishkumar V E, Changsun Shin and Yongyun Cho, [Steel Industry Energy Consumption](https://doi.org/10.24432/C52G8C), UCI Machine Learning Repository, CC BY 4.0. Code: MIT.
+Sathishkumar V E, Changsun Shin and Yongyun Cho, [Steel Industry Energy Consumption](https://doi.org/10.24432/C52G8C), UCI Machine Learning Repository, CC BY 4.0. Code: [MIT](LICENSE).

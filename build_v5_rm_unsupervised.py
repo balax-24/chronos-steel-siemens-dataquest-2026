@@ -1,13 +1,6 @@
-"""Build and execute Stage 5 (`05_v5_unsupervised_regime_anomaly.rmp`) — our 10th native
-Siemens RapidMiner AI Studio 2609.0.2 workflow!
+"""Build and run process 05 (`05_v5_unsupervised_regime_anomaly.rmp`) in RapidMiner AI Studio.
 
-Performs completely unsupervised metallurgical regime discovery & electrical anomaly detection:
-  1. `read_csv` (audited_raw_telemetry.csv — 35,040 rows)
-  2. `select_attributes` (active kWh, Q_lag, Q_lead, PF_lag, apparent_power_kva, specific_co2_kg_per_kwh)
-  3. `normalize` (Z-transformation)
-  4. `multiply` into two parallel native pipelines:
-       - Branch A: `k_means` (k=5 metallurgical regimes) -> exports `rm_v5_kmeans_clustered.csv`
-       - Branch B: `detect_outlier_distances` (distance-based electrical anomaly flagging) -> exports `rm_v5_anomalies.csv`
+It normalises six electrical columns, then finds five operating regimes with k-means and flags outliers by distance.
 """
 
 import csv

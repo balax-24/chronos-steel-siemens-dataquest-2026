@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Dataset Attribution:
-`data/Steel_industry_data.csv` is sourced from:
-Sathishkumar V E, Changsun Shin, and Yongyun Cho (2023),
-"Steel Industry Energy Consumption", UCI Machine Learning Repository,
-https://doi.org/10.24432/C52G8C — licensed under CC BY 4.0.

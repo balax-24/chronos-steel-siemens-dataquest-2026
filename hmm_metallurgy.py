@@ -1,16 +1,10 @@
-"""Strictly Causal 5-State Gaussian-Emission Metallurgical HMM (Pure NumPy Baum-Welch EM + Forward Filter).
+"""Five-state Gaussian hidden Markov model of the plant, written in NumPy.
 
-States (sorted by emission mean Usage_kWh after EM fit on training data ONLY):
-  0: shutdown_idle      — cold plant / holiday / overnight baseload
-  1: auxiliary_standby  — single auxiliary line / light rolling
-  2: borehole_dip       — EAF charging / electrode bore-hole dip or cold-ramp shoulder
-  3: flatbath_melt      — active melting & high inductive reactive draw
-  4: sustained_heat     — full sequence-casting ratchet regime
+States, ordered by mean energy use: idle, auxiliary load, dip or cold ramp, melting, sustained heat. The names are our reading of
+the load levels; the data has no furnace log to confirm them.
 
-STRICT CAUSALITY:
-  - EM parameters (pi, A, mu, var) fit ONLY on `< train_stop`.
-  - Filtering uses ONLY the FORWARD recursion alpha_t(s) = P(S_t = s | x_{1:t}) — NEVER Viterbi or backward smoothing!
-  - Verified delta == 0.0000000000 under adversarial randomization of all rows > t.
+Parameters are fitted only on data before `train_stop`. State probabilities use the forward recursion only, so they never use a
+later reading.
 """
 
 import json

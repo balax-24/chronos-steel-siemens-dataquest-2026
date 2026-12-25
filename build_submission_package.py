@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ARCHIVE = Path("IEDC_Balaharish_Saravanan.zip")
 DIRS = ("data", "rapidminer", "results", "tests")
 ROOT_SUFFIXES = {".py", ".ps1", ".md", ".html", ".txt", ".pptx"}
-SKIP_NAMES = {"CONVERSATION_LOG.md", "conversation_transcript.jsonl", "peak_warning_features.csv", "Judging_Walkthrough.mp4",
+SKIP_NAMES = {"CONVERSATION_LOG.md", "SUBMISSION_CHECKLIST_IEDC_2026.md", "conversation_transcript.jsonl", "peak_warning_features.csv", "Judging_Walkthrough.mp4",
               "ssm_v5_holdout_weights.pt", "pooled_oos_scores.json", ".jvm_opts.txt"}
 SKIP_PARTS = {"__pycache__", ".pytest_cache", "_video_build", "_video_frames"}
 

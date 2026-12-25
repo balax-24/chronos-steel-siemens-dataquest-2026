@@ -1,4 +1,4 @@
-"""Select an alert policy on validation dates and evaluate it on sealed dates."""
+"""Select an alert policy on the validation dates and evaluate it on the later dates."""
 
 import argparse
 import csv

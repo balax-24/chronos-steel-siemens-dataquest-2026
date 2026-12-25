@@ -11,6 +11,9 @@ results/Judging_Walkthrough.mp4
 results/IEDC_Summit_2026_Demo_Video.mp4
 results/*.npz
 !results/v6_oos_scores.npz
+!results/tcn_predictions.npz
+!results/patch_transformer_predictions.npz
+!results/ssm_v5_predictions.npz
 results/_video_frames/
 results/_video_build/
 results/*.pt
@@ -21,11 +24,15 @@ results/pooled_oos_scores.json
 # Private local conversation logs
 CONVERSATION_LOG.md
 conversation_transcript.jsonl
+SUBMISSION_CHECKLIST_IEDC_2026.md
 
-# Regenerable intermediate RapidMiner CSV splits & logs (the .rmp workflows are tracked)
+# RapidMiner input splits are regenerable. Its outputs are tracked: the tests and scoring scripts read them.
 rapidminer/**/*.csv
 rapidminer/**/*.log
-rapidminer/*.csv
+!rapidminer/**/*_scores.csv
+!rapidminer/native_suite/*.csv
+!rapidminer/advanced_inputs/binary_train.csv
+!rapidminer/advanced_inputs/multiclass_train.csv
 rapidminer/*.log
 rapidminer/native_suite/.jvm_opts.txt
 rapidminer/native_suite/*.opts

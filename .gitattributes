@@ -1,0 +1,5 @@
+# Keep RapidMiner output byte for byte
+rapidminer/**/*.csv -text
+# Count only the project's own code in GitHub's language bar
+results/*.html linguist-generated
+archive/** linguist-vendored
