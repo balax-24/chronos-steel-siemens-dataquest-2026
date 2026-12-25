@@ -16,10 +16,21 @@ from xml.etree import ElementTree as ET
 import numpy as np
 
 from build_native_suite import add_function_list, win_path
-from build_rapidminer import connect, operator
+from build_rapidminer import connect, operator, place
 from peak_warning import TRAIN_END, VALIDATION_END, build_period, evaluate, load_readings
 from run_native_rapidminer_64 import run_rmp_process
 from train_peak_warning import attach_scores
+
+
+LAYOUT = [
+    ["Read Raw Steel CSV", "Parse Timestamp", "Sort Chronologically", "Lag U1", "Lag U2", "Lag U3", "Lag U4", "Lag U8"],
+    ["Lag U96", "Lag Q1", "Lag PF1", "Lead U1", "Lead U2", "Lead U3", "Lead U4", "Lead U5"],
+    ["Lead U6", "Derive Physics Features & Label", "Filter Eligible Rows", "Select Strictly Causal Columns", "Set Roles", "Multiply Clean Data"],
+    ["Split Train Jan-Aug", "Clean Train", "Mul Train", "Pure GBT Fit", "Pure GBT MulMod", "Pure GBT Apply Val", "Pure GBT Write Val"],
+    ["Split Val Sep-Oct", "Clean Val", "Mul Val", None, None, "Pure GBT Apply Test", "Pure GBT Write Test"],
+    ["Split Test Nov-Dec", "Clean Test", "Mul Test", "Pure RF Fit", "Pure RF MulMod", "Pure RF Apply Val", "Pure RF Write Val"],
+    [None, None, None, None, None, "Pure RF Apply Test", "Pure RF Write Test"],
+]
 
 
 def _lag_op(graph, name, attr, lag_val):
@@ -222,7 +233,12 @@ def build_pure_e2e_rmp(suite_dir: Path, raw_csv: Path) -> Path:
         connect(graph, "Mul Test", f"output {idx}", f"{lname} Apply Test", "unlabelled data")
         connect(graph, f"{lname} Apply Val", "labelled data", f"{lname} Write Val", "input")
         connect(graph, f"{lname} Apply Test", "labelled data", f"{lname} Write Test", "input")
+        # Show the scored Nov-Dec table and the boosted model in Studio's Results view.
+        ET.SubElement(graph, "connect", from_op=f"{lname} Write Test", from_port="through", to_port=f"result {idx}")
+        if "GBT" in lname:
+            ET.SubElement(graph, "connect", from_op=f"{lname} MulMod", from_port="output 3", to_port="result 3")
 
+    place(graph, LAYOUT)
     ET.indent(root, space="  ")
     out_path = suite_dir / "00_pure_rapidminer_end_to_end.rmp"
     ET.ElementTree(root).write(out_path, encoding="utf-8", xml_declaration=True)

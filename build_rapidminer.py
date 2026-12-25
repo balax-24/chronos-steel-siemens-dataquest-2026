@@ -21,6 +21,15 @@ def connect(process, source, source_port, target, target_port):
     })
 
 
+def place(process, rows, x0=45, y0=34, dx=145, dy=110):
+    """Store canvas positions so Studio opens the process as a readable diagram. None leaves a cell empty."""
+    at = {name: (x0 + dx * c, y0 + dy * r) for r, row in enumerate(rows) for c, name in enumerate(row) if name}
+    for op in process.findall("operator"):
+        x, y = at.pop(op.get("name"))
+        op.attrib.update(x=str(x), y=str(y), width="90", height="68")
+    assert not at, f"unknown operators: {list(at)}"
+
+
 def main():
     directory = Path("rapidminer").resolve()
     root = ET.Element("process", version="12.2.2")

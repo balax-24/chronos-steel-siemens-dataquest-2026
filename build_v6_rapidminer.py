@@ -12,7 +12,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from build_native_suite import add_roles, win_path
-from build_rapidminer import connect, operator
+from build_rapidminer import connect, operator, place
 from run_native_rapidminer_64 import run_rmp_process
 
 SUITE = Path("rapidminer/native_suite")
@@ -91,6 +91,20 @@ def build():
             connect(graph, f"Apply {tag}", "labelled data", f"AUC {tag}", "labelled data")
             connect(graph, f"AUC {tag}", "example set", f"Write {tag} Scores", "input")
             add_perf_export(graph, f"AUC {tag}", "performance", f"rm_v6_{low}_auc_{split.lower()}.csv")
+        # Show the blocked CV and Nov-Dec performance (AUC and ROC curve) in Studio's Results view.
+        for j, shown in enumerate((f"{learner} Blocked CV", f"AUC {learner} Test")):
+            ET.SubElement(graph, "connect", from_op=f"{shown} to Data", from_port="performance vector", to_port=f"result {2 * k + j + 1}")
+    rows = [[None] * 3 for _ in range(12)]
+    for r, split in ((0, "Train"), (2, "Validation"), (3, "Test")):
+        rows[r] = [f"Read {split}", f"Role {split}", f"Copy {split}"]
+    for k, m in enumerate(LEARNERS):
+        for r, kind in enumerate(("Blocked CV", "Shuffled CV")):
+            rows[4 * k + r] += [f"{m} {kind}", f"{m} {kind} to Data", f"Write {m} {kind}"]
+        for r, split in enumerate(("Validation", "Test")):
+            t = f"{m} {split}"
+            rows[4 * k + 2 + r] += ([f"{m} Final", f"Copy {m} Model"] if r == 0 else [None, None]) + [
+                f"Apply {t}", f"AUC {t}", f"AUC {t} to Data", f"Write AUC {t}", f"Write {t} Scores"]
+    place(graph, rows, dy=150)
     ET.indent(root, space="  ")
     path = SUITE / "06_v6_blocked_validation.rmp"
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)

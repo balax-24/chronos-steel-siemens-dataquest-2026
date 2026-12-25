@@ -30,7 +30,7 @@ November and December were looked at while earlier versions were built, and we c
 
 ## RapidMiner processes
 
-All 11 were executed in AI Studio 2609.0.2. File paths inside them are absolute, so set the paths in the Read CSV and Write CSV operators to your folder first.
+All 11 were executed in AI Studio 2609.0.2. The demo video shows processes 00 and 06 running in Studio. Both open as a laid-out diagram and show their scores, model or ROC curves in the Results view. File paths inside them are absolute, so set the paths in the Read CSV and Write CSV operators to your folder first.
 
 | Process | What it does |
 |---|---|
