@@ -171,8 +171,8 @@ def main():
 
     s = d.slide("Warning a steel plant before its demand peaks", (
         "Welcome. This is CHRONOS STEEL, an early warning system for electricity demand peaks in a steel plant, built with Siemens "
-        "RapidMiner. In the next few minutes you will see the problem, the workflows, a live replay, and results that we tested hard, "
-        "including the ones that did not go our way."), dark=True)
+        "RapidMiner. In the next few minutes you'll see the problem, the workflows, a live replay, and results that we tested hard, "
+        "including the ones that didn't go our way."), dark=True)
     s.shapes.title.top, s.shapes.title.height = Inches(2.3), Inches(1.6)
     s.shapes.title.left, s.shapes.title.width = Inches(0.9), Inches(11)
     s.shapes.title.text_frame.paragraphs[0].font.size = Pt(48)
@@ -180,7 +180,7 @@ def main():
     text(s, 0.9, 5.7, 11, 0.8, ["Balaharish Saravanan, Sri Sai Ram Institute of Technology", "Data Science Contest, IEDC Summit 2026"], 16, WHITE, gap=4)
 
     s = d.slide("One bad quarter-hour can set the month's demand charge", (
-        "Industrial tariffs often charge for the highest fifteen minutes of the month, not only for the energy used. Here is a real "
+        "Industrial tariffs often charge for the highest fifteen minutes of the month, not only for the energy used. Here's a real "
         "morning from the data. At eight o'clock the plant is almost idle, at about twenty four kilowatts. Our system warns at that "
         "moment. Forty five minutes later a sustained peak begins, and it climbs past six hundred kilowatts. That notice is the time "
         "an operator needs to delay a batch or prepare a battery."))
@@ -191,10 +191,10 @@ def main():
         ("The use.", "Time to delay a batch, hold back flexible load or ready a battery.")], 16, gap=14)
 
     s = d.slide("Warnings catch 33 of 40 peaks and cut the monthly peak by 76 kW", (
-        f"Here is the answer up front. With one and a half alerts a day, the RapidMiner suite warned of {best['caught']} of 40 sustained "
+        f"Here's the answer up front. With one and a half alerts a day, the RapidMiner suite warned of {best['caught']} of 40 sustained "
         f"peaks. A simple sudden rise rule with the same alert budget caught {base['caught']}. When those warnings drive a battery and "
         f"flexible load in simulation, the average monthly peak falls by seventy six kilowatts. Without warnings, the same equipment "
-        "saves fifty two. Every number comes from months the models had not been trained on."))
+        "saves fifty two. Every number comes from months the models hadn't been trained on."))
     for i, (v, l, col) in enumerate((
             (f"{best['caught']} of 40", f"sustained peaks warned in advance, May to December. The sudden-rise rule caught {base['caught']} with the same alert budget", BLUE),
             (f"{best['lead_30min_plus']}", "of those warnings came at least 30 minutes ahead", INK),
@@ -206,8 +206,8 @@ def main():
 
     s = d.slide("One year of real 15-minute meter data, with one trap in it", (
         "The data is one full year from a steel plant in Gwangyang, South Korea: thirty five thousand and forty readings, with no gaps. "
-        "We found a trap. The carbon dioxide column looks like a measurement, but it is energy multiplied by a constant and rounded to "
-        "ten kilograms. So shifting load to another hour cannot save carbon in this data. Our own earlier version claimed that it did. "
+        "We found a trap. The carbon dioxide column looks like a measurement, but it's energy multiplied by a constant and rounded to "
+        "ten kilograms. So shifting load to another hour can't save carbon in this data. Our own earlier version claimed that it did. "
         "We removed that claim."))
     pic(s, "co2_rounding", 6.6, 1.6, 6.1, 4.6, "Recorded CO2 follows 0.458 kg per kWh in steps of 10 kg")
     text(s, 0.6, 1.8, 5.6, 4.6, [
@@ -288,7 +288,7 @@ def main():
     text(s, 11.15, 2.0, 1.75, 3.6, ["245 days", "40 peaks", "1.46 alerts a day for every method"], 16, bold=True, gap=14)
 
     s = d.slide("Shuffled validation would have flattered our models", (
-        "Here is process six. We validated three RapidMiner learners twice. Blocked folds keep neighbouring readings together. Shuffled "
+        "Here's process six. We validated three RapidMiner learners twice. Blocked folds keep neighbouring readings together. Shuffled "
         "folds scatter them, so the model trains on readings minutes away from its test points. Shuffling lifted gradient boosting from "
         "zero point nine four two to zero point nine seven three. That halves the apparent error, for free. Many projects report the "
         "shuffled number. We report the blocked one, and the scores on later months agree with it better."))
@@ -305,7 +305,7 @@ def main():
     s = d.slide("72 features turn the meter into a picture of the furnace", (
         "The features describe how a steel plant behaves. How fast load is rising. How long since the last heat. Whether the shift has "
         "just restarted after a break. How reactive power moves before active power. Each one uses only readings that were available at "
-        "the time. We proved it by scrambling every future reading and checking that the features do not change."))
+        "the time. We proved it by scrambling every future reading and checking that the features don't change."))
     table(s, 0.6, 1.6, [3.6, 1.1, 7.4], [
         ["Group", "Count", "What it captures"],
         ["Calendar and shifts", 9, "Time of day, weekday, weekend overtime"],
@@ -336,9 +336,9 @@ def main():
 
     mcs = r["model_confidence_set"]
     s = d.slide("Bigger models did not help: the data sets the ceiling", (
-        "We expected deep learning to win. It did not. This table shows how an online Bayesian mixture moved its trust between six models "
-        "as the year went on. It starts equal and learns from each result only after it is known. The three deep networks never earned "
-        "much weight. All six models catch between twenty eight and thirty three peaks. That is a sign that the meter data, not the "
+        "We expected deep learning to win. It didn't. This table shows how an online Bayesian mixture moved its trust between six models "
+        "as the year went on. It starts equal and learns from each result only after it's known. The three deep networks never earned "
+        "much weight. All six models catch between twenty eight and thirty three peaks. That's a sign that the meter data, not the "
         "model, is the limit. The next gain will come from new data, such as the furnace schedule."))
     pic(s, "mixture_weights", 0.6, 1.6, 7.9, 4.6, "Mixture weight of each model at the end of each month")
     text(s, 0.6, 4.75, 7.9, 0.4, "Weight of each model at the end of each period, learned online without tuning", 14, MUTED)
@@ -372,8 +372,8 @@ def main():
         ("Limit.", "The guarantee is an average over similar peaks. Twenty peaks cannot support a target below 5%.")], 16, gap=14)
 
     s = d.slide("Warnings give the controller 24 kW more peak reduction", (
-        "What is a warning worth? We simulated a fifty kilowatt battery and eighty kilowatts of flexible load. The battery reacts at once. "
-        "The flexible load needs fifteen minutes of notice, and that is where a warning helps. Without warnings, the average monthly peak "
+        "What's a warning worth? We simulated a fifty kilowatt battery and eighty kilowatts of flexible load. The battery reacts at once. "
+        "The flexible load needs fifteen minutes of notice, and that's where a warning helps. Without warnings, the average monthly peak "
         "falls from five hundred and fifty one to four hundred and ninety nine kilowatts. With RapidMiner warnings it falls to four "
         "hundred and seventy five. To check for luck, we moved the same warnings to random days four hundred times. None of those did as well."))
     cats = [("No control", q["mean_uncontrolled_kw"], GREY), ("Control, no warning", kw("no_alarm"), PALE), ("With sudden-rise rule", kw("sudden_rise"), PALE),
@@ -390,7 +390,7 @@ def main():
     s = d.slide("The same inverter also repairs power factor", (
         "The battery inverter has a second job. When a load is smaller than forecast, a capacitor bank overshoots and power factor goes "
         "wrong in the other direction. The inverter corrects both directions, within its rating. In November and December, quarter hours "
-        "with poor power factor fall from seven hundred and ninety to thirteen. It is not a carbon saving. The controller uses slightly "
+        "with poor power factor fall from seven hundred and ninety to thirteen. It isn't a carbon saving. The controller uses slightly "
         "more energy, because of battery losses."))
     pf = sc["rapidminer"]
     bars(s, 0.5, 1.6, 6.6, 4.4, ["No correction", "Capacitors only", "Capacitors + inverter"],
@@ -421,9 +421,9 @@ def main():
     text(s, 0.6, 6.3, 11, 0.4, "Full list with evidence: AUDIT_V6.md", 14, MUTED)
 
     s = d.slide("What we do not know yet, and the pilot that would settle it", (
-        "Here is what we cannot claim. This is one plant and one year, with forty peaks. The equipment sizes are assumptions. And we have "
-        "seen the test months before. So the next step is a live pilot. Run silently beside the operators for four weeks with the cutoff "
-        "locked. Compare with the simple rule at the same number of alerts. Go live only if the advantage holds."))
+        "Here's what we can't claim. This is one plant and one year, with forty peaks. The equipment sizes are assumptions. And we've "
+        "seen the test months before. So the next step is a pilot at the plant. Run silently beside the operators for four weeks with the cutoff "
+        "locked. Compare with the simple rule at the same number of alerts. Switch it on only if the advantage holds."))
     text(s, 0.6, 1.65, 5.3, 0.4, "Limits today", 20, bold=True)
     text(s, 0.6, 2.25, 5.3, 4.2, ["One plant, one year, 40 scored peaks: intervals are wide.",
         "November and December were seen during development.", "We chose to recommend the RapidMiner suite after seeing all results.",
