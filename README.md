@@ -83,7 +83,7 @@ python generate_v6_figures.py && python build_dashboard_v6.py && python build_de
 | `build_*rapidminer*.py`, `build_native_suite.py` | Scripts that write and run the RapidMiner processes |
 | `results/` | Result files, figures, interactive replay, video narration and footage |
 | `tests/` | Automated checks |
-| `archive/` | Versions 3 to 5, kept for history. Several of their claims did not hold; see the audit |
+| `archive/` (GitHub only, not in the ZIP) | Versions 3 to 5, kept for history. Several of their claims did not hold; see the audit |
 
 ## Data and licence
 
